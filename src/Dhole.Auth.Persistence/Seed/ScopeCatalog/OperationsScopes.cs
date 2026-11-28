@@ -35,6 +35,7 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.origin.read-all", "Operaciones · Coordinación origen · Consultar todos", "Consulta transversal de expedientes en coordinación origen, sujeta a membresía de supervisión activa."),
         ScopeCatalog.Create(OriginRead, "Operaciones · Coordinación origen · Consultar", "Permite consultar el avance de origen de expedientes autorizados."),
         ScopeCatalog.Create(OriginDepartureConfirm, "Operaciones · Coordinación origen · Confirmar salida", "Permite confirmar hitos de salida según las reglas operativas."),
+        ScopeCatalog.Create("operations.workflow.transfer", "Operaciones · Flujo · Transferir expediente", "Ejecuta una transferencia manual autorizada según la regla vigente y la asignación efectiva."),
         ScopeCatalog.Create("operations.internal-note.read", "Operaciones · Notas internas · Consultar", "Consulta las notas internas de expedientes autorizados."),
         ScopeCatalog.Create("operations.internal-note.create", "Operaciones · Notas internas · Crear", "Agrega notas internas con trazabilidad de autor."),
         ScopeCatalog.Create("operations.carrier.connection.read", "Operaciones · Navieras · Consultar integraciones", "Consulta el catálogo de conexiones marítimas."),
