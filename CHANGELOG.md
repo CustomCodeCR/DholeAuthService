@@ -1,3 +1,8 @@
+## [1.25.0] - 2026-11-28 (unpublished candidate)
+
+- Add explicit operational document, transfer, itinerary and country scopes; no automatic grants.
+- QA, tag verification, staging and scope acceptance pending; production not authorized.
+
 ## [1.24.0] - 2026-11-27
 
 - MINOR: scopes operativos independientes para consulta/vínculo QUO, selección CRM, contactos logísticos y CABYS. Proyección por membresía de Aperturas y gerencia/jefatura; no otorga scopes comerciales generales. CI y staging pendientes.
