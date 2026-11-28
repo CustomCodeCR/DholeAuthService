@@ -22,7 +22,10 @@ public sealed class OperationsScopeCatalogTests
             Name = (string)x.GetType().GetProperty("Name")!.GetValue(x)!
         }).Where(x => x.Code.StartsWith("operations.", StringComparison.Ordinal)).ToArray();
 
-        Assert.AreEqual(36, scopes.Length, "Every Operations backend scope must appear in Auth.");
+        Assert.AreEqual(41, scopes.Length, "Every Operations backend scope must appear in Auth.");
+        foreach (var code in new[] { "operations.transit.read", "operations.destination.read",
+            "operations.destination.cr", "operations.destination.pa", "operations.destination.all" })
+            CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), code);
         Assert.IsTrue(scopes.All(x => x.Name.StartsWith("Operaciones · ", StringComparison.Ordinal)),
             "Operations permissions must have discoverable Spanish labels.");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.team.manage");
