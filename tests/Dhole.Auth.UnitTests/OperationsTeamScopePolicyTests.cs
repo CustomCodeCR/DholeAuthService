@@ -116,6 +116,18 @@ public sealed class OperationsTeamScopePolicyTests
         Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
     }
 
+    [TestMethod]
+    public void CostValidationGrantsOnlyResponsibleAreasAndLeadership()
+    {
+        foreach (var department in new[] { "APERTURAS", "DOCUMENTACION", "TRANSITO" })
+        {
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes(department, false), "operations.cost.read");
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes(department, false), "operations.cost.validate");
+        }
+        foreach (var department in new[] { "COORDINACION_ORIGEN", "PANAMA", "COSTA_RICA", "DESTINO_NI", "DESTINO_HN", "DESTINO_SV", "DESTINO_GT" })
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes(department, false), "operations.cost.validate");
+    }
+
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository
     {
         public Task<UserPermissionData?> GetUserPermissionDataAsync(Guid userId, CancellationToken cancellationToken = default)

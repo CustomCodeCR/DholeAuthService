@@ -1,3 +1,7 @@
+## [1.27.0] - 2026-11-29
+
+- Scope de validación de costos para Origen/Destino y jefaturas; consulta para los equipos operativos con acceso al expediente. No autoriza modificaciones de Pricing. CI/staging pendientes; producción no autorizada.
+
 ## [1.25.0] - 2026-11-28 (unpublished candidate)
 
 ## [1.26.0] - 2026-11-28

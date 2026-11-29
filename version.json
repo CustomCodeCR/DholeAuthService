@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
-  "version": "1.26.0",
-  "ecosystemVersion": "1.148.0",
-  "releaseId": "DH-20261128-OPERATIONS-DESTINATION",
+  "version": "1.27.0",
+  "ecosystemVersion": "1.151.0",
+  "releaseId": "DH-20261129-OPERATIONS-QUO-COST-VALIDATION",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261128-OPERATIONS-DESTINATION"
+  "businessReleaseId": "DH-20261129-OPERATIONS-QUO-COST-VALIDATION"
 }

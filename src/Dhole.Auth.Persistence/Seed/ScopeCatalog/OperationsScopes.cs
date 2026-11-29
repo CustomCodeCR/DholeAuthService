@@ -30,6 +30,7 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.case.update", "Operaciones · Modificar Trámites", "Edita los datos de apertura de expedientes autorizados."),
         ScopeCatalog.Create("operations.aperture.update", "Operaciones · Aperturas · Actualizar", "Autoriza acciones operativas de actualización de apertura sujetas a acceso al expediente."),
         ScopeCatalog.Create("operations.origin.update", "Operaciones · Coordinación Origen", "Actualiza hitos, planificación y peso real de expedientes asignados."),
+        ScopeCatalog.Create("operations.cost.validate", "Operaciones · Costos · Validar", "Registra conciliación del rubro de la QUO únicamente en la etapa y equipo autorizados."),
         ScopeCatalog.Create("operations.cost.read", "Operaciones · Costos · Consultar", "Consulta costos del expediente autorizado sin autorizar ventas o márgenes."),
         ScopeCatalog.Create("operations.finance.manage", "Operaciones · Finanzas · Consultar información comercial", "Autoriza datos de venta y condiciones comerciales en expedientes autorizados."),
         ScopeCatalog.Create("operations.origin.read-all", "Operaciones · Coordinación origen · Consultar todos", "Consulta transversal de expedientes en coordinación origen, sujeta a membresía de supervisión activa."),
