@@ -99,6 +99,23 @@ public sealed class OperationsTeamScopePolicyTests
             CollectionAssert.DoesNotContain(opening, scope);
     }
 
+    [TestMethod]
+    public void DestinationMembershipsGrantOnlyTheirOwnCountryAndRevokeOnRemoval()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        foreach (var (department, country) in new[] { ("PANAMA", "pa"), ("COSTA_RICA", "cr"), ("DESTINO_NI", "ni"), ("DESTINO_HN", "hn"), ("DESTINO_SV", "sv"), ("DESTINO_GT", "gt") })
+        {
+            var grants = OperationsTeamScopePolicy.Resolve([new(user, department, false)], eligible);
+            Assert.IsTrue(grants.Contains(new(user, "operations.destination.read")));
+            Assert.IsTrue(grants.Contains(new(user, "operations.destination." + country)));
+            Assert.AreEqual(1, grants.Count(g => g.ScopeCode.StartsWith("operations.destination.") && g.ScopeCode != "operations.destination.read"));
+            Assert.IsFalse(grants.Contains(new(user, "operations.destination.all")));
+            Assert.IsFalse(grants.Contains(new(user, "operations.finance.manage")));
+        }
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
+    }
+
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository
     {
         public Task<UserPermissionData?> GetUserPermissionDataAsync(Guid userId, CancellationToken cancellationToken = default)
