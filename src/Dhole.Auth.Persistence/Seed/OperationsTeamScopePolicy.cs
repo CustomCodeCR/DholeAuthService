@@ -19,9 +19,9 @@ public static class OperationsTeamScopePolicy
     {
         if (!SupportsMembership(new(Guid.Empty, department, supervisor, roleCode))) return [];
         if (roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD")
-            return ["operations.case.read", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read"];
+            return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read"];
         if (roleCode == "ORIGIN_SUPERVISOR")
-            return ["operations.case.read", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read"];
+            return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read"];
         string[] scopes = department switch
         {
             "APERTURAS" => ["operations.case.read", "operations.case.create", "operations.case.update",
@@ -39,6 +39,9 @@ public static class OperationsTeamScopePolicy
             "DESTINO_GT" => ["operations.case.read", "operations.destination.read", "operations.destination.gt", "operations.realtime.read"],
             _ => []
         };
+        scopes = [.. scopes, "operations.cost.read"];
+        if (department is "COORDINACION_ORIGEN" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT")
+            scopes = [.. scopes, "operations.cost.validate"];
         if (department == "COORDINACION_ORIGEN")
         {
             if (teamName == "Origen · Centroamérica") scopes = [.. scopes, "operations.central-america.manage"];
