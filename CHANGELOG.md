@@ -1,5 +1,10 @@
 ## [1.25.0] - 2026-11-28 (unpublished candidate)
 
+## [1.26.0] - 2026-11-28
+
+- Scopes de destino por país y sincronización de membresías de equipos; candidato pendiente de CI y staging.
+
+
 - Add explicit operational document, transfer, itinerary and country scopes; no automatic grants.
 - QA, tag verification, staging and scope acceptance pending; production not authorized.
 
