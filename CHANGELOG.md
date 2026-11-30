@@ -1,3 +1,7 @@
+## [1.28.0] - 2026-11-30 · DH-20261130-SALES-INTEGRITY-V2
+
+- MINOR: registrar permiso independiente pricing.sale.withdraw en catálogo Auth sin concederlo automáticamente a roles operativos. Añadir permiso independiente pricing.sale.withdraw.notify para los dos destinatarios, sin conceder autorización de retiro. Asignación explícita, CI y staging pendientes.
+
 ## [1.18.0] - 2026-11-26
 
 - MINOR: DH-20261126-PRICING-CATEGORY-REPORT. Scope pricing.rate.report.export para el reporte de tarifas por categoría, sin permisos operativos globales. Promoción selectiva desde develop; CI y staging pendientes de verificación.
