@@ -3,7 +3,7 @@
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
   "version": "1.28.0",
-  "ecosystemVersion": "1.152.13",
+  "ecosystemVersion": "1.152.16",
   "releaseId": "DH-20261130-SALES-INTEGRITY-V2",
   "releaseStatus": "candidate-incomplete",
   "businessReleaseId": "DH-20261130-SALES-INTEGRITY-V2"
