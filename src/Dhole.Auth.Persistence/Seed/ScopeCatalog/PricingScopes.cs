@@ -79,6 +79,8 @@ internal static class PricingScopes
             ScopeCatalog.Create("pricing.rate.view", "Ver tarifas", "Permite consultar tarifas oficiales de Pricing."),
             ScopeCatalog.Create("pricing.rate.update", "Actualizar tarifas", "Permite modificar tarifas oficiales de Pricing."),
             ScopeCatalog.Create("pricing.rate.delete", "Eliminar tarifas", "Permite eliminar tarifas oficiales de Pricing."),
+            ScopeCatalog.Create("pricing.sale.withdraw", "Retirar ventas aceptadas", "Permite retirar una venta previamente aceptada mediante el flujo comercial autorizado, con motivo obligatorio y notificación auditable."),
+            ScopeCatalog.Create("pricing.sale.withdraw.notify", "Recibir avisos de retiro de ventas", "Identifica a los dos destinatarios autorizados de avisos de retiro de ventas; no permite retirar ni modificar cotizaciones."),
             ScopeCatalog.Create("pricing.rate.set-active", "Activar/Inactivar tarifas", "Permite activar o inactivar tarifas oficiales de Pricing."),
             ScopeCatalog.Create("pricing.rate.select", "Seleccionar tarifas", "Permite consultar tarifas para listas de selección."),
             ScopeCatalog.Create("pricing.rate.approve-low-margin", "Aprobar margen bajo", "Permite aprobar tarifas con margen menor al mínimo permitido."),
