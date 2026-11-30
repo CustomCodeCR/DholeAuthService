@@ -1,5 +1,8 @@
 ## [1.27.0] - 2026-11-29
 
+## [1.28.0] - 2026-11-30
+- Register Analytics foundation read scope (no automatic role grants).
+
 - Scope de validación de costos para Origen/Destino y jefaturas; consulta para los equipos operativos con acceso al expediente. No autoriza modificaciones de Pricing. CI/staging pendientes; producción no autorizada.
 
 ## [1.25.0] - 2026-11-28 (unpublished candidate)
