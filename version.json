@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
-  "version": "1.28.0",
-  "ecosystemVersion": "1.152.16",
-  "releaseId": "DH-20261130-SALES-INTEGRITY-V2",
-  "releaseStatus": "candidate-incomplete",
-  "businessReleaseId": "DH-20261130-SALES-INTEGRITY-V2"
+  "version": "1.31.4",
+  "ecosystemVersion": "1.162.5",
+  "releaseId": "DH-20261201-DEPLOY-OPTIMIZATION-MASTER",
+  "releaseStatus": "master-candidate-ci-staging-pending",
+  "businessReleaseId": "DH-20261201-DEPLOY-OPTIMIZATION-MASTER"
 }
