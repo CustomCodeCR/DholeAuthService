@@ -1,3 +1,7 @@
+## [1.30.0] - 2026-12-01
+
+- Concede operations.document.upload por membresía operativa activa, sujeto a la autorización de expediente y etapa en Operations. No concede permisos globales de Reports, eliminación ni administración. Validación staging pendiente.
+
 ## [1.29.0] - 2026-11-30
 
 - Register Analytics foundation read scope without automatic grants; preserve 1.28.0 sales-integrity scopes. CI and staging pending.

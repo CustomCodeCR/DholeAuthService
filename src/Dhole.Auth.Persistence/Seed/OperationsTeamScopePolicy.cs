@@ -39,7 +39,7 @@ public static class OperationsTeamScopePolicy
             "DESTINO_GT" => ["operations.case.read", "operations.destination.read", "operations.destination.gt", "operations.realtime.read"],
             _ => []
         };
-        scopes = [.. scopes, "operations.cost.read"];
+        scopes = [.. scopes, "operations.cost.read", "operations.document.upload"];
         if (department is "COORDINACION_ORIGEN" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT")
             scopes = [.. scopes, "operations.cost.validate"];
         if (department == "COORDINACION_ORIGEN")
