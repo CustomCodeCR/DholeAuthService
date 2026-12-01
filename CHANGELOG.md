@@ -1,3 +1,7 @@
+## [1.31.0] - 2026-12-01
+
+- Register 17 explicit Analytics scopes; preserve concurrent Operations document permissions. No new role grants.
+
 ## [1.30.0] - 2026-12-01
 
 - Concede operations.document.upload por membresía operativa activa, sujeto a la autorización de expediente y etapa en Operations. No concede permisos globales de Reports, eliminación ni administración. Validación staging pendiente.
