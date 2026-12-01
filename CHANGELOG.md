@@ -1,3 +1,7 @@
+## [1.30.0] - 2026-11-30
+
+- Register 17 explicit Analytics capabilities; do not add role grants. Core implementation and coordinated release pending.
+
 ## [1.29.0] - 2026-11-30
 
 - Register Analytics foundation read scope without automatic grants; preserve 1.28.0 sales-integrity scopes. CI and staging pending.
