@@ -1,3 +1,7 @@
+## [1.31.1] - 2026-12-01
+
+- Use persistent local base-image and BuildKit cache on automatic staging deployments; refresh upstream base images on manual runs. Bound infrastructure clone and pre-deployment image builds, preserve existing health and migration checks, and record end-to-end 300-second SLO including runner queue when available.
+
 ## [1.31.0] - 2026-12-01
 
 - Register 17 explicit Analytics scopes; preserve concurrent Operations document permissions. No new role grants.
