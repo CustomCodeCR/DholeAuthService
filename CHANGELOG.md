@@ -1,3 +1,7 @@
+## [1.29.0] - 2026-11-30
+
+- Selective Analytics foundation promotion; preserve production-only changes. Register Analytics read scope without role grants. Staging deployment succeeded; authenticated Gateway acceptance and master CI pending.
+
 ## [1.28.0] - 2026-11-30 · DH-20261130-SALES-INTEGRITY-V2
 
 - MINOR: registrar permiso independiente pricing.sale.withdraw en catálogo Auth sin concederlo automáticamente a roles operativos. Añadir permiso independiente pricing.sale.withdraw.notify para los dos destinatarios, sin conceder autorización de retiro. Asignación explícita, CI y staging pendientes.
