@@ -1,3 +1,7 @@
+## [1.31.4] - 2026-12-01
+
+- Production-only backport of hosted exact-image builds, host lease, dedicated runner and end-to-end SLO telemetry. Preserve the master business baseline and all existing production readiness checks. Pending coordinated validation.
+
 ## [1.28.0] - 2026-11-30 · DH-20261130-SALES-INTEGRITY-V2
 
 - MINOR: registrar permiso independiente pricing.sale.withdraw en catálogo Auth sin concederlo automáticamente a roles operativos. Añadir permiso independiente pricing.sale.withdraw.notify para los dos destinatarios, sin conceder autorización de retiro. Asignación explícita, CI y staging pendientes.
