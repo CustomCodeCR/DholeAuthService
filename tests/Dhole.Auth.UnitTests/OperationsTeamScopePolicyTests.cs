@@ -117,6 +117,19 @@ public sealed class OperationsTeamScopePolicyTests
     }
 
     [TestMethod]
+    public void DepartmentMembershipAllowsDocumentUploadsWithoutGlobalReportOrDeletePermissions()
+    {
+        foreach (var department in new[] { "APERTURAS", "DOCUMENTACION", "TRANSITO", "COORDINACION_ORIGEN", "PANAMA", "COSTA_RICA", "DESTINO_NI", "DESTINO_HN", "DESTINO_SV", "DESTINO_GT" })
+        {
+            var scopes = OperationsTeamScopePolicy.Scopes(department, false);
+            CollectionAssert.Contains(scopes, "operations.document.upload");
+            CollectionAssert.DoesNotContain(scopes, "operations.document.delete");
+            CollectionAssert.DoesNotContain(scopes, "reports.templates.view");
+        }
+        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("FINANZAS", false));
+    }
+
+    [TestMethod]
     public void CostValidationGrantsOnlyResponsibleAreasAndLeadership()
     {
         foreach (var department in new[] { "APERTURAS", "DOCUMENTACION", "TRANSITO" })
