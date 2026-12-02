@@ -40,6 +40,7 @@ public sealed class ServiceDbContext(
     {
         AppendRealtimeUserInvalidations();
         AppendRealtimeSecurityInvalidations();
+        AppendAnalyticsChanges();
         AddDomainEventsToOutbox();
         return base.SaveChangesAsync(cancellationToken);
     }
@@ -48,6 +49,7 @@ public sealed class ServiceDbContext(
     {
         AppendRealtimeUserInvalidations();
         AppendRealtimeSecurityInvalidations();
+        AppendAnalyticsChanges();
         AddDomainEventsToOutbox();
         return base.SaveChanges();
     }
@@ -62,6 +64,32 @@ public sealed class ServiceDbContext(
 
         modelBuilder.ApplyConfiguration(new OutboxMessageConfiguration());
         modelBuilder.ApplyConfiguration(new InboxMessageConfiguration());
+    }
+
+    private void AppendAnalyticsChanges()
+    {
+        if (!AnalyticsChange.IsEnabled(realtimeConfiguration)) return;
+        ChangeTracker.DetectChanges();
+        var changes = new Dictionary<(string Kind, Guid Id),string>();
+        var entries = ChangeTracker.Entries()
+            .Where(x => x.State is EntityState.Added or EntityState.Modified or EntityState.Deleted).ToArray();
+        foreach (var entry in entries)
+        {
+            var identity = entry.Entity switch
+            {
+                Role x => ("role", x.Id, x.IsDeleted),
+                Scope x => ("scope", x.Id, false),
+                _ => ("", Guid.Empty, false)
+            };
+            if (identity.Item2 == Guid.Empty) continue;
+            changes[(identity.Item1,identity.Item2)] = entry.State == EntityState.Deleted || identity.Item3
+                ? "deleted" : entry.State == EntityState.Added ? "created" : "updated";
+        }
+        foreach (var entry in entries)
+            if (entry.Entity is RoleScope membership && membership.RoleId != Guid.Empty)
+                changes.TryAdd(("role",membership.RoleId),"updated");
+        foreach (var (identity,action) in changes)
+            OutboxMessages.Add(AnalyticsChange.Create(identity.Kind,identity.Id,action,DateTimeOffset.UtcNow));
     }
 
     private void AppendRealtimeUserInvalidations()

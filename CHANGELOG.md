@@ -1,3 +1,7 @@
+## [1.32.0] - 2026-12-02
+
+- Add opt-in Analytics change hints for role/scope definitions and role-scope membership changes. No users, sessions, credentials or permission grants exported. Existing security realtime unchanged; owner ACL, reconciliation, CI and staging pending.
+
 ## [1.31.3] - 2026-12-01
 
 - Offload staging image build and existing predeploy tests to GitHub-hosted CI, verify exact commit artifacts and retain existing host lease and runtime validation. Candidate only; production unchanged.
