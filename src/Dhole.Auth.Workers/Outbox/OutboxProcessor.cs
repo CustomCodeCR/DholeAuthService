@@ -4,6 +4,7 @@ using CustomCodeFramework.Messaging.Outbox.Processing;
 using CustomCodeFramework.Redis.Streams.Abstractions;
 using CustomCodeFramework.Redis.Streams.Messages;
 using Dhole.Auth.Persistence.DbContexts;
+using Dhole.Auth.Persistence.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace Dhole.Auth.Worker.Outbox;
@@ -61,7 +62,8 @@ internal sealed class OutboxProcessor(
             catch (Exception exception)
             {
                 message.RetryCount++;
-                message.Status = OutboxMessageStatus.Failed;
+                message.Status = message.EventName == AnalyticsChange.EventName && message.RetryCount < 5
+                    ? OutboxMessageStatus.Pending : OutboxMessageStatus.Failed;
                 message.ErrorMessage = exception.Message;
 
                 failedCount++;
@@ -86,6 +88,8 @@ internal sealed class OutboxProcessor(
 
     private string ResolveStreamName(string eventName)
     {
+        if (eventName == AnalyticsChange.EventName)
+            return AnalyticsChange.ResolveStream(configuration);
         if (eventName is "auth.user.changed.v1" or "auth.security.changed.v1")
             return "dhole.auth.realtime.v1";
         return configuration[$"Redis:Streams:Destinations:{eventName}"]
