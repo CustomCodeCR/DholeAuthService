@@ -18,6 +18,9 @@ public sealed class AddUserProfiles : Migration
                 "Avatar" bytea NULL CHECK (octet_length("Avatar") <= 1048576),
                 "Mascot" bytea NULL CHECK (octet_length("Mascot") <= 1048576),
                 "Background" bytea NULL CHECK (octet_length("Background") <= 26214400),
+                "AvatarVersion" bigint NOT NULL DEFAULT 0,
+                "MascotVersion" bigint NOT NULL DEFAULT 0,
+                "BackgroundVersion" bigint NOT NULL DEFAULT 0,
                 "Revision" bigint NOT NULL DEFAULT 1,
                 "UpdatedAtUtc" timestamptz NOT NULL DEFAULT now()
             );

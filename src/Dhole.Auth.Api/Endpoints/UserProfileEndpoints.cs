@@ -37,11 +37,13 @@ public static class UserProfileEndpoints
             var rows = await db.Database.SqlQueryRaw<string>("""
                 SELECT jsonb_build_object('preferences', "Preferences", 'revision', "Revision",
                     'hasAvatar', "Avatar" IS NOT NULL, 'hasMascot', "Mascot" IS NOT NULL,
-                    'hasBackground', "Background" IS NOT NULL)::text AS "Value"
+                    'hasBackground', "Background" IS NOT NULL,
+                    'avatarVersion', "AvatarVersion", 'mascotVersion', "MascotVersion",
+                    'backgroundVersion', "BackgroundVersion")::text AS "Value"
                 FROM auth."UserProfiles" WHERE "UserId" = {0}
                 """, user.Value).ToListAsync(ct);
             return Results.Content(rows.SingleOrDefault() ??
-                """{"preferences":{},"revision":0,"hasAvatar":false,"hasMascot":false,"hasBackground":false}""",
+                """{"preferences":{},"revision":0,"hasAvatar":false,"hasMascot":false,"hasBackground":false,"avatarVersion":0,"mascotVersion":0,"backgroundVersion":0}""",
                 "application/json");
         });
 
@@ -105,11 +107,12 @@ public static class UserProfileEndpoints
             var type = DetectImageType(data);
             if (type is null || !string.Equals(type, http.Request.ContentType, StringComparison.OrdinalIgnoreCase))
                 return Results.BadRequest(new { code = "AUTH_PROFILE_INVALID_IMAGE" });
+            var versionColumn = ImageVersionColumn(kind);
             await MutateAsync(db, config, user.Value, async () =>
                 await db.Database.ExecuteSqlRawAsync(
-                    "INSERT INTO auth.\"UserProfiles\" AS p (\"UserId\", " + column + ") VALUES ({0}, {1}) " +
+                    "INSERT INTO auth.\"UserProfiles\" AS p (\"UserId\", " + column + ", " + versionColumn + ") VALUES ({0}, {1}, 1) " +
                     "ON CONFLICT (\"UserId\") DO UPDATE SET " + column + " = EXCLUDED." + column +
-                    ", \"Revision\" = p.\"Revision\" + 1, \"UpdatedAtUtc\" = now() WHERE p." + column +
+                    ", " + versionColumn + " = p." + versionColumn + " + 1, \"Revision\" = p.\"Revision\" + 1, \"UpdatedAtUtc\" = now() WHERE p." + column +
                     " IS DISTINCT FROM EXCLUDED." + column, new object[] { user.Value, data }, ct), ct);
             return Results.NoContent();
         }).WithMetadata(new RequestSizeLimitAttribute(BackgroundLimit));
@@ -121,9 +124,10 @@ public static class UserProfileEndpoints
             if (user is null) return Results.Forbid();
             var column = ImageColumn(kind);
             if (column is null) return Results.NotFound();
+            var versionColumn = ImageVersionColumn(kind);
             await MutateAsync(db, config, user.Value, async () =>
                 await db.Database.ExecuteSqlRawAsync(
-                    "UPDATE auth.\"UserProfiles\" SET " + column + " = NULL, \"Revision\" = \"Revision\" + 1, " +
+                    "UPDATE auth.\"UserProfiles\" SET " + column + " = NULL, " + versionColumn + " = " + versionColumn + " + 1, \"Revision\" = \"Revision\" + 1, " +
                     "\"UpdatedAtUtc\" = now() WHERE \"UserId\" = {0} AND " + column + " IS NOT NULL",
                     new object[] { user.Value }, ct), ct);
             return Results.NoContent();
@@ -175,6 +179,12 @@ public static class UserProfileEndpoints
     private static string? ImageColumn(string kind) => kind switch
     {
         "avatar" => "\"Avatar\"", "mascot" => "\"Mascot\"", "background" => "\"Background\"", _ => null
+    };
+
+    private static string ImageVersionColumn(string kind) => kind switch
+    {
+        "avatar" => "\"AvatarVersion\"", "mascot" => "\"MascotVersion\"", "background" => "\"BackgroundVersion\"",
+        _ => throw new ArgumentOutOfRangeException(nameof(kind))
     };
 
     public static string? DetectImageType(ReadOnlySpan<byte> data)
