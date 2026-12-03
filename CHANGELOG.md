@@ -1,3 +1,7 @@
+## [1.32.1] - 2026-12-03
+
+- Route private profile invalidation through the existing Notifications Redis/SignalR channel on both environments; no visible notification and no image or preferences in the event. Requires coordinated staging verification.
+
 ## [1.32.0] - 2026-12-03
 
 - Candidate: owner-only Auth user profile table, independent preference sections, bounded private raster images and transactional realtime invalidation. Web migration, coordinated release and staging validation remain pending.

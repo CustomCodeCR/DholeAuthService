@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
-  "version": "1.32.0",
-  "ecosystemVersion": "1.188.0",
-  "releaseId": "DH-20261203-AUTH-USER-PROFILE",
+  "version": "1.32.1",
+  "ecosystemVersion": "1.188.2",
+  "releaseId": "DH-20261203-AUTH-PROFILE-REALTIME-COMPAT",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261203-AUTH-USER-PROFILE"
+  "businessReleaseId": "DH-20261203-AUTH-PROFILE-REALTIME-COMPAT"
 }

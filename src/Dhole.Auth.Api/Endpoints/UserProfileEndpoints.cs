@@ -2,7 +2,6 @@ using System.Text.Json;
 using CustomCodeFramework.Messaging.Outbox;
 using Dhole.Auth.Api.Extensions;
 using Dhole.Auth.Persistence.DbContexts;
-using Dhole.Auth.Persistence.Messaging;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,6 +10,13 @@ namespace Dhole.Auth.Api.Endpoints;
 /// <summary>Private, owner-only appearance and UI preferences. Identity and credentials remain in Users.</summary>
 public static class UserProfileEndpoints
 {
+    public const string ProfileChangedEvent = "auth.user_profile.changed.v1";
+    public static string SerializeProfileChanged(Guid user, Guid eventId) => JsonSerializer.Serialize(new
+    {
+        userId = user.ToString("D"),
+        eventId = eventId.ToString("D")
+    });
+
     private const int ImageLimit = 1024 * 1024;
     private const int BackgroundLimit = 25 * ImageLimit;
     private static readonly Dictionary<string, string[]> Sections = new(StringComparer.Ordinal)
@@ -206,16 +212,15 @@ public static class UserProfileEndpoints
             db.ChangeTracker.Clear();
             await using var transaction = await db.Database.BeginTransactionAsync(ct);
             var changed = await mutate();
-            if (changed > 0 && AuthRealtimeInvalidation.IsEnabled(config))
+            if (changed > 0)
             {
                 var id = Guid.NewGuid();
                 var at = DateTimeOffset.UtcNow;
                 db.OutboxMessages.Add(new OutboxMessage
                 {
-                    EventId = id, EventType = AuthRealtimeInvalidation.Type, EventName = AuthRealtimeInvalidation.Type,
+                    EventId = id, EventType = ProfileChangedEvent, EventName = ProfileChangedEvent,
                     SourceService = "DholeAuthService",
-                    PayloadJson = AuthRealtimeInvalidation.Serialize(id, user,
-                        AuthRealtimeInvalidation.NextVersionHint() - 1, id.ToString("D"), at, ["profile"]),
+                    PayloadJson = SerializeProfileChanged(user, id),
                     CorrelationId = id.ToString("D"), Status = OutboxMessageStatus.Pending,
                     RetryCount = 0, CreatedAtUtc = at.UtcDateTime
                 });
