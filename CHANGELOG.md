@@ -1,3 +1,7 @@
+## [1.32.0] - 2026-12-03
+
+- Candidate: owner-only Auth user profile table, independent preference sections, bounded private raster images and transactional realtime invalidation. Web migration, coordinated release and staging validation remain pending.
+
 ## [1.31.3] - 2026-12-01
 
 - Offload staging image build and existing predeploy tests to GitHub-hosted CI, verify exact commit artifacts and retain existing host lease and runtime validation. Candidate only; production unchanged.

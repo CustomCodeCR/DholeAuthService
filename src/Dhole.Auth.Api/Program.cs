@@ -91,6 +91,7 @@ app.MapInternalCrmUserEndpoints();
 app.MapDatabaseMaintenanceEndpoints();
 app.MapEnvironmentRecoveryEndpoints();
 app.MapVersionUpdateNotificationEndpoints();
+app.MapUserProfileEndpoints();
 
 using (var scope = app.Services.CreateScope())
 {
