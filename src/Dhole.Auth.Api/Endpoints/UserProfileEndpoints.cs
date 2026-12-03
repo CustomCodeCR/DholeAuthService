@@ -58,10 +58,10 @@ public static class UserProfileEndpoints
                     VALUES ({0}, jsonb_build_object(CAST({1} AS text), CAST({2} AS jsonb)))
                     ON CONFLICT ("UserId") DO UPDATE SET
                         "Preferences" = jsonb_set(p."Preferences", ARRAY[CAST({1} AS text)],
-                            COALESCE(p."Preferences" -> CAST({1} AS text), '{}'::jsonb) || CAST({2} AS jsonb), true),
+                            COALESCE(p."Preferences" -> CAST({1} AS text), '{{}}'::jsonb) || CAST({2} AS jsonb), true),
                         "Revision" = p."Revision" + 1, "UpdatedAtUtc" = now()
                     WHERE p."Preferences" -> CAST({1} AS text) IS DISTINCT FROM
-                        COALESCE(p."Preferences" -> CAST({1} AS text), '{}'::jsonb) || CAST({2} AS jsonb)
+                        COALESCE(p."Preferences" -> CAST({1} AS text), '{{}}'::jsonb) || CAST({2} AS jsonb)
                     """, new object[] { user.Value, section, json }, ct), ct);
             return Results.NoContent();
         }).WithMetadata(new RequestSizeLimitAttribute(128 * 1024));
