@@ -65,7 +65,7 @@ public static class AuthRealtimeInvalidation
     }
 
     public static string Serialize(Guid eventId, Guid userId, long tokenVersion,
-        string correlationId, DateTimeOffset utc)
+        string correlationId, DateTimeOffset utc, string[]? changedFields = null)
     {
         if (eventId == Guid.Empty || userId == Guid.Empty ||
             tokenVersion < 0 || tokenVersion == long.MaxValue ||
@@ -84,7 +84,7 @@ public static class AuthRealtimeInvalidation
             producer = "DholeAuthService",
             correlationId,
             audienceRef = $"auth:user:{userId:D}",
-            payload = new { changedFields = new[] { "identity" } }
+            payload = new { changedFields = changedFields ?? new[] { "identity" } }
         });
     }
 }
