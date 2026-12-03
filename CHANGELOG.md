@@ -1,3 +1,7 @@
+## [1.32.1] - 2026-12-03
+
+- Promote persistent Auth profiles with private Notifications Redis/SignalR invalidation; no unrelated develop changes. Staging validation pending.
+
 ## [1.31.4] - 2026-12-01
 
 - Production-only backport of hosted exact-image builds, host lease, dedicated runner and end-to-end SLO telemetry. Preserve the master business baseline and all existing production readiness checks. Pending coordinated validation.
