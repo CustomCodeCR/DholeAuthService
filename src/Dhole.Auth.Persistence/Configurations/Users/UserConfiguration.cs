@@ -17,11 +17,11 @@ internal sealed class UserConfiguration : EntityTypeConfigurationBase<User, Guid
 
         builder.Property(x => x.UserName).HasMaxLength(150).IsRequired();
 
-        builder.HasIndex(x => x.UserName).IsUnique();
+        builder.HasIndex(x => x.UserName).IsUnique().HasFilter("NOT is_deleted");
 
         builder.Property(x => x.Email).HasMaxLength(250).IsRequired();
 
-        builder.HasIndex(x => x.Email).IsUnique();
+        builder.HasIndex(x => x.Email).IsUnique().HasFilter("NOT is_deleted");
 
         builder.Property(x => x.DisplayName).HasMaxLength(250).IsRequired();
 
