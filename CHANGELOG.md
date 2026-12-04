@@ -1,3 +1,7 @@
+## [2.0.0] - 2026-12-04
+
+- Replace retired CMS scope catalog with four corporate signature permissions; migrate equivalent existing grants in a transaction, remove obsolete grants and invalidate affected permission caches.
+
 ## [1.35.2] - 2026-12-04
 
 - Release deleted user names and emails through partial PostgreSQL unique indexes; preserve historical users, audit and existing realtime/security events. Normalize email lookups and map concurrent live identity conflicts to existing validation responses. CI and staging pending.

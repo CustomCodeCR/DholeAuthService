@@ -1,0 +1,88 @@
+using System.Reflection;
+using Dhole.Auth.Application.Abstractions.Permissions;
+using Dhole.Auth.Domain.Roles.Entities;
+using Dhole.Auth.Domain.Scopes.Entities;
+using Dhole.Auth.Domain.Users.Entities;
+using Dhole.Auth.Domain.Users.Enums;
+using Dhole.Auth.Persistence.DbContexts;
+using Dhole.Auth.Persistence.Seed;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Npgsql;
+
+namespace Dhole.Auth.IntegrationTests;
+
+[TestClass]
+public sealed class SignatureScopeMigrationTests
+{
+    private sealed class RecordingCache : IEffectivePermissionCache
+    {
+        public HashSet<Guid> Removed { get; } = [];
+        public Task<EffectivePermissions?> GetAsync(Guid userId, CancellationToken cancellationToken = default) => Task.FromResult<EffectivePermissions?>(null);
+        public Task SetAsync(EffectivePermissions permissions, TimeSpan expiration, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task RemoveAsync(Guid userId, CancellationToken cancellationToken = default) { Removed.Add(userId); return Task.CompletedTask; }
+    }
+
+    [TestMethod]
+    public async Task SeedMigratesEquivalentGrantsAndRetiresLegacyScopesWithoutDuplicates()
+    {
+        var connectionString = Environment.GetEnvironmentVariable("AUTH_IDENTITY_TEST_POSTGRES");
+        if (string.IsNullOrWhiteSpace(connectionString)) Assert.Inconclusive("Requires isolated PostgreSQL CI database.");
+        var builder = new NpgsqlConnectionStringBuilder(connectionString!) { Database = "auth_signature_test_" + Guid.NewGuid().ToString("N"), Pooling = false };
+        var options = new DbContextOptionsBuilder<ServiceDbContext>().UseNpgsql(builder.ConnectionString).Options;
+        try
+        {
+            Guid userId, roleId, oldViewId, existingEditId, directAssignmentId;
+            await using (var db = new ServiceDbContext(options))
+            {
+                await db.Database.EnsureCreatedAsync();
+                var view = Scope.Create("cms.view", "Legacy view", null);
+                var edit = Scope.Create("cms.edit", "Legacy edit", null);
+                var oldPublish = Scope.Create("cms.publish", "Legacy publish", null);
+                var newEdit = Scope.Create("content.signatures.edit", "New edit", null);
+                var role = Role.Create("Signature test role", null);
+                role.AssignScope(edit.Id);
+                role.AssignScope(newEdit.Id);
+                role.AssignScope(oldPublish.Id);
+                var user = User.Create("scope-test", "scope-test@example.test", "Scope test", UserType.Internal, "unused-test-hash", null);
+                user.AssignScope(view.Id);
+                user.AssignScope(oldPublish.Id);
+                user.AssignRole(role.Id);
+                db.Scopes.AddRange(view, edit, oldPublish, newEdit);
+                db.Roles.Add(role);
+                db.Users.Add(user);
+                await db.SaveChangesAsync();
+                userId = user.Id; roleId = role.Id; oldViewId = view.Id; existingEditId = newEdit.Id;
+                directAssignmentId = user.Scopes.Single(s => s.ScopeId == oldViewId).Id;
+            }
+            var cache = new RecordingCache();
+            await using (var db = new ServiceDbContext(options))
+            {
+                var seeder = new DatabaseSeeder(db, null!, cache, Options.Create(new SuperAdminSeedOptions()));
+                var method = typeof(DatabaseSeeder).GetMethod("SeedScopesAsync", BindingFlags.Instance | BindingFlags.NonPublic)!;
+                await (Task)method.Invoke(seeder, [CancellationToken.None])!;
+            }
+            await using (var db = new ServiceDbContext(options))
+            {
+                Assert.IsFalse(await db.Scopes.AnyAsync(x => x.Code.StartsWith("cms.")));
+                var view = await db.Scopes.SingleAsync(x => x.Code == "content.signatures.view");
+                Assert.AreEqual(oldViewId, view.Id);
+                Assert.AreEqual(directAssignmentId, (await db.UserScopes.SingleAsync(x => x.UserId == userId)).Id);
+                Assert.AreEqual(existingEditId, (await db.RoleScopes.SingleAsync(x => x.RoleId == roleId)).ScopeId);
+                Assert.AreEqual(4, await db.Scopes.CountAsync(x => x.Code.StartsWith("content.signatures.")));
+                Assert.IsTrue(cache.Removed.Contains(userId));
+                var seeder = new DatabaseSeeder(db, null!, cache, Options.Create(new SuperAdminSeedOptions()));
+                db.ChangeTracker.Clear();
+                await (Task)typeof(DatabaseSeeder).GetMethod("SeedScopesAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(seeder, [CancellationToken.None])!;
+                Assert.AreEqual(4, await db.Scopes.CountAsync(x => x.Code.StartsWith("content.signatures.")));
+                Assert.AreEqual(1, await db.UserScopes.CountAsync(x => x.UserId == userId));
+                Assert.AreEqual(1, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
+            }
+        }
+        finally
+        {
+            await using var db = new ServiceDbContext(options);
+            await db.Database.EnsureDeletedAsync();
+        }
+    }
+}
