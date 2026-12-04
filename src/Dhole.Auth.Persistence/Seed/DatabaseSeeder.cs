@@ -138,8 +138,10 @@ public sealed class DatabaseSeeder(
                 StringComparer.OrdinalIgnoreCase
             );
 
-        var existingScopes = await dbContext.Scopes.ToListAsync(cancellationToken);
+        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
         var affectedUserIds = new HashSet<Guid>();
+        await MigrateSignatureGrantsAsync(affectedUserIds, cancellationToken);
+        var existingScopes = await dbContext.Scopes.ToListAsync(cancellationToken);
 
         foreach (var scope in existingScopes)
         {
@@ -210,10 +212,46 @@ public sealed class DatabaseSeeder(
         }
 
         await dbContext.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
         foreach (var userId in affectedUserIds)
         {
             await permissionCache.RemoveAsync(userId, cancellationToken);
+        }
+    }
+
+    // Keep the original authorization boundary: only the four equivalent CRUD grants migrate.
+    // Renaming in place retains assignment IDs and metadata. A partially migrated DB is reconciled
+    // without duplicating assignments. Other cms.* permissions are removed by the catalog reconciler.
+    private async Task MigrateSignatureGrantsAsync(HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        foreach (var (oldCode, newCode) in ContentScopes.RetiredSignatureGrants)
+        {
+            var old = await dbContext.Scopes.AsNoTracking().SingleOrDefaultAsync(x => x.Code == oldCode, ct);
+            if (old is null || !old.IsActive) continue;
+            affectedUsers.UnionWith(await dbContext.UserScopes.Where(x => x.ScopeId == old.Id)
+                .Select(x => x.UserId).Distinct().ToListAsync(ct));
+            var oldRoles = dbContext.RoleScopes.Where(x => x.ScopeId == old.Id).Select(x => x.RoleId);
+            affectedUsers.UnionWith(await dbContext.UserRoles.Where(x => oldRoles.Contains(x.RoleId))
+                .Select(x => x.UserId).Distinct().ToListAsync(ct));
+
+            var target = await dbContext.Scopes.AsNoTracking().SingleOrDefaultAsync(x => x.Code == newCode, ct);
+            if (target is null)
+            {
+                await dbContext.Scopes.Where(x => x.Id == old.Id)
+                    .ExecuteUpdateAsync(s => s.SetProperty(x => x.Code, newCode), ct);
+                continue;
+            }
+            if (!target.IsActive) throw new InvalidOperationException("Inactive signature permission: " + newCode);
+            var targetUsers = dbContext.UserScopes.Where(x => x.ScopeId == target.Id).Select(x => x.UserId);
+            var targetRoles = dbContext.RoleScopes.Where(x => x.ScopeId == target.Id).Select(x => x.RoleId);
+            await dbContext.UserScopes.Where(x => x.ScopeId == old.Id && targetUsers.Contains(x.UserId)).ExecuteDeleteAsync(ct);
+            await dbContext.RoleScopes.Where(x => x.ScopeId == old.Id && targetRoles.Contains(x.RoleId)).ExecuteDeleteAsync(ct);
+            await dbContext.UserScopes.Where(x => x.ScopeId == old.Id)
+                .ExecuteUpdateAsync(s => s.SetProperty(x => x.ScopeId, target.Id), ct);
+            await dbContext.RoleScopes.Where(x => x.ScopeId == old.Id)
+                .ExecuteUpdateAsync(s => s.SetProperty(x => x.ScopeId, target.Id), ct);
+            await dbContext.Scopes.Where(x => x.Id == old.Id).ExecuteDeleteAsync(ct);
         }
     }
 

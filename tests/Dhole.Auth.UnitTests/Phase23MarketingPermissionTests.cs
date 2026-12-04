@@ -1,63 +1,24 @@
 using System.Collections;
-using Dhole.Auth.Domain.Shared;
 using Dhole.Auth.Persistence.Seed;
 
 namespace Dhole.Auth.UnitTests;
 
 [TestClass]
-public sealed class Phase23MarketingPermissionTests
+public sealed class SignaturePermissionCatalogTests
 {
-    private static readonly string[] RequiredMarketingScopes =
-    [
-        "cms.navigation.edit",
-        "cms.collections.edit",
-        "cms.forms.view",
-        "cms.forms.edit",
-        "cms.submissions.view",
-        "cms.leads.view",
-        "cms.leads.edit",
-        "cms.meetings.view",
-        "cms.meetings.edit",
-        "cms.campaigns.view",
-        "cms.campaigns.edit",
-        "cms.redirects.edit",
-        "cms.reviews.submit",
-        "cms.reviews.approve",
-    ];
-
     [TestMethod]
-    public void MarketingRole_HasExpectedName()
+    public void CatalogContainsOnlyFourSignatureScopesAndNoCmsScopes()
     {
-        Assert.AreEqual("Mercadeo", AuthConstants.SystemRoles.Marketing);
-    }
-
-    [TestMethod]
-    public void ContentScopeCatalog_ContainsEveryPhase23Scope()
-    {
-        var catalogType = typeof(DatabaseSeeder).Assembly.GetType("Dhole.Auth.Persistence.Seed.ContentScopes");
-        Assert.IsNotNull(catalogType);
-
-        var allProperty = catalogType.GetProperty("All", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
-        Assert.IsNotNull(allProperty);
-
-        var values = (IEnumerable?)allProperty.GetValue(null);
-        Assert.IsNotNull(values);
-
-        var codes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var value in values)
-        {
-            if (value is null) continue;
-            var code = value.GetType().GetProperty("Code")?.GetValue(value)?.ToString();
-            if (!string.IsNullOrWhiteSpace(code)) codes.Add(code);
-        }
-
-        foreach (var expected in RequiredMarketingScopes)
-        {
-            Assert.IsTrue(codes.Contains(expected), $"Missing FASE 23 scope: {expected}");
-        }
-
-        Assert.IsTrue(codes.Contains("cms.view"), "Legacy CMS scopes must remain available.");
-        Assert.IsTrue(codes.Contains("cms.edit"), "Legacy CMS scopes must remain available.");
-        Assert.IsTrue(codes.Contains("cms.publish"), "Legacy CMS scopes must remain available.");
+        var type = typeof(DatabaseSeeder).Assembly.GetType("Dhole.Auth.Persistence.Seed.ContentScopes")!;
+        var values = (IEnumerable)type.GetProperty("All")!.GetValue(null)!;
+        var codes = values.Cast<object>().Select(x => (string)x.GetType().GetProperty("Code")!.GetValue(x)!).ToArray();
+        CollectionAssert.AreEquivalent(new[] { "content.signatures.view", "content.signatures.create", "content.signatures.edit", "content.signatures.delete" }, codes);
+        var catalog = typeof(DatabaseSeeder).Assembly.GetType("Dhole.Auth.Persistence.Seed.AuthScopeCatalog")!;
+        var all = (IEnumerable)catalog.GetProperty("Scopes")!.GetValue(null)!;
+        Assert.IsFalse(all.Cast<object>().Any(x => ((string)x.GetType().GetProperty("Code")!.GetValue(x)!).StartsWith("cms.", StringComparison.Ordinal)));
+        var mapping = (IReadOnlyDictionary<string,string>)type.GetProperty("RetiredSignatureGrants")!.GetValue(null)!;
+        Assert.AreEqual(4, mapping.Count);
+        foreach (var operation in new[] { "view", "create", "edit", "delete" })
+            Assert.AreEqual("content.signatures." + operation, mapping["cms." + operation]);
     }
 }
