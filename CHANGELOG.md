@@ -1,3 +1,7 @@
+## [1.34.0] - 2026-12-03
+
+- Seed isolated Courier roles with least privilege and three administrative scopes. Preserve existing users, customized roles and DHOLE role grants. CI/staging pending.
+
 ## [1.33.0] - 2026-12-04
 
 - Register Galago Courier locker scopes; candidate pending staging.
