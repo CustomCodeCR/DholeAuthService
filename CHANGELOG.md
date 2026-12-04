@@ -1,3 +1,7 @@
+## [1.33.0] - 2026-12-04
+
+- Register Galago Courier locker scopes; candidate pending staging.
+
 ## [1.32.1] - 2026-12-03
 
 - Route private profile invalidation through the existing Notifications Redis/SignalR channel on both environments; no visible notification and no image or preferences in the event. Requires coordinated staging verification.
