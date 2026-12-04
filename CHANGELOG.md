@@ -1,3 +1,7 @@
+## [2.0.1] - 2026-12-04
+
+- PATCH: execute transactional scope reconciliation through the configured EF Core execution strategy; discard tracked state on retry, preserve atomic grants and outbox, invalidate affected caches after commit. Regression coverage enables Npgsql retries. Ecosystem 3.0.1; CI and staging validation pending.
+
 ## [2.0.0] - 2026-12-04
 
 - Replace retired CMS scope catalog with four corporate signature permissions; migrate equivalent existing grants in a transaction, remove obsolete grants and invalidate affected permission caches.
