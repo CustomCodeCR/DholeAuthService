@@ -211,6 +211,8 @@ public sealed class DatabaseSeeder(
                 .ExecuteDeleteAsync(cancellationToken);
         }
 
+        foreach (var userId in affectedUserIds)
+            dbContext.QueuePermissionRefresh(userId);
         await dbContext.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 

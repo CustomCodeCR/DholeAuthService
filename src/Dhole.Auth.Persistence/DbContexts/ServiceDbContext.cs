@@ -150,7 +150,9 @@ public sealed class ServiceDbContext(
     }
 
     // Derived Operations grants are persisted separately from direct and role scopes.
-    public void QueueOperationsTeamPermissionRefresh(Guid userId)
+    public void QueueOperationsTeamPermissionRefresh(Guid userId) => QueuePermissionRefresh(userId);
+
+    public void QueuePermissionRefresh(Guid userId)
     {
         if (AuthRealtimeInvalidation.IsEnabled(realtimeConfiguration))
             QueueSecurityEvent(userId, null, "refreshPermissions");
