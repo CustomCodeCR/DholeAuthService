@@ -13,6 +13,20 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: auth_test
+          POSTGRES_PASSWORD: auth_test
+          POSTGRES_DB: auth_identity_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U auth_test -d auth_identity_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - name: Checkout
@@ -40,4 +54,6 @@ jobs:
         run: dotnet build DholeAuthService.slnx --configuration Release --no-restore
 
       - name: Test
+        env:
+          AUTH_IDENTITY_TEST_POSTGRES: Host=localhost;Port=5432;Database=auth_identity_test;Username=auth_test;Password=auth_test
         run: dotnet test DholeAuthService.slnx --configuration Release --no-build --verbosity normal

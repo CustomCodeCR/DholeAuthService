@@ -28,7 +28,7 @@ public sealed class UserRepository(ServiceDbContext dbContext)
 
     public Task<User?> GetByEmailAsync(string email, CancellationToken cancellationToken = default)
     {
-        var value = email.Trim();
+        var value = email.Trim().ToLowerInvariant();
 
         return dbContext.Users.FirstOrDefaultAsync(
             x => x.Email == value && !x.IsDeleted,
@@ -82,7 +82,7 @@ public sealed class UserRepository(ServiceDbContext dbContext)
         CancellationToken cancellationToken = default
     )
     {
-        var value = email.Trim();
+        var value = email.Trim().ToLowerInvariant();
 
         return dbContext.Users.AnyAsync(x => x.Email == value && !x.IsDeleted, cancellationToken);
     }
