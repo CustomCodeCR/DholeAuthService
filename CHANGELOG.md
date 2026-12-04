@@ -1,3 +1,11 @@
+## [1.35.1] - 2026-12-04
+
+- Align the Courier deletion scope release with ecosystem 1.194.0 after concurrent monitoring release 1.193.0. No permission expansion for existing customized roles.
+
+## [1.35.0] - 2026-12-04
+
+- Register isolated Courier soft-delete permission; default grant to Courier Supervisor only, preserving least privilege. CI/staging pending.
+
 ## [1.34.0] - 2026-12-03
 
 - Promote only Courier scope catalog and least-privilege role seeding; preserve unrelated production Auth behavior.
