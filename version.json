@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
-  "version": "1.35.2",
-  "ecosystemVersion": "1.195.1",
-  "releaseId": "DH-20261204-AUTH-REUSE-1951",
+  "version": "2.0.0",
+  "ecosystemVersion": "3.0.0",
+  "releaseId": "DH-20261204-SIGNATURE-SCOPES-3000",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261204-AUTH-REUSE-1951"
+  "businessReleaseId": "DH-20261204-SIGNATURE-SCOPES-3000"
 }
