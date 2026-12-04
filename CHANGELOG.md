@@ -1,3 +1,7 @@
+## [1.34.0] - 2026-12-03
+
+- Promote only Courier scope catalog and least-privilege role seeding; preserve unrelated production Auth behavior.
+
 ## [1.32.1] - 2026-12-03
 
 - Promote persistent Auth profiles with private Notifications Redis/SignalR invalidation; no unrelated develop changes. Staging validation pending.

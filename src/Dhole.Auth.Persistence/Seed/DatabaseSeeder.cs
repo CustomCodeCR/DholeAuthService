@@ -41,6 +41,7 @@ public sealed class DatabaseSeeder(
     {
         await SeedRolesAsync(cancellationToken);
         await SeedScopesAsync(cancellationToken);
+        await SeedCourierRolesAsync(cancellationToken);
         await RetireUnrequestedAutoCreatedRolesAsync(cancellationToken);
         await EnsureAdministratorCredentialScopesAsync(cancellationToken);
         await AssignAllScopesToSuperUserAsync(cancellationToken);
@@ -101,6 +102,24 @@ public sealed class DatabaseSeeder(
             await dbContext.Roles.AddAsync(pricing, cancellationToken);
         }
 
+        await dbContext.SaveChangesAsync(cancellationToken);
+    }
+
+    // Do not overwrite manually customized roles or resurrect deleted ones.
+    private async Task SeedCourierRolesAsync(CancellationToken cancellationToken)
+    {
+        foreach (var (name, codes) in CourierRolePolicy.Grants)
+        {
+            if (await dbContext.Roles.IgnoreQueryFilters().AnyAsync(r => r.Name == name, cancellationToken))
+                continue;
+            var ids = await dbContext.Scopes.Where(s => s.IsActive && codes.Contains(s.Code))
+                .Select(s => s.Id).ToListAsync(cancellationToken);
+            if (ids.Count != codes.Length)
+                throw new InvalidOperationException("Faltan scopes requeridos para el rol Courier.");
+            var role = Role.Create(name, "Rol de negocio exclusivo de Courier.", isSystemRole: false);
+            foreach (var id in ids) role.AssignScope(id, assignedBy: null);
+            await dbContext.Roles.AddAsync(role, cancellationToken);
+        }
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 
