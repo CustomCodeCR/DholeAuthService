@@ -89,6 +89,8 @@ internal sealed class OutboxProcessor(
         // Profile invalidation is delivered through the existing private Notifications SignalR channel.
         if (eventName == "auth.user_profile.changed.v1")
             return "dhole.notifications.events";
+        if (eventName == "auth.security.changed.v1")
+            return "dhole.auth.realtime.v1";
         return configuration[$"Redis:Streams:Destinations:{eventName}"]
             ?? configuration["Redis:Streams:DefaultStreamName"]
             ?? "dhole.auth.events";

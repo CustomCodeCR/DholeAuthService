@@ -11,10 +11,11 @@ using Dhole.Auth.Domain.Users.Entities;
 using Dhole.Auth.Persistence.Auditing;
 using Dhole.Auth.Persistence.Messaging;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace Dhole.Auth.Persistence.DbContexts;
 
-public sealed class ServiceDbContext(DbContextOptions<ServiceDbContext> options)
+public sealed class ServiceDbContext(DbContextOptions<ServiceDbContext> options, IConfiguration? realtimeConfiguration = null)
     : AppDbContextBase(options)
 {
     private const string SourceService = "DholeAuthService";
@@ -54,6 +55,33 @@ public sealed class ServiceDbContext(DbContextOptions<ServiceDbContext> options)
 
         modelBuilder.ApplyConfiguration(new OutboxMessageConfiguration());
         modelBuilder.ApplyConfiguration(new InboxMessageConfiguration());
+    }
+
+    public void QueuePermissionRefresh(Guid userId)
+    {
+        if (AuthRealtimeInvalidation.IsEnabled(realtimeConfiguration))
+            QueueSecurityEvent(userId, null, "refreshPermissions");
+    }
+
+    private void QueueSecurityEvent(Guid userId, Guid? sessionId, string action)
+    {
+        var eventId = Guid.NewGuid();
+        var at = DateTimeOffset.UtcNow;
+        var correlationId =
+            (AuditExecutionContextAccessor.Current?.CorrelationId ?? eventId).ToString("D");
+        OutboxMessages.Add(new OutboxMessage
+        {
+            EventId = eventId,
+            EventType = AuthRealtimeInvalidation.SecurityType,
+            EventName = AuthRealtimeInvalidation.SecurityType,
+            SourceService = SourceService,
+            PayloadJson = AuthRealtimeInvalidation.SerializeSecurity(
+                eventId, userId, sessionId, action, correlationId, at),
+            CorrelationId = correlationId,
+            Status = OutboxMessageStatus.Pending,
+            RetryCount = 0,
+            CreatedAtUtc = at.UtcDateTime
+        });
     }
 
     private void AddDomainEventsToOutbox()
