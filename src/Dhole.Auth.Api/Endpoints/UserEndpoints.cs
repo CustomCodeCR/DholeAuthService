@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
+using Dhole.Auth.Domain.Shared;
 using CustomCodeFramework.Api.Responses;
 using CustomCodeFramework.Core.Pagination;
 using CustomCodeFramework.Cqrs.Dispatching;
@@ -128,7 +131,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersCreate);
+        ).AddEndpointFilter(HandleIdentityConflictAsync).RequireScope(AuthScopeNames.UsersCreate);
 
         group.MapPut(
             "/{userId:guid}",
@@ -153,7 +156,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersUpdate);
+        ).AddEndpointFilter(HandleIdentityConflictAsync).RequireScope(AuthScopeNames.UsersUpdate);
 
         group.MapPatch(
             "/{userId:guid}/password",
@@ -325,6 +328,26 @@ public static class UserEndpoints
         ).RequireScope(AuthScopeNames.UsersScopesRevoke);
 
         return app;
+    }
+
+    // Preserve the existing validation response even if two requests race past the pre-check.
+    private static async ValueTask<object?> HandleIdentityConflictAsync(
+        EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+    {
+        try
+        {
+            return await next(context);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException
+            { SqlState: PostgresErrorCodes.UniqueViolation, SchemaName: "auth", TableName: "Users",
+              ConstraintName: "IX_Users_email" or "IX_Users_user_name" })
+        {
+            var postgres = (PostgresException)ex.InnerException!;
+            var error = postgres.ConstraintName == "IX_Users_email"
+                ? AuthErrors.EmailAlreadyExists : AuthErrors.UserNameAlreadyExists;
+            return Results.BadRequest(ApiErrorResponse.Create(
+                error.Code, error.Message, context.HttpContext.TraceIdentifier));
+        }
     }
 
     private static bool TryParseUserType(string? value, out UserType userType)

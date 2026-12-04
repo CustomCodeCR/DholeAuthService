@@ -484,10 +484,12 @@ namespace Dhole.Auth.Persistence.Migrations
                         .HasName("p_k_users");
 
                     b.HasIndex("Email")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("NOT is_deleted");
 
                     b.HasIndex("UserName")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("NOT is_deleted");
 
                     b.ToTable("Users", "auth");
                 });

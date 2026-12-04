@@ -1,3 +1,7 @@
+## [1.35.2] - 2026-12-04
+
+- Release deleted user names and emails through partial PostgreSQL unique indexes; preserve historical users, audit and existing realtime/security events. Normalize email lookups and map concurrent live identity conflicts to existing validation responses. CI and staging pending.
+
 ## [1.35.1] - 2026-12-04
 
 - Align the Courier deletion scope release with ecosystem 1.194.0 after concurrent monitoring release 1.193.0. No permission expansion for existing customized roles.
