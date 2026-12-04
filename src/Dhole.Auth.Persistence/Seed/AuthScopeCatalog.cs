@@ -21,5 +21,6 @@ internal static class AuthScopeCatalog
             .. SrmScopes.All,
             .. OperationsScopes.All,
             .. AnalyticsScopes.All,
+            .. CourierScopes.All,
         ];
 }
