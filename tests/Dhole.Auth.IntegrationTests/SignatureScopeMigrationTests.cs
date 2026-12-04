@@ -29,7 +29,7 @@ public sealed class SignatureScopeMigrationTests
         var connectionString = Environment.GetEnvironmentVariable("AUTH_IDENTITY_TEST_POSTGRES");
         if (string.IsNullOrWhiteSpace(connectionString)) Assert.Inconclusive("Requires isolated PostgreSQL CI database.");
         var builder = new NpgsqlConnectionStringBuilder(connectionString!) { Database = "auth_signature_test_" + Guid.NewGuid().ToString("N"), Pooling = false };
-        var options = new DbContextOptionsBuilder<ServiceDbContext>().UseNpgsql(builder.ConnectionString).Options;
+        var options = new DbContextOptionsBuilder<ServiceDbContext>().UseNpgsql(builder.ConnectionString, npgsql => npgsql.EnableRetryOnFailure()).Options;
         try
         {
             Guid userId, roleId, oldViewId, existingEditId, directAssignmentId;
@@ -59,6 +59,7 @@ public sealed class SignatureScopeMigrationTests
             await using (var db = new ServiceDbContext(options))
             {
                 var seeder = new DatabaseSeeder(db, null!, cache, Options.Create(new SuperAdminSeedOptions()));
+                Assert.IsTrue(db.Database.CreateExecutionStrategy().RetriesOnFailure);
                 var method = typeof(DatabaseSeeder).GetMethod("SeedScopesAsync", BindingFlags.Instance | BindingFlags.NonPublic)!;
                 await (Task)method.Invoke(seeder, [CancellationToken.None])!;
             }

@@ -138,83 +138,92 @@ public sealed class DatabaseSeeder(
                 StringComparer.OrdinalIgnoreCase
             );
 
-        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
         var affectedUserIds = new HashSet<Guid>();
-        await MigrateSignatureGrantsAsync(affectedUserIds, cancellationToken);
-        var existingScopes = await dbContext.Scopes.ToListAsync(cancellationToken);
-
-        foreach (var scope in existingScopes)
+        var strategy = dbContext.Database.CreateExecutionStrategy();
+        await strategy.ExecuteAsync(async () =>
         {
-            if (!definitions.TryGetValue(scope.Code, out var definition))
+            // Each retry must reload persisted state and discard rolled-back tracked entities/outbox rows.
+            // SeedRolesAsync has already saved its changes before this method runs.
+            dbContext.ChangeTracker.Clear();
+            await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
+            var attemptUserIds = new HashSet<Guid>();
+            await MigrateSignatureGrantsAsync(attemptUserIds, cancellationToken);
+            var existingScopes = await dbContext.Scopes.ToListAsync(cancellationToken);
+
+            foreach (var scope in existingScopes)
             {
-                continue;
+                if (!definitions.TryGetValue(scope.Code, out var definition))
+                {
+                    continue;
+                }
+
+                scope.UpdateDefinition(definition.Name, definition.Description);
             }
 
-            scope.UpdateDefinition(definition.Name, definition.Description);
-        }
+            var existingCodes = existingScopes
+                .Select(x => x.Code)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-        var existingCodes = existingScopes
-            .Select(x => x.Code)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        foreach (var definition in definitions.Values)
-        {
-            if (existingCodes.Contains(definition.Code))
+            foreach (var definition in definitions.Values)
             {
-                continue;
+                if (existingCodes.Contains(definition.Code))
+                {
+                    continue;
+                }
+
+                await dbContext.Scopes.AddAsync(
+                    Scope.Create(definition.Code, definition.Name, definition.Description),
+                    cancellationToken
+                );
             }
 
-            await dbContext.Scopes.AddAsync(
-                Scope.Create(definition.Code, definition.Name, definition.Description),
-                cancellationToken
-            );
-        }
+            var obsoleteScopeIds = existingScopes
+                .Where(x => !definitions.ContainsKey(x.Code))
+                .Select(x => x.Id)
+                .ToArray();
 
-        var obsoleteScopeIds = existingScopes
-            .Where(x => !definitions.ContainsKey(x.Code))
-            .Select(x => x.Id)
-            .ToArray();
-
-        if (obsoleteScopeIds.Length > 0)
-        {
-            var directUsers = await dbContext.UserScopes
-                .Where(x => obsoleteScopeIds.Contains(x.ScopeId))
-                .Select(x => x.UserId)
-                .Distinct()
-                .ToListAsync(cancellationToken);
-            affectedUserIds.UnionWith(directUsers);
-
-            var affectedRoleIds = await dbContext.RoleScopes
-                .Where(x => obsoleteScopeIds.Contains(x.ScopeId))
-                .Select(x => x.RoleId)
-                .Distinct()
-                .ToListAsync(cancellationToken);
-
-            if (affectedRoleIds.Count > 0)
+            if (obsoleteScopeIds.Length > 0)
             {
-                var roleUsers = await dbContext.UserRoles
-                    .Where(x => affectedRoleIds.Contains(x.RoleId))
+                var directUsers = await dbContext.UserScopes
+                    .Where(x => obsoleteScopeIds.Contains(x.ScopeId))
                     .Select(x => x.UserId)
                     .Distinct()
                     .ToListAsync(cancellationToken);
-                affectedUserIds.UnionWith(roleUsers);
+                attemptUserIds.UnionWith(directUsers);
+
+                var affectedRoleIds = await dbContext.RoleScopes
+                    .Where(x => obsoleteScopeIds.Contains(x.ScopeId))
+                    .Select(x => x.RoleId)
+                    .Distinct()
+                    .ToListAsync(cancellationToken);
+
+                if (affectedRoleIds.Count > 0)
+                {
+                    var roleUsers = await dbContext.UserRoles
+                        .Where(x => affectedRoleIds.Contains(x.RoleId))
+                        .Select(x => x.UserId)
+                        .Distinct()
+                        .ToListAsync(cancellationToken);
+                    attemptUserIds.UnionWith(roleUsers);
+                }
+
+                await dbContext.UserScopes
+                    .Where(x => obsoleteScopeIds.Contains(x.ScopeId))
+                    .ExecuteDeleteAsync(cancellationToken);
+                await dbContext.RoleScopes
+                    .Where(x => obsoleteScopeIds.Contains(x.ScopeId))
+                    .ExecuteDeleteAsync(cancellationToken);
+                await dbContext.Scopes
+                    .Where(x => obsoleteScopeIds.Contains(x.Id))
+                    .ExecuteDeleteAsync(cancellationToken);
             }
 
-            await dbContext.UserScopes
-                .Where(x => obsoleteScopeIds.Contains(x.ScopeId))
-                .ExecuteDeleteAsync(cancellationToken);
-            await dbContext.RoleScopes
-                .Where(x => obsoleteScopeIds.Contains(x.ScopeId))
-                .ExecuteDeleteAsync(cancellationToken);
-            await dbContext.Scopes
-                .Where(x => obsoleteScopeIds.Contains(x.Id))
-                .ExecuteDeleteAsync(cancellationToken);
-        }
-
-        foreach (var userId in affectedUserIds)
-            dbContext.QueuePermissionRefresh(userId);
-        await dbContext.SaveChangesAsync(cancellationToken);
-        await transaction.CommitAsync(cancellationToken);
+            foreach (var userId in attemptUserIds)
+                dbContext.QueuePermissionRefresh(userId);
+            await dbContext.SaveChangesAsync(cancellationToken);
+            affectedUserIds.UnionWith(attemptUserIds);
+            await transaction.CommitAsync(cancellationToken);
+        });
 
         foreach (var userId in affectedUserIds)
         {
