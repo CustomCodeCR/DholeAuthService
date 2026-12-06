@@ -1,3 +1,7 @@
+## [2.1.0] - 2026-12-06
+
+- Add independent integrations.webhooks.read scope to the existing authorization catalog and SuperUsuario synchronization; no automatic grants to unrelated roles.
+
 ## [2.0.1] - 2026-12-04
 
 - PATCH: execute transactional scope reconciliation through the configured EF Core execution strategy; discard tracked state on retry, preserve atomic grants and outbox, invalidate affected caches after commit. Regression coverage enables Npgsql retries. Ecosystem 3.0.1; CI and staging validation pending.
