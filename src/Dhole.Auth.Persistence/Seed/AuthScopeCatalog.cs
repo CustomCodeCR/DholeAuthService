@@ -17,6 +17,7 @@ internal static class AuthScopeCatalog
             .. ContentScopes.All,
             .. DynamicsScopes.All,
             .. ThirdPartyScopes.All,
+            .. WebhookScopes.All,
             .. CrmScopes.All,
             .. SrmScopes.All,
             .. OperationsScopes.All,

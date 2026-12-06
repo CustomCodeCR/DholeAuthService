@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
-  "version": "2.0.1",
-  "ecosystemVersion": "3.0.1",
-  "releaseId": "DH-20261204-SIGNATURE-SEED-RETRY-301",
+  "version": "2.1.0",
+  "ecosystemVersion": "3.3.0",
+  "releaseId": "DH-20261206-WEBHOOKS-CONSOLE-330",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261204-SIGNATURE-SEED-RETRY-301"
+  "businessReleaseId": "DH-20261206-WEBHOOKS-CONSOLE-330"
 }
