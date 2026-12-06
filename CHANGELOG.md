@@ -1,3 +1,7 @@
+## [2.2.0] - 2026-12-06
+
+- Register separate least-privilege webhook management scope for disabled OAuth subscription drafts.
+
 ## [2.1.0] - 2026-12-06
 
 - Add independent integrations.webhooks.read scope to the existing authorization catalog and SuperUsuario synchronization; no automatic grants to unrelated roles.
