@@ -30,6 +30,7 @@ public sealed class Session : AggregateRoot<Guid>
     }
 
     public Guid UserId { get; private set; }
+    public string SystemCode { get; private set; } = "erp";
     public string RefreshTokenHash { get; private set; } = string.Empty;
 
     public string? IpAddress { get; private set; }
@@ -49,7 +50,8 @@ public sealed class Session : AggregateRoot<Guid>
         string refreshTokenHash,
         DateTime expiresAt,
         string? ipAddress,
-        string? userAgent
+        string? userAgent,
+        string systemCode = "erp"
     )
     {
         var session = new Session(
@@ -61,6 +63,7 @@ public sealed class Session : AggregateRoot<Guid>
             userAgent
         );
 
+        session.SystemCode = systemCode;
         session.AddDomainEvent(
             new SessionCreatedDomainEvent(
                 session.Id,
