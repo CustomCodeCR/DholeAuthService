@@ -1,3 +1,7 @@
+## [2.2.1] - 2026-12-07
+
+- Grant existing system Administrator role the two webhook staff scopes for disabled subscription management; retain explicit scope authorization, cache invalidation and no grant to business roles or carrier clients.
+
 ## [2.2.0] - 2026-12-06
 
 - Register separate least-privilege webhook management scope for disabled OAuth subscription drafts.
