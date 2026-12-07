@@ -157,7 +157,8 @@ public static class UserEndpoints
                         request.DisplayName,
                         userType,
                         request.Password,
-                        httpContext.GetCurrentUserId()
+                        httpContext.GetCurrentUserId(),
+                        request.Systems
                     ),
                     cancellationToken
                 );
@@ -182,7 +183,8 @@ public static class UserEndpoints
                         request.UserName,
                         request.Email,
                         request.DisplayName,
-                        httpContext.GetCurrentUserId()
+                        httpContext.GetCurrentUserId(),
+                        request.Systems
                     ),
                     cancellationToken
                 );
@@ -400,10 +402,11 @@ public static class UserEndpoints
         string Email,
         string DisplayName,
         string UserType,
-        string Password
+        string Password,
+        IReadOnlyCollection<string>? Systems = null
     );
 
-    private sealed record UpdateUserRequest(string UserName, string Email, string DisplayName);
+    private sealed record UpdateUserRequest(string UserName, string Email, string DisplayName, IReadOnlyCollection<string>? Systems = null);
 
     private sealed record ChangeUserPasswordRequest(string Password);
 

@@ -454,6 +454,10 @@ namespace Dhole.Auth.Persistence.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("password_hash");
 
+                    b.Property<int>("SystemAccessMask")
+                        .HasColumnType("integer")
+                        .HasColumnName("system_access_mask");
+
                     b.Property<int>("TokenVersion")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer")

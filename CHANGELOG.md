@@ -1,5 +1,7 @@
 ## [2.3.0] - 2026-12-07 (candidate)
 
+- Persist independent system grants for user create/update and list, preserve legacy ERP/Courier entry behavior in migration, and record changes in audit and realtime invalidation. Internal/External remains a backend identity classification for compatibility.
+
 - Add a read-only administrator profile projection behind both user-view and dedicated profile-view scopes; reject impersonation, keep private owner write and image routes unchanged, and never return image bytes. Register the new scope for existing Administrator and SuperUsuario roles via the existing seed flow.
 
 ## [2.2.1] - 2026-12-07

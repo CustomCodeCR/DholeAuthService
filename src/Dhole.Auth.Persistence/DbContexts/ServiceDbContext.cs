@@ -136,7 +136,8 @@ public sealed class ServiceDbContext(
             var tracked = users.FirstOrDefault(u => u.Id == userId);
             var forceLogout = tracked is not null &&
                 (tracked.IsLocked || !tracked.IsActive || tracked.IsDeleted ||
-                 tracked.DomainEvents.Any(e => e is UserPasswordChangedDomainEvent));
+                 tracked.DomainEvents.Any(e => e is UserPasswordChangedDomainEvent) ||
+                 Entry(tracked).Property(u => u.SystemAccessMask).IsModified);
             QueueSecurityEvent(userId, null, forceLogout ? "forceLogout" : "refreshPermissions");
         }
 
