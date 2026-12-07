@@ -79,6 +79,18 @@ public static class UserEndpoints
             }
         ).RequireScope(AuthScopeNames.UsersView);
 
+        // Administrative read only; the owner-only profile routes remain unchanged.
+        group.MapGet("/{userId:guid}/profile", async (
+            Guid userId, HttpContext http, ServiceDbContext db, CancellationToken ct) =>
+        {
+            http.Response.Headers["Cache-Control"] = "private, no-store";
+            if (http.IsImpersonating()) return Results.Forbid();
+            if (!await db.Users.AsNoTracking().AnyAsync(x => x.Id == userId && !x.IsDeleted, ct))
+                return Results.NotFound();
+
+            return await UserProfileEndpoints.ReadProfileAsync(db, userId, ct);
+        }).RequireScope(AuthScopeNames.UsersView).RequireScope(AuthScopeNames.UsersProfileView);
+
         group.MapGet(
             "/{userId:guid}/roles",
             async (Guid userId, IQueryDispatcher dispatcher, CancellationToken cancellationToken) =>

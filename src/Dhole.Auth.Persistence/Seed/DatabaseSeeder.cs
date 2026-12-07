@@ -320,6 +320,7 @@ public sealed class DatabaseSeeder(
             AuthConstants.Scopes.UserSendCredentials,
             AuthConstants.Scopes.UserImpersonate,
             AuthConstants.Scopes.UserView,
+            AuthConstants.Scopes.UserProfileView,
             "crm.lead.read",
             "crm.lead.read-all",
             "crm.lead.create",

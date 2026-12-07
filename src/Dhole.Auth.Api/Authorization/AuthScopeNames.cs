@@ -4,6 +4,7 @@ internal static class AuthScopeNames
 {
     public const string UsersCreate = "auth.users.create";
     public const string UsersView = "auth.users.view";
+    public const string UsersProfileView = "auth.users.profile.view";
     public const string UsersUpdate = "auth.users.update";
     public const string UsersDelete = "auth.users.delete";
     public const string UsersSetActive = "auth.users.set-active";
