@@ -6,6 +6,7 @@ internal static class AuthScopes
         [
             ScopeCatalog.Create("auth.users.create", "Crear usuarios", "Permite crear usuarios."),
             ScopeCatalog.Create("auth.users.view", "Ver usuarios", "Permite ver usuarios."),
+            ScopeCatalog.Create("auth.users.profile.view", "Ver preferencias de usuarios", "Permite consultar las preferencias guardadas de otro usuario, sin modificar el perfil ni acceder a las imágenes."),
             ScopeCatalog.Create(
                 "auth.users.update",
                 "Actualizar usuarios",
