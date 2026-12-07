@@ -28,6 +28,9 @@ public sealed class CreateUserCommandHandler(
         if (await users.ExistsByEmailAsync(command.Email, cancellationToken))
             return Result.Failure<Guid>(AuthErrors.EmailAlreadyExists);
 
+        var systemMask = UserSystemAccess.LegacyMask;
+        if (command.Systems is not null && !UserSystemAccess.TryParse(command.Systems, out systemMask))
+            return Result.Failure<Guid>(AuthErrors.InvalidSystems);
         var passwordHash = passwordHasher.Hash(command.Password);
 
         var user = User.Create(
@@ -36,7 +39,8 @@ public sealed class CreateUserCommandHandler(
             command.DisplayName,
             command.UserType,
             passwordHash,
-            command.CreatedBy
+            command.CreatedBy,
+            systemMask
         );
 
         await users.AddAsync(user, cancellationToken);
@@ -56,6 +60,7 @@ public sealed class CreateUserCommandHandler(
                     createdUserEmail = user.Email,
                     displayName = user.DisplayName,
                     userType = user.UserType.ToString(),
+                    systems = UserSystemAccess.Codes(user.SystemAccessMask),
                 }
             ),
             cancellationToken

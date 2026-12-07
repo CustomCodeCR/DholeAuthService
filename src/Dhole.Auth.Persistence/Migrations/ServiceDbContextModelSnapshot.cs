@@ -347,6 +347,12 @@ namespace Dhole.Auth.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("revoked_by");
 
+                    b.Property<string>("SystemCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("system_code");
+
                     b.Property<string>("UserAgent")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)")
@@ -453,6 +459,10 @@ namespace Dhole.Auth.Persistence.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
                         .HasColumnName("password_hash");
+
+                    b.Property<int>("SystemAccessMask")
+                        .HasColumnType("integer")
+                        .HasColumnName("system_access_mask");
 
                     b.Property<int>("TokenVersion")
                         .ValueGeneratedOnAdd()

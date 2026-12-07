@@ -8,5 +8,6 @@ public sealed record UpdateUserCommand(
     string UserName,
     string Email,
     string DisplayName,
-    Guid? UpdatedBy
+    Guid? UpdatedBy,
+    IReadOnlyCollection<string>? Systems = null
 ) : ICommand<Result>;

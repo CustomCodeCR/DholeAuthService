@@ -17,6 +17,7 @@ public static class AuthConstants
         // Users
         public const string UserCreate = "auth.users.create";
         public const string UserView = "auth.users.view";
+        public const string UserProfileView = "auth.users.profile.view";
         public const string UserUpdate = "auth.users.update";
         public const string UserDelete = "auth.users.delete";
         public const string UserSetActive = "auth.users.set-active";

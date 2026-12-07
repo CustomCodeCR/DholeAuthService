@@ -8,5 +8,6 @@ public sealed record LoginCommand(
     string Email,
     string Password,
     string? IpAddress,
-    string? UserAgent
+    string? UserAgent,
+    string System = "erp"
 ) : ICommand<Result<LoginResponse>>;

@@ -90,6 +90,12 @@ public sealed class LoginCommandHandler(
             return Result.Failure<LoginResponse>(AuthErrors.InvalidCredentials);
         }
 
+        if (!UserSystemAccess.Allows(user.SystemAccessMask, command.System))
+        {
+            await AuditLoginFailedAsync(email, user.Id, user.UserName, "system_access_denied", "Auth.SystemAccessDenied", cancellationToken);
+            return Result.Failure<LoginResponse>(AuthErrors.SystemAccessDenied);
+        }
+
         var permissions = await effectivePermissionService.GetAsync(user.Id, cancellationToken);
 
         var accessTokenExpiresAt = DateTime.UtcNow.AddMinutes(30);
@@ -121,7 +127,8 @@ public sealed class LoginCommandHandler(
             refreshTokenHash,
             refreshTokenExpiresAt,
             command.IpAddress,
-            command.UserAgent
+            command.UserAgent,
+            command.System
         );
 
         await sessions.AddAsync(session, cancellationToken);
@@ -136,7 +143,8 @@ public sealed class LoginCommandHandler(
             permissions.Roles.ToList(),
             permissions.EffectiveScopes.ToList(),
             user.TokenVersion,
-            accessTokenExpiresAt
+            accessTokenExpiresAt,
+            UserSystemAccess.Claims(user.SystemAccessMask, command.System)
         );
 
         await audit.PublishAsync(
@@ -155,6 +163,7 @@ public sealed class LoginCommandHandler(
                     userName = user.UserName,
                     email = user.Email,
                     userType = user.UserType.ToString(),
+                    system = command.System,
                     roles = permissions.Roles.OrderBy(x => x).ToArray(),
                     effectiveScopes = permissions.EffectiveScopes.OrderBy(x => x).ToArray(),
                     accessTokenExpiresAt,

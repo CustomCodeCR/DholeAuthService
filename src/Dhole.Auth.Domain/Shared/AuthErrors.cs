@@ -4,6 +4,10 @@ namespace Dhole.Auth.Domain.Shared;
 
 public static class AuthErrors
 {
+    public static readonly Error InvalidSystems = new("Auth.InvalidSystems", "La selección de sistemas no es válida.");
+    public static readonly Error SystemAccessDenied = new("Auth.SystemAccessDenied", "El usuario no tiene acceso a este sistema.");
+    public static readonly Error NoSystemAccess = new("Auth.NoSystemAccess", "Asigne al menos un sistema antes de enviar credenciales.");
+
     public static readonly Error EmailRequired = new(
         "Auth.EmailRequired",
         "El correo electrónico es obligatorio."

@@ -40,8 +40,11 @@ public sealed class UpdateUserCommandHandler(
             return Result.Failure(AuthErrors.EmailAlreadyExists);
 
         var before = UserAuditSnapshot.From(user);
-
-        user.UpdateProfile(command.UserName, command.Email, command.DisplayName, command.UpdatedBy);
+        var previousMask = user.SystemAccessMask;
+        var systemMask = previousMask;
+        if (command.Systems is not null && !UserSystemAccess.TryParse(command.Systems, out systemMask))
+            return Result.Failure(AuthErrors.InvalidSystems);
+        user.UpdateProfile(command.UserName, command.Email, command.DisplayName, command.UpdatedBy, systemMask);
 
         var after = UserAuditSnapshot.From(user);
 
@@ -65,10 +68,12 @@ public sealed class UpdateUserCommandHandler(
                     afterEmail = after.Email,
                     beforeDisplayName = before.DisplayName,
                     afterDisplayName = after.DisplayName,
+                    beforeSystems = UserSystemAccess.Codes(previousMask),
+                    afterSystems = UserSystemAccess.Codes(user.SystemAccessMask),
                 },
                 Metadata: new
                 {
-                    changedFields = GetChangedFields(before, after),
+                    changedFields = GetChangedFields(before, after).Concat(previousMask == systemMask ? Array.Empty<string>() : new[] { "systems" }).ToArray(),
                 }
             ),
             cancellationToken

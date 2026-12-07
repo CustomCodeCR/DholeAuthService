@@ -16,6 +16,7 @@ internal sealed class SessionConfiguration : EntityTypeConfigurationBase<Session
         builder.Property(x => x.Id).ValueGeneratedNever();
 
         builder.Property(x => x.UserId).IsRequired();
+        builder.Property(x => x.SystemCode).HasMaxLength(20).IsRequired();
 
         builder.Property(x => x.RefreshTokenHash).HasMaxLength(500).IsRequired();
 

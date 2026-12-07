@@ -6,6 +6,7 @@ using Dhole.Auth.Application.Permissions;
 using Dhole.Auth.Application.Users;
 using Dhole.Auth.Contracts.Users;
 using Dhole.Auth.Domain.Users.Entities;
+using Dhole.Auth.Domain.Shared;
 using Dhole.Auth.Persistence.DbContexts;
 using Microsoft.EntityFrameworkCore;
 
@@ -133,6 +134,7 @@ public sealed class UserRepository(ServiceDbContext dbContext, IEffectivePermiss
                 x.Email,
                 x.DisplayName,
                 x.UserType,
+                x.SystemAccessMask,
                 x.IsActive,
                 x.IsLocked,
                 x.LastLoginAt,
@@ -150,7 +152,8 @@ public sealed class UserRepository(ServiceDbContext dbContext, IEffectivePermiss
                 x.IsActive,
                 x.IsLocked,
                 x.LastLoginAt,
-                ProtectedSeedUserGuard.IsProtected(x.Email)
+                ProtectedSeedUserGuard.IsProtected(x.Email),
+                UserSystemAccess.Codes(x.SystemAccessMask)
             ))
             .ToList();
 
