@@ -7,6 +7,8 @@ using Dhole.Auth.Application.Auth.StartImpersonation;
 using Dhole.Auth.Application.Auth.StopImpersonation;
 using Dhole.Auth.Application.Users.ChangeUserPassword;
 using Dhole.Auth.Domain.Shared;
+using Dhole.Auth.Persistence.DbContexts;
+using Microsoft.EntityFrameworkCore;
 
 namespace Dhole.Auth.Api.Endpoints;
 
@@ -40,6 +42,29 @@ public static class AuthEndpoints
                     : Results.BadRequest(result.Error);
             }
         );
+
+        // Gateway delegates the original authenticated user session. Never accept
+        // a user ID or a grant supplied by the caller as authorization evidence.
+        group.MapGet("/system-access/{system}", async (
+            string system, HttpContext http, ServiceDbContext db, CancellationToken ct) =>
+        {
+            http.Response.Headers["Cache-Control"] = "private, no-store";
+            var userId = http.GetCurrentUserId();
+            var sessionId = http.GetCurrentSessionId();
+            if (userId is null || sessionId is null) return Results.Unauthorized();
+            var account = await db.Users.AsNoTracking()
+                .Where(u => u.Id == userId && u.IsActive && !u.IsLocked && !u.IsDeleted)
+                .Select(u => new { u.SystemAccessMask, u.MustChangePassword })
+                .SingleOrDefaultAsync(ct);
+            if (account is null || !UserSystemAccess.Allows(account.SystemAccessMask, system))
+                return Results.Forbid();
+            if (account.MustChangePassword)
+                return Results.Json(new { code = "Auth.PasswordChangeRequired", message = "Debe cambiar su contraseña temporal." }, statusCode: 403);
+            var now = DateTime.UtcNow;
+            var activeSession = await db.Sessions.AsNoTracking().AnyAsync(
+                s => s.Id == sessionId && s.UserId == userId && !s.IsRevoked && s.ExpiresAt > now, ct);
+            return activeSession ? Results.NoContent() : Results.Unauthorized();
+        }).RequireAuthorization();
 
         group.MapPost(
             "/change-password",
