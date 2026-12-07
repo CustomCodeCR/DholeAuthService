@@ -76,11 +76,15 @@ public sealed class OperationsTeamScopePolicyTests
     public void DepartmentScopesDoNotGrantTeamAdministrationOrDelete()
     {
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("TRANSITO", false), "operations.transit.manage");
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("TRANSITO", false), "operations.transit.update");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("TRANSITO", false), "operations.destination.update");
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("PANAMA", false), "operations.panama.manage");
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COSTA_RICA", false), "operations.costa-rica.manage");
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · Centroamérica"), "operations.central-america.manage");
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · FTL"), "operations.land.manage");
         CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false), "operations.land.manage");
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · FCL internacional"), "operations.land.manage");
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · LCL y Aéreo internacional"), "operations.land.manage");
         CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("APERTURAS", true), "operations.case.delete");
         CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("APERTURAS", true), "operations.team.member.assign");
     }
@@ -104,12 +108,13 @@ public sealed class OperationsTeamScopePolicyTests
     {
         var user = Guid.NewGuid();
         var eligible = new HashSet<Guid> { user };
-        foreach (var (department, country) in new[] { ("PANAMA", "pa"), ("COSTA_RICA", "cr"), ("DESTINO_NI", "ni"), ("DESTINO_HN", "hn"), ("DESTINO_SV", "sv"), ("DESTINO_GT", "gt") })
+        foreach (var (department, country) in new[] { ("PANAMA", "pa"), ("COSTA_RICA", "cr"), ("DESTINO_NI", "ni"), ("DESTINO_HN", "hn"), ("DESTINO_SV", "sv"), ("DESTINO_GT", "gt"), ("DESTINO_CO", "co"), ("DESTINO_CW", "cw") })
         {
             var grants = OperationsTeamScopePolicy.Resolve([new(user, department, false)], eligible);
             Assert.IsTrue(grants.Contains(new(user, "operations.destination.read")));
             Assert.IsTrue(grants.Contains(new(user, "operations.destination." + country)));
-            Assert.AreEqual(1, grants.Count(g => g.ScopeCode.StartsWith("operations.destination.") && g.ScopeCode != "operations.destination.read"));
+            Assert.IsTrue(grants.Contains(new(user, "operations.destination.update")));
+            Assert.AreEqual(1, grants.Count(g => g.ScopeCode.StartsWith("operations.destination.") && g.ScopeCode != "operations.destination.read" && g.ScopeCode != "operations.destination.update"));
             Assert.IsFalse(grants.Contains(new(user, "operations.destination.all")));
             Assert.IsFalse(grants.Contains(new(user, "operations.finance.manage")));
         }
@@ -126,7 +131,8 @@ public sealed class OperationsTeamScopePolicyTests
             CollectionAssert.DoesNotContain(scopes, "operations.document.delete");
             CollectionAssert.DoesNotContain(scopes, "reports.templates.view");
         }
-        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("FINANZAS", false));
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.finance.manage");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.closure.financial.approve");
     }
 
     [TestMethod]
@@ -139,6 +145,21 @@ public sealed class OperationsTeamScopePolicyTests
         }
         foreach (var department in new[] { "COORDINACION_ORIGEN", "PANAMA", "COSTA_RICA", "DESTINO_NI", "DESTINO_HN", "DESTINO_SV", "DESTINO_GT" })
             CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes(department, false), "operations.cost.validate");
+    }
+
+    [TestMethod]
+    public void ClosureApprovalsAreIndependentAndRequireTheCorrespondingLeadership()
+    {
+        var ops = OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD");
+        var finance = OperationsTeamScopePolicy.Scopes("FINANZAS", true, "FINANCE_HEAD");
+        CollectionAssert.Contains(ops, "operations.closure.operational.approve");
+        CollectionAssert.DoesNotContain(ops, "operations.closure.financial.approve");
+        CollectionAssert.Contains(finance, "operations.closure.financial.approve");
+        CollectionAssert.DoesNotContain(finance, "operations.closure.operational.approve");
+        CollectionAssert.DoesNotContain(finance, "operations.case.read-all");
+        CollectionAssert.DoesNotContain(finance, "pricing.rate.update");
+        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "FINANCE_HEAD"));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("FINANZAS", true, "OPERATIONS_HEAD"));
     }
 
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository

@@ -5,12 +5,14 @@ namespace Dhole.Auth.Persistence.Seed;
 public static class OperationsTeamScopePolicy
 {
     public static bool Supports(string department) =>
-        department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT";
+        department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "FINANZAS";
 
     public static bool SupportsMembership(Membership member) =>
         Supports(member.DepartmentCode) && (member.RoleCode switch
         {
-            null or "OPERATOR" or "TEAM_SUPERVISOR" or "LOGISTICS_MANAGER" or "OPERATIONS_HEAD" => true,
+            "FINANCE_HEAD" => member.DepartmentCode == "FINANZAS",
+            null or "OPERATOR" or "TEAM_SUPERVISOR" => true,
+            "LOGISTICS_MANAGER" or "OPERATIONS_HEAD" => member.DepartmentCode != "FINANZAS",
             "ORIGIN_SUPERVISOR" => member.DepartmentCode == "COORDINACION_ORIGEN",
             _ => false
         });
@@ -18,8 +20,16 @@ public static class OperationsTeamScopePolicy
     public static string[] Scopes(string department, bool supervisor, string? roleCode = null, string? teamName = null)
     {
         if (!SupportsMembership(new(Guid.Empty, department, supervisor, roleCode))) return [];
+        if (department == "FINANZAS")
+        {
+            // Financial data remains subject to Operations case visibility; only the
+            // finance head can perform the independent approval, never a rate write.
+            return roleCode == "FINANCE_HEAD"
+                ? ["operations.case.read", "operations.cost.read", "operations.finance.manage", "operations.realtime.read", "operations.closure.financial.approve"]
+                : ["operations.case.read", "operations.cost.read", "operations.finance.manage", "operations.realtime.read"];
+        }
         if (roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD")
-            return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read"];
+            return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read", .. (roleCode == "OPERATIONS_HEAD" ? new[] { "operations.closure.operational.approve", "operations.itinerary.configure", "operations.transit.read" } : Array.Empty<string>())];
         if (roleCode == "ORIGIN_SUPERVISOR")
             return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read"];
         string[] scopes = department switch
@@ -30,22 +40,24 @@ public static class OperationsTeamScopePolicy
                 "operations.origin.departure.confirm", "operations.internal-note.read",
                 "operations.internal-note.create", "operations.document.manage", "operations.realtime.read"],
             "DOCUMENTACION" => ["operations.case.read", "operations.document.manage", "operations.realtime.read"],
-            "TRANSITO" => ["operations.case.read", "operations.transit.manage", "operations.realtime.read"],
-            "PANAMA" => ["operations.case.read", "operations.panama.manage", "operations.destination.read", "operations.destination.pa", "operations.realtime.read"],
-            "COSTA_RICA" => ["operations.case.read", "operations.costa-rica.manage", "operations.destination.read", "operations.destination.cr", "operations.realtime.read"],
-            "DESTINO_NI" => ["operations.case.read", "operations.destination.read", "operations.destination.ni", "operations.realtime.read"],
-            "DESTINO_HN" => ["operations.case.read", "operations.destination.read", "operations.destination.hn", "operations.realtime.read"],
-            "DESTINO_SV" => ["operations.case.read", "operations.destination.read", "operations.destination.sv", "operations.realtime.read"],
-            "DESTINO_GT" => ["operations.case.read", "operations.destination.read", "operations.destination.gt", "operations.realtime.read"],
+            "TRANSITO" => ["operations.case.read", "operations.transit.manage", "operations.transit.read", "operations.transit.update", "operations.realtime.read"],
+            "PANAMA" => ["operations.case.read", "operations.panama.manage", "operations.destination.read", "operations.destination.update", "operations.destination.pa", "operations.realtime.read"],
+            "COSTA_RICA" => ["operations.case.read", "operations.costa-rica.manage", "operations.destination.read", "operations.destination.update", "operations.destination.cr", "operations.realtime.read"],
+            "DESTINO_NI" => ["operations.case.read", "operations.destination.read", "operations.destination.update", "operations.destination.ni", "operations.realtime.read"],
+            "DESTINO_HN" => ["operations.case.read", "operations.destination.read", "operations.destination.update", "operations.destination.hn", "operations.realtime.read"],
+            "DESTINO_SV" => ["operations.case.read", "operations.destination.read", "operations.destination.update", "operations.destination.sv", "operations.realtime.read"],
+            "DESTINO_GT" => ["operations.case.read", "operations.destination.read", "operations.destination.update", "operations.destination.gt", "operations.realtime.read"],
+            "DESTINO_CO" => ["operations.case.read", "operations.destination.read", "operations.destination.update", "operations.destination.co", "operations.realtime.read"],
+            "DESTINO_CW" => ["operations.case.read", "operations.destination.read", "operations.destination.update", "operations.destination.cw", "operations.realtime.read"],
             _ => []
         };
         scopes = [.. scopes, "operations.cost.read", "operations.document.upload"];
-        if (department is "COORDINACION_ORIGEN" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT")
+        if (department is "COORDINACION_ORIGEN" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW")
             scopes = [.. scopes, "operations.cost.validate"];
         if (department == "COORDINACION_ORIGEN")
         {
             if (teamName == "Origen · Centroamérica") scopes = [.. scopes, "operations.central-america.manage"];
-            if (teamName is "Origen · Transporte terrestre" or "Origen · FTL" or "Origen · LTL") scopes = [.. scopes, "operations.land.manage"];
+            if (teamName is "Origen · Transporte terrestre" or "Origen · FTL" or "Origen · LTL" or "Origen · FCL internacional" or "Origen · LCL y Aéreo internacional") scopes = [.. scopes, "operations.land.manage"];
         }
         return (roleCode == "TEAM_SUPERVISOR" || (roleCode is null && supervisor))
             ? [.. scopes, "operations.audit.read"] : scopes;
