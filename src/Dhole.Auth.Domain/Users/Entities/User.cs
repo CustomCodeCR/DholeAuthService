@@ -1,5 +1,6 @@
 using CustomCodeFramework.Core.Domain.Entities;
 using Dhole.Auth.Domain.Users.Enums;
+using Dhole.Auth.Domain.Shared;
 using Dhole.Auth.Domain.Users.Events;
 
 namespace Dhole.Auth.Domain.Users.Entities;
@@ -42,6 +43,7 @@ public sealed class User : SoftDeletableAggregateRoot<Guid>
     public string DisplayName { get; private set; } = string.Empty;
     public UserType UserType { get; private set; }
     public string PasswordHash { get; private set; } = string.Empty;
+    public int SystemAccessMask { get; private set; } = UserSystemAccess.LegacyMask;
 
     public bool IsActive { get; private set; }
     public bool IsLocked { get; private set; }
@@ -65,7 +67,8 @@ public sealed class User : SoftDeletableAggregateRoot<Guid>
         string displayName,
         UserType userType,
         string passwordHash,
-        Guid? createdBy
+        Guid? createdBy,
+        int systemAccessMask = UserSystemAccess.LegacyMask
     )
     {
         var user = new User(
@@ -78,6 +81,7 @@ public sealed class User : SoftDeletableAggregateRoot<Guid>
             createdBy
         );
 
+        user.SystemAccessMask = systemAccessMask;
         user.AddDomainEvent(
             new UserCreatedDomainEvent(
                 user.Id,
@@ -95,9 +99,11 @@ public sealed class User : SoftDeletableAggregateRoot<Guid>
         string userName,
         string email,
         string displayName,
-        Guid? updatedBy = null
+        Guid? updatedBy = null,
+        int? systemAccessMask = null
     )
     {
+        if (systemAccessMask.HasValue) SystemAccessMask = systemAccessMask.Value;
         UserName = userName.Trim();
         Email = email.Trim().ToLowerInvariant();
         DisplayName = displayName.Trim();

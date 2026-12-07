@@ -102,6 +102,31 @@ public sealed class ServiceDbContext(DbContextOptions<ServiceDbContext> options,
 
         foreach (var aggregateRoot in aggregateRoots)
         {
+            if (aggregateRoot is User user &&
+                AuthRealtimeInvalidation.IsEnabled(realtimeConfiguration) &&
+                Entry(user).Property(u => u.SystemAccessMask).IsModified)
+            {
+                QueueSecurityEvent(user.Id, null, "forceLogout");
+                var eventId = Guid.NewGuid();
+                var at = DateTimeOffset.UtcNow;
+                var correlationId =
+                    (AuditExecutionContextAccessor.Current?.CorrelationId ?? eventId).ToString("D");
+                outboxMessages.Add(new OutboxMessage
+                {
+                    EventId = eventId,
+                    EventType = AuthRealtimeInvalidation.Type,
+                    EventName = AuthRealtimeInvalidation.Type,
+                    SourceService = SourceService,
+                    PayloadJson = AuthRealtimeInvalidation.Serialize(
+                        eventId, user.Id, AuthRealtimeInvalidation.NextVersionHint() - 1,
+                        correlationId, at, new[] { "systemAccess" }),
+                    CorrelationId = correlationId,
+                    Status = OutboxMessageStatus.Pending,
+                    RetryCount = 0,
+                    CreatedAtUtc = at.UtcDateTime
+                });
+            }
+
             foreach (var domainEvent in aggregateRoot.DomainEvents)
             {
                 var eventType = DomainEventOutboxMapper.GetEventType(domainEvent);

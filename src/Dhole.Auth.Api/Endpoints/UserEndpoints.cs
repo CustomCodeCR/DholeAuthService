@@ -1,3 +1,4 @@
+using Dhole.Auth.Persistence.DbContexts;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Dhole.Auth.Domain.Shared;
@@ -32,6 +33,25 @@ public static class UserEndpoints
     {
         var group = app.MapGroup("/api/auth/users").WithTags("Users").RequireAuthorization();
 
+        // F6.04: check existence/permissions without returning identity data.
+        // Gateway delegates the original bearer on subscribe AND each delivery.
+        group.MapGet("/{userId:guid}/realtime-access", async (
+            Guid userId, HttpContext http, Microsoft.AspNetCore.Authorization.IAuthorizationService authorization,
+            ServiceDbContext db, CancellationToken cancellationToken) =>
+        {
+            // Ordinary users may receive invalidations of their own profile.
+            // Other users still require the original UsersView policy.
+            if (http.GetCurrentUserId() != userId || http.IsImpersonating())
+            {
+                var allowed = await authorization.AuthorizeAsync(http.User, null,
+                    $"Scope:{AuthScopeNames.UsersView}");
+                if (!allowed.Succeeded) return Results.Forbid();
+            }
+            var visible = await db.Users.AsNoTracking()
+                .AnyAsync(x => x.Id == userId && !x.IsDeleted, cancellationToken);
+            return visible ? Results.Ok() : Results.NotFound();
+        });
+
         group.MapGet(
             "/",
             async (
@@ -57,6 +77,18 @@ public static class UserEndpoints
                 return EndpointResults.FromPaged(result);
             }
         ).RequireScope(AuthScopeNames.UsersView);
+
+        // Administrative read only; the owner-only profile routes remain unchanged.
+        group.MapGet("/{userId:guid}/profile", async (
+            Guid userId, HttpContext http, ServiceDbContext db, CancellationToken ct) =>
+        {
+            http.Response.Headers["Cache-Control"] = "private, no-store";
+            if (http.IsImpersonating()) return Results.Forbid();
+            if (!await db.Users.AsNoTracking().AnyAsync(x => x.Id == userId && !x.IsDeleted, ct))
+                return Results.NotFound();
+
+            return await UserProfileEndpoints.ReadProfileAsync(db, userId, ct);
+        }).RequireScope(AuthScopeNames.UsersView).RequireScope(AuthScopeNames.UsersProfileView);
 
         group.MapGet(
             "/{userId:guid}/roles",
@@ -124,7 +156,8 @@ public static class UserEndpoints
                         request.DisplayName,
                         userType,
                         request.Password,
-                        httpContext.GetCurrentUserId()
+                        httpContext.GetCurrentUserId(),
+                        request.Systems
                     ),
                     cancellationToken
                 );
@@ -149,7 +182,8 @@ public static class UserEndpoints
                         request.UserName,
                         request.Email,
                         request.DisplayName,
-                        httpContext.GetCurrentUserId()
+                        httpContext.GetCurrentUserId(),
+                        request.Systems
                     ),
                     cancellationToken
                 );
@@ -367,10 +401,11 @@ public static class UserEndpoints
         string Email,
         string DisplayName,
         string UserType,
-        string Password
+        string Password,
+        IReadOnlyCollection<string>? Systems = null
     );
 
-    private sealed record UpdateUserRequest(string UserName, string Email, string DisplayName);
+    private sealed record UpdateUserRequest(string UserName, string Email, string DisplayName, IReadOnlyCollection<string>? Systems = null);
 
     private sealed record ChangeUserPasswordRequest(string Password);
 

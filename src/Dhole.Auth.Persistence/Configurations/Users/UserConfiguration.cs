@@ -28,6 +28,7 @@ internal sealed class UserConfiguration : EntityTypeConfigurationBase<User, Guid
         builder.Property(x => x.UserType).HasConversion<string>().HasMaxLength(50).IsRequired();
 
         builder.Property(x => x.PasswordHash).HasMaxLength(500).IsRequired();
+        builder.Property(x => x.SystemAccessMask).IsRequired();
 
         builder.Property(x => x.IsActive).IsRequired().HasDefaultValue(true);
 

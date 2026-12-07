@@ -12,5 +12,6 @@ public sealed record UserDto(
     bool IsActive,
     bool IsLocked,
     DateTime? LastLoginAt,
-    bool IsProtected
+    bool IsProtected,
+    IReadOnlyCollection<string>? Systems = null
 );

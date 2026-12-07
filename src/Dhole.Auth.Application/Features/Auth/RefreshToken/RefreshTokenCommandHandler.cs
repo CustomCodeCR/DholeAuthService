@@ -65,6 +65,9 @@ public sealed class RefreshTokenCommandHandler(
             return Result.Failure<RefreshTokenResponse>(AuthErrors.UserLocked);
         }
 
+        if (!UserSystemAccess.Allows(user.SystemAccessMask, session.SystemCode))
+            return Result.Failure<RefreshTokenResponse>(AuthErrors.SystemAccessDenied);
+
         var permissions = await effectivePermissionService.GetAsync(user.Id, cancellationToken);
 
         var accessTokenExpiresAt = DateTime.UtcNow.AddMinutes(30);
@@ -95,7 +98,8 @@ public sealed class RefreshTokenCommandHandler(
             permissions.Roles.ToList(),
             permissions.EffectiveScopes.ToList(),
             user.TokenVersion,
-            accessTokenExpiresAt
+            accessTokenExpiresAt,
+            UserSystemAccess.Claims(user.SystemAccessMask, session.SystemCode)
         );
 
         await audit.PublishAsync(
