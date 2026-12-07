@@ -52,6 +52,8 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.destination.hn", "Operaciones · Destino · Alcance Honduras", "Limita el alcance de país a Honduras; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.sv", "Operaciones · Destino · Alcance El Salvador", "Limita el alcance de país a El Salvador; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.gt", "Operaciones · Destino · Alcance Guatemala", "Limita el alcance de país a Guatemala; no autoriza acciones por sí solo."),
+        ScopeCatalog.Create("operations.destination.co", "Operaciones · Destino · Alcance Colombia", "Alcance de país; exige acceso al expediente y permiso de acción."),
+        ScopeCatalog.Create("operations.destination.cw", "Operaciones · Destino · Alcance Curazao", "Alcance de país; exige acceso al expediente y permiso de acción."),
         ScopeCatalog.Create("operations.itinerary.configure", "Operaciones · Itinerario · Configurar", "Prepara tramos de expedientes autorizados con ubicaciones verificadas y responsabilidad explícita."),
         ScopeCatalog.Create("operations.transit.update", "Operaciones · Tránsito · Actualizar", "Actualiza planificación del tramo propio; no concede transferencia ni confirmación de salida real."),
         ScopeCatalog.Create("operations.destination.us", "Operaciones · Destino · Alcance Estados Unidos", "Alcance de país; requiere permiso de acción y responsabilidad sobre el destino."),

@@ -81,6 +81,8 @@ public sealed class OperationsTeamScopePolicyTests
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · Centroamérica"), "operations.central-america.manage");
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · FTL"), "operations.land.manage");
         CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false), "operations.land.manage");
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · FCL internacional"), "operations.land.manage");
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · LCL y Aéreo internacional"), "operations.land.manage");
         CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("APERTURAS", true), "operations.case.delete");
         CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("APERTURAS", true), "operations.team.member.assign");
     }
@@ -104,7 +106,7 @@ public sealed class OperationsTeamScopePolicyTests
     {
         var user = Guid.NewGuid();
         var eligible = new HashSet<Guid> { user };
-        foreach (var (department, country) in new[] { ("PANAMA", "pa"), ("COSTA_RICA", "cr"), ("DESTINO_NI", "ni"), ("DESTINO_HN", "hn"), ("DESTINO_SV", "sv"), ("DESTINO_GT", "gt") })
+        foreach (var (department, country) in new[] { ("PANAMA", "pa"), ("COSTA_RICA", "cr"), ("DESTINO_NI", "ni"), ("DESTINO_HN", "hn"), ("DESTINO_SV", "sv"), ("DESTINO_GT", "gt"), ("DESTINO_CO", "co"), ("DESTINO_CW", "cw") })
         {
             var grants = OperationsTeamScopePolicy.Resolve([new(user, department, false)], eligible);
             Assert.IsTrue(grants.Contains(new(user, "operations.destination.read")));

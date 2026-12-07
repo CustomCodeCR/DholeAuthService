@@ -5,7 +5,7 @@ namespace Dhole.Auth.Persistence.Seed;
 public static class OperationsTeamScopePolicy
 {
     public static bool Supports(string department) =>
-        department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT";
+        department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW";
 
     public static bool SupportsMembership(Membership member) =>
         Supports(member.DepartmentCode) && (member.RoleCode switch
@@ -37,15 +37,17 @@ public static class OperationsTeamScopePolicy
             "DESTINO_HN" => ["operations.case.read", "operations.destination.read", "operations.destination.hn", "operations.realtime.read"],
             "DESTINO_SV" => ["operations.case.read", "operations.destination.read", "operations.destination.sv", "operations.realtime.read"],
             "DESTINO_GT" => ["operations.case.read", "operations.destination.read", "operations.destination.gt", "operations.realtime.read"],
+            "DESTINO_CO" => ["operations.case.read", "operations.destination.read", "operations.destination.co", "operations.realtime.read"],
+            "DESTINO_CW" => ["operations.case.read", "operations.destination.read", "operations.destination.cw", "operations.realtime.read"],
             _ => []
         };
         scopes = [.. scopes, "operations.cost.read", "operations.document.upload"];
-        if (department is "COORDINACION_ORIGEN" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT")
+        if (department is "COORDINACION_ORIGEN" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW")
             scopes = [.. scopes, "operations.cost.validate"];
         if (department == "COORDINACION_ORIGEN")
         {
             if (teamName == "Origen · Centroamérica") scopes = [.. scopes, "operations.central-america.manage"];
-            if (teamName is "Origen · Transporte terrestre" or "Origen · FTL" or "Origen · LTL") scopes = [.. scopes, "operations.land.manage"];
+            if (teamName is "Origen · Transporte terrestre" or "Origen · FTL" or "Origen · LTL" or "Origen · FCL internacional" or "Origen · LCL y Aéreo internacional") scopes = [.. scopes, "operations.land.manage"];
         }
         return (roleCode == "TEAM_SUPERVISOR" || (roleCode is null && supervisor))
             ? [.. scopes, "operations.audit.read"] : scopes;

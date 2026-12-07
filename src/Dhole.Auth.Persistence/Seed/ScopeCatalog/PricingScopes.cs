@@ -77,6 +77,7 @@ internal static class PricingScopes
             ),
             ScopeCatalog.Create("pricing.rate.create", "Crear tarifas", "Permite crear tarifas oficiales de Pricing."),
             ScopeCatalog.Create("pricing.rate.view", "Ver tarifas", "Permite consultar tarifas oficiales de Pricing."),
+            ScopeCatalog.Create("pricing.operations-review.status.read", "Pricing · Consultar estado de revisiones operativas", "Consulta únicamente el estado agregado de revisiones de un expediente de la empresa autenticada; no concede costos, edición ni aprobación."),
             ScopeCatalog.Create("pricing.rate.update", "Actualizar tarifas", "Permite modificar tarifas oficiales de Pricing."),
             ScopeCatalog.Create("pricing.rate.delete", "Eliminar tarifas", "Permite eliminar tarifas oficiales de Pricing."),
             ScopeCatalog.Create("pricing.sale.withdraw", "Retirar ventas aceptadas", "Permite retirar una venta previamente aceptada mediante el flujo comercial autorizado, con motivo obligatorio y notificación auditable."),
