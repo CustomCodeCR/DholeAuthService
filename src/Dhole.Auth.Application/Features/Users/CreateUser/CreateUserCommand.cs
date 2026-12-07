@@ -10,5 +10,6 @@ public sealed record CreateUserCommand(
     string DisplayName,
     UserType UserType,
     string Password,
-    Guid? CreatedBy
+    Guid? CreatedBy,
+    IReadOnlyCollection<string>? Systems = null
 ) : ICommand<Result<Guid>>;

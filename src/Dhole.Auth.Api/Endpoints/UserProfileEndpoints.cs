@@ -40,17 +40,7 @@ public static class UserProfileEndpoints
         {
             var user = await OwnerAsync(http, db, ct);
             if (user is null) return Results.Forbid();
-            var rows = await db.Database.SqlQueryRaw<string>("""
-                SELECT jsonb_build_object('preferences', "Preferences", 'revision', "Revision",
-                    'hasAvatar', "Avatar" IS NOT NULL, 'hasMascot', "Mascot" IS NOT NULL,
-                    'hasBackground', "Background" IS NOT NULL,
-                    'avatarVersion', "AvatarVersion", 'mascotVersion', "MascotVersion",
-                    'backgroundVersion', "BackgroundVersion")::text AS "Value"
-                FROM auth."UserProfiles" WHERE "UserId" = {0}
-                """, user.Value).ToListAsync(ct);
-            return Results.Content(rows.SingleOrDefault() ??
-                """{"preferences":{},"revision":0,"hasAvatar":false,"hasMascot":false,"hasBackground":false,"avatarVersion":0,"mascotVersion":0,"backgroundVersion":0}""",
-                "application/json");
+            return await ReadProfileAsync(db, user.Value, ct);
         });
 
         group.MapPut("/preferences/{section}", async (string section, JsonElement patch,
@@ -139,6 +129,22 @@ public static class UserProfileEndpoints
             return Results.NoContent();
         });
         return app;
+    }
+
+    // Shared projection: preferences and image-presence metadata only, never image bytes.
+    internal static async Task<IResult> ReadProfileAsync(ServiceDbContext db, Guid user, CancellationToken ct)
+    {
+        var rows = await db.Database.SqlQueryRaw<string>("""
+            SELECT jsonb_build_object('preferences', "Preferences", 'revision', "Revision",
+                'hasAvatar', "Avatar" IS NOT NULL, 'hasMascot', "Mascot" IS NOT NULL,
+                'hasBackground', "Background" IS NOT NULL,
+                'avatarVersion', "AvatarVersion", 'mascotVersion', "MascotVersion",
+                'backgroundVersion', "BackgroundVersion")::text AS "Value"
+            FROM auth."UserProfiles" WHERE "UserId" = {0}
+            """, user).ToListAsync(ct);
+        return Results.Content(rows.SingleOrDefault() ??
+            """{"preferences":{},"revision":0,"hasAvatar":false,"hasMascot":false,"hasBackground":false,"avatarVersion":0,"mascotVersion":0,"backgroundVersion":0}""",
+            "application/json");
     }
 
     private static async Task<Guid?> OwnerAsync(HttpContext http, ServiceDbContext db, CancellationToken ct)

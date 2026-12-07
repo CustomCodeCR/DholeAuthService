@@ -54,6 +54,9 @@ public sealed class StartImpersonationCommandHandler(
             return Result.Failure<ImpersonationResponse>(AuthErrors.UserLocked);
         }
 
+        if (!UserSystemAccess.Allows(actor.SystemAccessMask, "erp") || !UserSystemAccess.Allows(target.SystemAccessMask, "erp"))
+            return Result.Failure<ImpersonationResponse>(AuthErrors.SystemAccessDenied);
+
         var actorPermissions = await effectivePermissionService.GetAsync(actor.Id, cancellationToken);
         var targetPermissions = await effectivePermissionService.GetAsync(target.Id, cancellationToken);
 
@@ -97,6 +100,8 @@ public sealed class StartImpersonationCommandHandler(
             accessTokenExpiresAt,
             new Dictionary<string, string>
             {
+                [UserSystemAccess.Claim] = string.Join(",", UserSystemAccess.Codes(target.SystemAccessMask)),
+                [UserSystemAccess.SessionClaim] = "erp",
                 ["impersonation"] = "true",
                 ["impersonator_user_id"] = actor.Id.ToString(),
                 ["impersonator_user_name"] = actor.UserName,
