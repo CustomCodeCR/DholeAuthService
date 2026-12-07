@@ -76,6 +76,8 @@ public sealed class OperationsTeamScopePolicyTests
     public void DepartmentScopesDoNotGrantTeamAdministrationOrDelete()
     {
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("TRANSITO", false), "operations.transit.manage");
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("TRANSITO", false), "operations.transit.update");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("TRANSITO", false), "operations.destination.update");
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("PANAMA", false), "operations.panama.manage");
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COSTA_RICA", false), "operations.costa-rica.manage");
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · Centroamérica"), "operations.central-america.manage");
@@ -111,7 +113,8 @@ public sealed class OperationsTeamScopePolicyTests
             var grants = OperationsTeamScopePolicy.Resolve([new(user, department, false)], eligible);
             Assert.IsTrue(grants.Contains(new(user, "operations.destination.read")));
             Assert.IsTrue(grants.Contains(new(user, "operations.destination." + country)));
-            Assert.AreEqual(1, grants.Count(g => g.ScopeCode.StartsWith("operations.destination.") && g.ScopeCode != "operations.destination.read"));
+            Assert.IsTrue(grants.Contains(new(user, "operations.destination.update")));
+            Assert.AreEqual(1, grants.Count(g => g.ScopeCode.StartsWith("operations.destination.") && g.ScopeCode != "operations.destination.read" && g.ScopeCode != "operations.destination.update"));
             Assert.IsFalse(grants.Contains(new(user, "operations.destination.all")));
             Assert.IsFalse(grants.Contains(new(user, "operations.finance.manage")));
         }

@@ -48,6 +48,7 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.transit.manage", "Operaciones · Tránsito", "Trabajo de tránsito del equipo asignado."),
         ScopeCatalog.Create("operations.transit.read", "Operaciones · Tránsito · Consultar", "Consulta etapas de tránsito autorizadas sin conceder modificación."),
         ScopeCatalog.Create("operations.destination.read", "Operaciones · Destino · Consultar", "Consulta destinos autorizados; requiere también alcance de país y acceso al expediente."),
+        ScopeCatalog.Create("operations.destination.update", "Operaciones · Destino · Ejecutar etapa", "Requiere alcance de país, tramo confirmado y asignación efectiva; no concede acceso a otros países."),
         ScopeCatalog.Create("operations.destination.cr", "Operaciones · Destino · Alcance Costa Rica", "Limita el alcance de país a Costa Rica; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.pa", "Operaciones · Destino · Alcance Panamá", "Limita el alcance de país a Panamá; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.ni", "Operaciones · Destino · Alcance Nicaragua", "Limita el alcance de país a Nicaragua; no autoriza acciones por sí solo."),

@@ -2,6 +2,7 @@
 
 - MINOR (partial candidate): country-specific Colombia and Curaçao membership permissions, land capability for the existing international origin teams and separately assigned read-only Pricing review status scope. No global grants or automatic staff provisioning. CI/staging pending.
 - Add independent closure scopes for the Operations Head and a Finance Head membership restricted to FINANZAS. Financial operators receive case-scoped finance permissions only; no commercial rate mutation rights.
+- Add country-scoped destination execution action and transit actuals scopes to their existing membership profiles; only the Operations Head receives itinerary preparation authority. API stage and tenant checks remain required.
 
 ## [2.3.0] - 2026-12-07 (candidate)
 
