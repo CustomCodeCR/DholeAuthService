@@ -320,6 +320,9 @@ public sealed class DatabaseSeeder(
             "crm.lead.create",
             "crm.lead.update",
             "crm.lead.assign",
+            // Administrative console only. No webhook delivery or credential issuance scope.
+            WebhookScopes.Read,
+            WebhookScopes.Manage,
         };
 
         var credentialScopeIds = await dbContext.Scopes
