@@ -29,7 +29,8 @@ public static class AuthEndpoints
                     request.Email,
                     request.Password,
                     httpContext.Connection.RemoteIpAddress?.ToString(),
-                    httpContext.Request.Headers.UserAgent.ToString()
+                    httpContext.Request.Headers.UserAgent.ToString(),
+                    request.System ?? "erp"
                 );
 
                 var result = await dispatcher.DispatchAsync(command, cancellationToken);
@@ -171,7 +172,7 @@ public static class AuthEndpoints
         return app;
     }
 
-    private sealed record LoginRequest(string Email, string Password);
+    private sealed record LoginRequest(string Email, string Password, string? System = null);
 
     private sealed record ChangeOwnPasswordRequest(string Password);
 

@@ -38,6 +38,9 @@ public sealed class IssueUserCredentialsCommandHandler(
         if (ProtectedSeedUserGuard.IsProtected(user.Email))
             return Result.Failure<IssuedUserCredentialsDto>(AuthErrors.ProtectedSeedUser);
 
+        if (user.SystemAccessMask == 0)
+            return Result.Failure<IssuedUserCredentialsDto>(AuthErrors.NoSystemAccess);
+
         var before = UserAuditSnapshot.From(user);
         var temporaryPassword = GenerateTemporaryPassword();
 
@@ -87,7 +90,8 @@ public sealed class IssueUserCredentialsCommandHandler(
                 user.UserName,
                 user.Email,
                 user.DisplayName,
-                temporaryPassword
+                temporaryPassword,
+                UserSystemAccess.Codes(user.SystemAccessMask)
             )
         );
     }
