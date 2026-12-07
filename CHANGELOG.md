@@ -1,6 +1,7 @@
 ## [2.4.0] - 2026-12-07 · DH-20261207-OPERATIONS-2027-3100
 
 - MINOR (partial candidate): country-specific Colombia and Curaçao membership permissions, land capability for the existing international origin teams and separately assigned read-only Pricing review status scope. No global grants or automatic staff provisioning. CI/staging pending.
+- Add independent closure scopes for the Operations Head and a Finance Head membership restricted to FINANZAS. Financial operators receive case-scoped finance permissions only; no commercial rate mutation rights.
 
 ## [2.3.0] - 2026-12-07 (candidate)
 

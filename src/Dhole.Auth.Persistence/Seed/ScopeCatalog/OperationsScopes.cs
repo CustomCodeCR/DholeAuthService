@@ -33,6 +33,8 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.cost.validate", "Operaciones · Costos · Validar", "Registra conciliación del rubro de la QUO únicamente en la etapa y equipo autorizados."),
         ScopeCatalog.Create("operations.cost.read", "Operaciones · Costos · Consultar", "Consulta costos del expediente autorizado sin autorizar ventas o márgenes."),
         ScopeCatalog.Create("operations.finance.manage", "Operaciones · Finanzas · Consultar información comercial", "Autoriza datos de venta y condiciones comerciales en expedientes autorizados."),
+        ScopeCatalog.Create("operations.closure.operational.approve", "Operaciones · Cierre · Aprobación operativa", "Requiere jefatura operativa activa y evidencia del expediente."),
+        ScopeCatalog.Create("operations.closure.financial.approve", "Operaciones · Cierre · Aprobación financiera", "Requiere jefatura financiera activa y validación independiente."),
         ScopeCatalog.Create("operations.origin.read-all", "Operaciones · Coordinación origen · Consultar todos", "Consulta transversal de expedientes en coordinación origen, sujeta a membresía de supervisión activa."),
         ScopeCatalog.Create(OriginRead, "Operaciones · Coordinación origen · Consultar", "Permite consultar el avance de origen de expedientes autorizados."),
         ScopeCatalog.Create(OriginDepartureConfirm, "Operaciones · Coordinación origen · Confirmar salida", "Permite confirmar hitos de salida según las reglas operativas."),

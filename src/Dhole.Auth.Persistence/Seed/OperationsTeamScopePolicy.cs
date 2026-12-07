@@ -5,12 +5,14 @@ namespace Dhole.Auth.Persistence.Seed;
 public static class OperationsTeamScopePolicy
 {
     public static bool Supports(string department) =>
-        department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW";
+        department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "FINANZAS";
 
     public static bool SupportsMembership(Membership member) =>
         Supports(member.DepartmentCode) && (member.RoleCode switch
         {
-            null or "OPERATOR" or "TEAM_SUPERVISOR" or "LOGISTICS_MANAGER" or "OPERATIONS_HEAD" => true,
+            "FINANCE_HEAD" => member.DepartmentCode == "FINANZAS",
+            null or "OPERATOR" or "TEAM_SUPERVISOR" => true,
+            "LOGISTICS_MANAGER" or "OPERATIONS_HEAD" => member.DepartmentCode != "FINANZAS",
             "ORIGIN_SUPERVISOR" => member.DepartmentCode == "COORDINACION_ORIGEN",
             _ => false
         });
@@ -18,8 +20,16 @@ public static class OperationsTeamScopePolicy
     public static string[] Scopes(string department, bool supervisor, string? roleCode = null, string? teamName = null)
     {
         if (!SupportsMembership(new(Guid.Empty, department, supervisor, roleCode))) return [];
+        if (department == "FINANZAS")
+        {
+            // Financial data remains subject to Operations case visibility; only the
+            // finance head can perform the independent approval, never a rate write.
+            return roleCode == "FINANCE_HEAD"
+                ? ["operations.case.read", "operations.cost.read", "operations.finance.manage", "operations.realtime.read", "operations.closure.financial.approve"]
+                : ["operations.case.read", "operations.cost.read", "operations.finance.manage", "operations.realtime.read"];
+        }
         if (roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD")
-            return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read"];
+            return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read", .. (roleCode == "OPERATIONS_HEAD" ? new[] { "operations.closure.operational.approve" } : Array.Empty<string>())];
         if (roleCode == "ORIGIN_SUPERVISOR")
             return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read"];
         string[] scopes = department switch

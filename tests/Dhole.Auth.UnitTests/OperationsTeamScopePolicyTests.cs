@@ -128,7 +128,8 @@ public sealed class OperationsTeamScopePolicyTests
             CollectionAssert.DoesNotContain(scopes, "operations.document.delete");
             CollectionAssert.DoesNotContain(scopes, "reports.templates.view");
         }
-        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("FINANZAS", false));
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.finance.manage");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.closure.financial.approve");
     }
 
     [TestMethod]
@@ -141,6 +142,21 @@ public sealed class OperationsTeamScopePolicyTests
         }
         foreach (var department in new[] { "COORDINACION_ORIGEN", "PANAMA", "COSTA_RICA", "DESTINO_NI", "DESTINO_HN", "DESTINO_SV", "DESTINO_GT" })
             CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes(department, false), "operations.cost.validate");
+    }
+
+    [TestMethod]
+    public void ClosureApprovalsAreIndependentAndRequireTheCorrespondingLeadership()
+    {
+        var ops = OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD");
+        var finance = OperationsTeamScopePolicy.Scopes("FINANZAS", true, "FINANCE_HEAD");
+        CollectionAssert.Contains(ops, "operations.closure.operational.approve");
+        CollectionAssert.DoesNotContain(ops, "operations.closure.financial.approve");
+        CollectionAssert.Contains(finance, "operations.closure.financial.approve");
+        CollectionAssert.DoesNotContain(finance, "operations.closure.operational.approve");
+        CollectionAssert.DoesNotContain(finance, "operations.case.read-all");
+        CollectionAssert.DoesNotContain(finance, "pricing.rate.update");
+        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "FINANCE_HEAD"));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("FINANZAS", true, "OPERATIONS_HEAD"));
     }
 
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository
