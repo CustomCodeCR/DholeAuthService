@@ -56,7 +56,7 @@ public static class OperationsTeamScopePolicy
             scopes = [.. scopes, "operations.cost.validate"];
         if (department == "COORDINACION_ORIGEN")
         {
-            if (teamName == "Origen · Centroamérica") scopes = [.. scopes, "operations.central-america.manage"];
+            if (teamName == "Origen · Centroamérica") scopes = [.. scopes, "operations.central-america.manage", "operations.land.manage"];
             if (teamName is "Origen · Transporte terrestre" or "Origen · FTL" or "Origen · LTL" or "Origen · FCL internacional" or "Origen · LCL y Aéreo internacional") scopes = [.. scopes, "operations.land.manage"];
         }
         return (roleCode == "TEAM_SUPERVISOR" || (roleCode is null && supervisor))
