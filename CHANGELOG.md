@@ -1,3 +1,7 @@
+## [2.4.1] - 2026-12-09
+
+- PATCH DH-20261209-REGIONAL-ORIGIN-LAND-3294: concede gestión terrestre a Origen regional mediante membresía activa, conserva gestión centroamericana y revocación automática sin permisos globales. Ecosistema 3.29.4; CI y staging pendientes.
+
 ## [2.4.0] - 2026-12-07 · DH-20261207-OPERATIONS-2027-3100
 
 - MINOR (partial candidate): country-specific Colombia and Curaçao membership permissions, land capability for the existing international origin teams and separately assigned read-only Pricing review status scope. No global grants or automatic staff provisioning. CI/staging pending.

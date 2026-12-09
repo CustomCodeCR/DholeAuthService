@@ -90,6 +90,23 @@ public sealed class OperationsTeamScopePolicyTests
     }
 
     [TestMethod]
+    public void RegionalOriginGrantsLandManagementAndRevokesItOnRemoval()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        var regional = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", false, "OPERATOR", "Origen · Centroamérica");
+        var grants = OperationsTeamScopePolicy.Resolve([regional], eligible);
+        Assert.IsTrue(grants.Contains(new(user, "operations.land.manage")));
+        Assert.IsTrue(grants.Contains(new(user, "operations.central-america.manage")));
+        Assert.IsFalse(grants.Contains(new(user, "operations.case.read-all")));
+        Assert.IsFalse(grants.Contains(new(user, "operations.destination.all")));
+        Assert.IsFalse(grants.Contains(new(user, "operations.team.manage")));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
+        var ordinary = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", false, "OPERATOR");
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([ordinary], eligible).Contains(new(user, "operations.land.manage")));
+    }
+
+    [TestMethod]
     public void OpeningScopesDoNotGrantCommercialAccess()
     {
         var opening = OperationsTeamScopePolicy.Scopes("APERTURAS", false);
