@@ -59,6 +59,12 @@ public static class OperationsTeamScopePolicy
             if (teamName == "Origen · Centroamérica") scopes = [.. scopes, "operations.central-america.manage", "operations.land.manage"];
             if (teamName is "Origen · Transporte terrestre" or "Origen · FTL" or "Origen · LTL" or "Origen · FCL internacional" or "Origen · LCL y Aéreo internacional") scopes = [.. scopes, "operations.land.manage"];
         }
+        // The canonical Panama team owns both origin and local destination work.
+        // Membership and assigned-stage checks in Operations remain mandatory.
+        if (department == "PANAMA" && teamName == "Operaciones Panamá")
+            scopes = [.. scopes, "operations.origin.read", "operations.origin.update",
+                "operations.origin.departure.confirm", "operations.internal-note.read",
+                "operations.internal-note.create", "operations.document.manage", "operations.land.manage"];
         return (roleCode == "TEAM_SUPERVISOR" || (roleCode is null && supervisor))
             ? [.. scopes, "operations.audit.read"] : scopes;
     }

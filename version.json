@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
-  "version": "2.4.1",
-  "ecosystemVersion": "3.29.4",
-  "releaseId": "DH-20261209-REGIONAL-ORIGIN-LAND-3294",
+  "version": "2.4.2",
+  "ecosystemVersion": "3.29.6",
+  "releaseId": "DH-20261209-PANAMA-SINGLE-TEAM-3296",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261209-REGIONAL-ORIGIN-LAND-3294"
+  "businessReleaseId": "DH-20261209-PANAMA-SINGLE-TEAM-3296"
 }
