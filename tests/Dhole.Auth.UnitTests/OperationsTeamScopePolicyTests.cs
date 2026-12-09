@@ -107,6 +107,22 @@ public sealed class OperationsTeamScopePolicyTests
     }
 
     [TestMethod]
+    public void PanamaTeamGrantsOriginAndLocalDestinationWithoutGlobalAccess()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        var panama = new OperationsTeamScopePolicy.Membership(user, "PANAMA", false, "OPERATOR", "Operaciones Panamá");
+        var grants = OperationsTeamScopePolicy.Resolve([panama], eligible);
+        foreach (var scope in new[] { "operations.origin.read", "operations.origin.update", "operations.origin.departure.confirm",
+            "operations.land.manage", "operations.document.manage", "operations.destination.pa" })
+            Assert.IsTrue(grants.Contains(new(user, scope)));
+        foreach (var scope in new[] { "operations.case.read-all", "operations.origin.read-all", "operations.destination.all", "operations.team.manage" })
+            Assert.IsFalse(grants.Contains(new(user, scope)));
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("PANAMA", false, teamName: "Other"), "operations.origin.update");
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
+    }
+
+    [TestMethod]
     public void OpeningScopesDoNotGrantCommercialAccess()
     {
         var opening = OperationsTeamScopePolicy.Scopes("APERTURAS", false);

@@ -1,3 +1,7 @@
+## [2.4.2] - 2026-12-09
+
+- PATCH DH-20261209-PANAMA-SINGLE-TEAM-3296: el equipo Operaciones Panamá recibe scopes de Origen y gestión terrestre además de destino Panamá; se conserva validación de membresía, revocación automática y ausencia de acceso global. CI/staging pendientes.
+
 ## [2.4.1] - 2026-12-09
 
 - PATCH DH-20261209-REGIONAL-ORIGIN-LAND-3294: concede gestión terrestre a Origen regional mediante membresía activa, conserva gestión centroamericana y revocación automática sin permisos globales. Ecosistema 3.29.4; CI y staging pendientes.
