@@ -179,6 +179,28 @@ public sealed class OperationsTeamScopePolicyTests
         Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("FINANZAS", true, "OPERATIONS_HEAD"));
     }
 
+    [TestMethod]
+    public void ConsolidationItineraryPermissionsSeparateReadAndManagement()
+    {
+        foreach (var department in new[] { "APERTURAS", "COORDINACION_ORIGEN", "DOCUMENTACION", "TRANSITO", "PANAMA", "COSTA_RICA", "DESTINO_NI", "DESTINO_HN", "DESTINO_SV", "DESTINO_GT", "DESTINO_CO", "DESTINO_CW" })
+        {
+            var scopes = OperationsTeamScopePolicy.Scopes(department, false);
+            CollectionAssert.Contains(scopes, "operations.consolidation-itinerary.read");
+            CollectionAssert.DoesNotContain(scopes, "operations.consolidation-itinerary.manage");
+            CollectionAssert.DoesNotContain(scopes, "pricing.rate.update");
+        }
+        var head = OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD");
+        CollectionAssert.Contains(head, "operations.consolidation-itinerary.read");
+        CollectionAssert.Contains(head, "operations.consolidation-itinerary.manage");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", true, "ORIGIN_SUPERVISOR"), "operations.consolidation-itinerary.manage");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.consolidation-itinerary.manage");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "LOGISTICS_MANAGER"), "operations.consolidation-itinerary.manage");
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        Assert.IsTrue(OperationsTeamScopePolicy.Resolve([new(user, "APERTURAS", true, "OPERATIONS_HEAD")], eligible).Contains(new(user, "operations.consolidation-itinerary.manage")));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
+    }
+
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository
     {
         public Task<UserPermissionData?> GetUserPermissionDataAsync(Guid userId, CancellationToken cancellationToken = default)

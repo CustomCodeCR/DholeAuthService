@@ -1,3 +1,7 @@
+## [2.5.0] - 2026-12-09 (candidate parcial)
+
+- MINOR DH-20261209-SHARED-CONSOLIDATION-ITINERARIES-3300: permisos independientes de consulta y gestión de itinerarios de consolidados. Lectura por membresía operativa no financiera; gestión por Jefatura de Operaciones o asignación explícita. No concede acceso a tarifas ni amplía alcance de expedientes. Implementación coordinada, CI y staging pendientes.
+
 ## [2.4.1] - 2026-12-09
 
 - PATCH DH-20261209-REGIONAL-ORIGIN-LAND-3294: concede gestión terrestre a Origen regional mediante membresía activa, conserva gestión centroamericana y revocación automática sin permisos globales. Ecosistema 3.29.4; CI y staging pendientes.

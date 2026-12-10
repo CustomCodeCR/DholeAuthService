@@ -29,9 +29,9 @@ public static class OperationsTeamScopePolicy
                 : ["operations.case.read", "operations.cost.read", "operations.finance.manage", "operations.realtime.read"];
         }
         if (roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD")
-            return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read", .. (roleCode == "OPERATIONS_HEAD" ? new[] { "operations.closure.operational.approve", "operations.itinerary.configure", "operations.transit.read" } : Array.Empty<string>())];
+            return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read", .. (roleCode == "OPERATIONS_HEAD" ? new[] { OperationsScopes.ConsolidationItineraryManage, "operations.closure.operational.approve", "operations.itinerary.configure", "operations.transit.read" } : Array.Empty<string>())];
         if (roleCode == "ORIGIN_SUPERVISOR")
-            return ["operations.case.read", "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read"];
+            return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read"];
         string[] scopes = department switch
         {
             "APERTURAS" => ["operations.case.read", "operations.case.create", "operations.case.update",
@@ -51,7 +51,7 @@ public static class OperationsTeamScopePolicy
             "DESTINO_CW" => ["operations.case.read", "operations.destination.read", "operations.destination.update", "operations.destination.cw", "operations.realtime.read"],
             _ => []
         };
-        scopes = [.. scopes, "operations.cost.read", "operations.document.upload"];
+        scopes = [.. scopes, OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.document.upload"];
         if (department is "COORDINACION_ORIGEN" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW")
             scopes = [.. scopes, "operations.cost.validate"];
         if (department == "COORDINACION_ORIGEN")

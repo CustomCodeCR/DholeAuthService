@@ -1,0 +1,47 @@
+{
+  "releaseId": "DH-20261209-SHARED-CONSOLIDATION-ITINERARIES-3300",
+  "businessReleaseId": "DH-20261209-SHARED-CONSOLIDATION-ITINERARIES-3300",
+  "ecosystem": "Dhole",
+  "ecosystemVersion": "3.30.0",
+  "releaseType": "MINOR",
+  "component": "DholeAuthService",
+  "releaseBranch": "feature/shared-consolidation-itineraries-20261209",
+  "relatedComponents": [
+    {
+      "component": "DholeAuthService",
+      "previousVersion": "2.4.1",
+      "version": "2.5.0",
+      "status": "partial-candidate"
+    },
+    {
+      "component": "DholeOperationsService",
+      "previousVersion": "0.74.3",
+      "version": null,
+      "status": "pending"
+    },
+    {
+      "component": "DholePricingService",
+      "previousVersion": "1.38.1",
+      "version": null,
+      "status": "pending"
+    },
+    {
+      "component": "DholeWeb",
+      "previousVersion": "3.29.6",
+      "version": null,
+      "status": "pending"
+    }
+  ],
+  "changes": [
+    "Register separate shared consolidation itinerary read and management scopes",
+    "Read for active non-financial Operations team memberships; management for Operations Head or explicit grant",
+    "Preserve case and company authorization; no Pricing commercial grants"
+  ],
+  "validation": {
+    "ci": "pending",
+    "unit": "pending",
+    "staging": "pending",
+    "production": "not-approved"
+  },
+  "mergeSequence": "develop -> staging; master not authorized"
+}

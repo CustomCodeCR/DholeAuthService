@@ -4,6 +4,8 @@ namespace Dhole.Auth.Persistence.Seed;
 internal static class OperationsScopes
 {
     public const string TeamManage = "operations.team.manage";
+    public const string ConsolidationItineraryRead = "operations.consolidation-itinerary.read";
+    public const string ConsolidationItineraryManage = "operations.consolidation-itinerary.manage";
     public const string CaseRead = "operations.case.read";
     public const string CaseReadAll = "operations.case.read-all";
     public const string AuditRead = "operations.audit.read";
@@ -57,6 +59,8 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.destination.gt", "Operaciones · Destino · Alcance Guatemala", "Limita el alcance de país a Guatemala; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.co", "Operaciones · Destino · Alcance Colombia", "Alcance de país; exige acceso al expediente y permiso de acción."),
         ScopeCatalog.Create("operations.destination.cw", "Operaciones · Destino · Alcance Curazao", "Alcance de país; exige acceso al expediente y permiso de acción."),
+        ScopeCatalog.Create(ConsolidationItineraryRead, "Operaciones · Itinerarios de consolidados · Consultar", "Consulta itinerarios compartidos y únicamente los trámites autorizados por su alcance operativo."),
+        ScopeCatalog.Create(ConsolidationItineraryManage, "Operaciones · Itinerarios de consolidados · Gestionar", "Crea itinerarios y actualiza fechas planificadas de consolidados autorizados; no concede acceso a tarifas ni a trámites fuera de alcance."),
         ScopeCatalog.Create("operations.itinerary.configure", "Operaciones · Itinerario · Configurar", "Prepara tramos de expedientes autorizados con ubicaciones verificadas y responsabilidad explícita."),
         ScopeCatalog.Create("operations.transit.update", "Operaciones · Tránsito · Actualizar", "Actualiza planificación del tramo propio; no concede transferencia ni confirmación de salida real."),
         ScopeCatalog.Create("operations.destination.us", "Operaciones · Destino · Alcance Estados Unidos", "Alcance de país; requiere permiso de acción y responsabilidad sobre el destino."),
