@@ -77,5 +77,22 @@ internal static class ConfigScopes
                 "Validar items de catálogo",
                 "Permite validar si un item existe y está activo dentro de un catálogo."
             ),
+            ScopeCatalog.Create("dhole.config.catalog-groups.view", "Config · Grupos de catálogos · Listar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-groups.view-detail", "Config · Grupos de catálogos · Consultar detalle", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-groups.select", "Config · Grupos de catálogos · Consultar selector", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-groups.create", "Config · Grupos de catálogos · Crear", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-groups.edit", "Config · Grupos de catálogos · Editar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-groups.set-active", "Config · Grupos de catálogos · Activar/desactivar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-groups.delete", "Config · Grupos de catálogos · Eliminar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.view", "Config · Elementos de catálogos · Listar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.view-by-group", "Config · Elementos de catálogos · Consultar por grupo", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.view-detail", "Config · Elementos de catálogos · Consultar detalle", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.validate", "Config · Elementos de catálogos · Validar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.create", "Config · Elementos de catálogos · Crear", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.create-for-group", "Config · Elementos de catálogos · Crear dentro del grupo", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.edit", "Config · Elementos de catálogos · Editar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.set-active", "Config · Elementos de catálogos · Activar/desactivar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.change-sort-order", "Config · Elementos de catálogos · Cambiar orden", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.delete", "Config · Elementos de catálogos · Eliminar", "Autoriza exclusivamente la acción indicada de catálogos."),
         ];
 }

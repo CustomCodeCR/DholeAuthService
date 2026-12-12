@@ -21,7 +21,7 @@ public static class ScopeEndpoints
 
                 return Results.Ok(result);
             }
-        ).RequireScope(AuthScopeNames.ScopesView);
+        ).RequireScope(GranularIdentityScopeNames.ScopesSelect);
 
         return app;
     }

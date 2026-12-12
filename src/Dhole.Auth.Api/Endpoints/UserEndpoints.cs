@@ -77,7 +77,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromPaged(result);
             }
-        ).RequireScope(AuthScopeNames.UsersView);
+        ).RequireScope(GranularIdentityScopeNames.UsersView);
 
         // Administrative read only; the owner-only profile routes remain unchanged.
         group.MapGet("/{userId:guid}/profile", async (
@@ -89,7 +89,7 @@ public static class UserEndpoints
                 return Results.NotFound();
 
             return await UserProfileEndpoints.ReadProfileAsync(db, userId, ct);
-        }).RequireScope(AuthScopeNames.UsersView).RequireScope(AuthScopeNames.UsersProfileView);
+        }).RequireScope(AuthScopeNames.UsersView).RequireScope(GranularIdentityScopeNames.UsersProfileView);
 
         group.MapGet(
             "/{userId:guid}/roles",
@@ -102,7 +102,7 @@ public static class UserEndpoints
 
                 return Results.Ok(ApiResponse<IReadOnlyCollection<UserRoleDto>>.Ok(result));
             }
-        ).RequireScope(AuthScopeNames.UsersView);
+        ).RequireScope(GranularIdentityScopeNames.UsersRolesView);
 
         group.MapGet(
             "/{userId:guid}/scopes",
@@ -115,7 +115,7 @@ public static class UserEndpoints
 
                 return Results.Ok(ApiResponse<IReadOnlyCollection<UserScopeDto>>.Ok(result));
             }
-        ).RequireScope(AuthScopeNames.UsersView);
+        ).RequireScope(GranularIdentityScopeNames.UsersScopesView);
 
         group.MapGet(
             "/{userId:guid}/permissions",
@@ -128,7 +128,7 @@ public static class UserEndpoints
 
                 return Results.Ok(ApiResponse<UserPermissionsDto>.Ok(result));
             }
-        ).RequireScope(AuthScopeNames.UsersView);
+        ).RequireScope(GranularIdentityScopeNames.UsersPermissionsView);
 
         group.MapPost(
             "/",
@@ -165,7 +165,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).AddEndpointFilter(HandleIdentityConflictAsync).RequireScope(AuthScopeNames.UsersCreate);
+        ).AddEndpointFilter(HandleIdentityConflictAsync).RequireScope(GranularIdentityScopeNames.UsersCreate);
 
         group.MapPut(
             "/{userId:guid}",
@@ -191,7 +191,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).AddEndpointFilter(HandleIdentityConflictAsync).RequireScope(AuthScopeNames.UsersUpdate);
+        ).AddEndpointFilter(HandleIdentityConflictAsync).RequireScope(GranularIdentityScopeNames.UsersEdit);
 
         group.MapPatch(
             "/{userId:guid}/password",
@@ -210,7 +210,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersChangePassword);
+        ).RequireScope(GranularIdentityScopeNames.UsersChangePassword);
 
         group.MapPost(
             "/{userId:guid}/access-credentials",
@@ -228,7 +228,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersSendCredentials);
+        ).RequireScope(GranularIdentityScopeNames.UsersSendCredentials);
 
         group.MapPatch(
             "/{userId:guid}/active",
@@ -247,7 +247,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersSetActive);
+        ).RequireScope(GranularIdentityScopeNames.UsersSetActive);
 
         group.MapPatch(
             "/{userId:guid}/locked",
@@ -266,7 +266,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersSetLocked);
+        ).RequireScope(GranularIdentityScopeNames.UsersSetLocked);
 
         group.MapDelete(
             "/{userId:guid}",
@@ -284,7 +284,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersDelete);
+        ).RequireScope(GranularIdentityScopeNames.UsersDelete);
 
         group.MapPost(
             "/{userId:guid}/roles",
@@ -303,7 +303,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersRolesAssign);
+        ).RequireScope(GranularIdentityScopeNames.UsersRolesAssign);
 
         group.MapPost(
             "/{userId:guid}/roles/revoke",
@@ -322,7 +322,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersRolesRevoke);
+        ).RequireScope(GranularIdentityScopeNames.UsersRolesRevoke);
 
         group.MapPost(
             "/{userId:guid}/scopes",
@@ -341,7 +341,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersScopesAssign);
+        ).RequireScope(GranularIdentityScopeNames.UsersScopesAssign);
 
         group.MapPost(
             "/{userId:guid}/scopes/revoke",
@@ -360,7 +360,7 @@ public static class UserEndpoints
 
                 return EndpointResults.FromResult(result, httpContext);
             }
-        ).RequireScope(AuthScopeNames.UsersScopesRevoke);
+        ).RequireScope(GranularIdentityScopeNames.UsersScopesRevoke);
 
         return app;
     }

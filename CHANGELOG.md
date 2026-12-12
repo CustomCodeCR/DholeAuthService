@@ -1,3 +1,21 @@
+## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register three independent Gateway monitoring scopes and migrate existing monitoring grants; verify historical role aliases before staging.
+
+- Segregate four session endpoints, impersonation start and administrative profile read with six independent scopes; preserve dual profile policy and session-bound impersonation exit. Migrate equivalent existing grants only.
+
+- Segregate 25 administrative user, role and scope routes; migrate only equivalent existing grants. Retain dual-policy profile read, owner realtime and impersonation contracts pending separate review.
+
+- Register 12 granular Storage endpoint scopes and migrate equivalent existing role/direct grants; preserve protected document ACL and existing anonymous-capable routes pending service identity review.
+
+- Add 17 granular Config catalog permissions and one-time equivalent grants for existing roles and direct users. Shared authenticated selects/realtime migration remains pending.
+
+- Register seven granular audit read scopes; migrate existing roles and direct grants without giving Pricing readers global audit access. Retain source grants pending consumer audit.
+- Register six granular signature scopes; migrate existing role/direct grants once, including previously retired CMS equivalents; preserve revoked permissions and existing read prerequisites.
+- Add ten report template and generation scopes; migrate existing grants on introduction and preserve still-used source scopes.
+- Add six notification-template and three DataExtraction queue scopes. Copy corresponding existing role/direct grants only on first target introduction; retain old shared scopes pending consumer audit.
+- Breaking candidate: split Courier into 13 endpoint scopes, migrate existing role and direct user grants transactionally, preserve custom role membership and queue permission refresh. Test notification requires explicit review. Do not merge before coordinated API/frontend/realtime changes and staging tests.
+
 ## [2.6.0] - 2026-12-12 (staging candidate)
 
 - Define explicit regional inventory read, write and independent reconciliation scopes. Inventory membership grants inventory-only scopes; supervisors may reconcile. Add explicit Regional Costa Rica partial scope without full Costa Rica or Panama access.

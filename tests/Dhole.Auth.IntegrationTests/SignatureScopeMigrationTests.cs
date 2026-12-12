@@ -68,16 +68,27 @@ public sealed class SignatureScopeMigrationTests
                 Assert.IsFalse(await db.Scopes.AnyAsync(x => x.Code.StartsWith("cms.")));
                 var view = await db.Scopes.SingleAsync(x => x.Code == "content.signatures.view");
                 Assert.AreEqual(oldViewId, view.Id);
-                Assert.AreEqual(directAssignmentId, (await db.UserScopes.SingleAsync(x => x.UserId == userId)).Id);
-                Assert.AreEqual(existingEditId, (await db.RoleScopes.SingleAsync(x => x.RoleId == roleId)).ScopeId);
+                Assert.AreEqual(directAssignmentId, (await db.UserScopes.SingleAsync(x => x.UserId == userId && x.ScopeId == oldViewId)).Id);
+                Assert.AreEqual(existingEditId, (await db.RoleScopes.SingleAsync(x => x.RoleId == roleId && x.ScopeId == existingEditId)).ScopeId);
                 Assert.AreEqual(4, await db.Scopes.CountAsync(x => x.Code.StartsWith("content.signatures.")));
+                var directCodes = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
+                    where grant.UserId == userId select scope.Code).ToArrayAsync();
+                CollectionAssert.AreEquivalent(new[] { "content.signatures.view", "dhole.content.signatures.view",
+                    "dhole.content.signatures.view-detail", "dhole.content.signatures.subscribe" }, directCodes);
+                var roleCodes = await (from grant in db.RoleScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
+                    where grant.RoleId == roleId select scope.Code).ToArrayAsync();
+                CollectionAssert.AreEquivalent(new[] { "content.signatures.edit", "dhole.content.signatures.edit" }, roleCodes);
+                Assert.AreEqual(6, await db.Scopes.CountAsync(x => x.Code.StartsWith("dhole.content.signatures.")));
                 Assert.IsTrue(cache.Removed.Contains(userId));
+                var subscribeId = await db.Scopes.Where(x => x.Code == "dhole.content.signatures.subscribe").Select(x => x.Id).SingleAsync();
+                await db.UserScopes.Where(x => x.UserId == userId && x.ScopeId == subscribeId).ExecuteDeleteAsync();
                 var seeder = new DatabaseSeeder(db, null!, cache, Options.Create(new SuperAdminSeedOptions()));
                 db.ChangeTracker.Clear();
                 await (Task)typeof(DatabaseSeeder).GetMethod("SeedScopesAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(seeder, [CancellationToken.None])!;
                 Assert.AreEqual(4, await db.Scopes.CountAsync(x => x.Code.StartsWith("content.signatures.")));
-                Assert.AreEqual(1, await db.UserScopes.CountAsync(x => x.UserId == userId));
-                Assert.AreEqual(1, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
+                Assert.AreEqual(3, await db.UserScopes.CountAsync(x => x.UserId == userId));
+                Assert.AreEqual(2, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
+                Assert.IsFalse(await db.UserScopes.AnyAsync(x => x.UserId == userId && x.ScopeId == subscribeId));
             }
         }
         finally

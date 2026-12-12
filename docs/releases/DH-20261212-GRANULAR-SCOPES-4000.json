@@ -1,0 +1,601 @@
+{
+  "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
+  "ecosystemVersion": "4.0.0",
+  "status": "partial-candidate-do-not-merge",
+  "components": [
+    {
+      "component": "DholeAuthService",
+      "previousVersion": "2.6.0",
+      "version": "3.0.0",
+      "status": "draft-pr-128"
+    },
+    {
+      "component": "GalagoCourierService",
+      "previousVersion": "0.9.4",
+      "version": "1.0.0",
+      "status": "draft-pr-33"
+    },
+    {
+      "component": "GalagoWeb",
+      "previousVersion": "0.10.1",
+      "version": "1.0.0",
+      "status": "draft-pr-52"
+    },
+    {
+      "component": "DholeNotificationsService",
+      "previousVersion": "1.12.2",
+      "version": "2.0.0",
+      "status": "draft-pr-47"
+    },
+    {
+      "component": "DholeSystem",
+      "status": "pending-central-release-manifest"
+    },
+    {
+      "component": "DholeWeb",
+      "status": "pending-candidate",
+      "version": "4.0.0",
+      "previousVersion": "3.50.0"
+    },
+    {
+      "component": "DholeDataExtractionService",
+      "previousVersion": "1.9.3",
+      "version": "2.0.0",
+      "status": "candidate"
+    },
+    {
+      "component": "DholeReportsService",
+      "previousVersion": "1.8.5",
+      "version": "2.0.0",
+      "status": "candidate"
+    },
+    {
+      "component": "DholeContentService",
+      "previousVersion": "3.0.0",
+      "version": "4.0.0",
+      "status": "candidate"
+    },
+    {
+      "component": "DholeAuditLogsService",
+      "previousVersion": "1.6.3",
+      "version": "2.0.0",
+      "status": "candidate"
+    },
+    {
+      "component": "DholeConfigService",
+      "previousVersion": "1.15.0",
+      "version": "2.0.0",
+      "status": "draft-pr-62"
+    },
+    {
+      "component": "DholeStorageService",
+      "previousVersion": "1.7.5",
+      "version": "2.0.0",
+      "status": "draft-pr-33"
+    },
+    {
+      "component": "DholeApiGateway",
+      "previousVersion": "1.18.3",
+      "version": "2.0.0",
+      "status": "draft-pr-100"
+    }
+  ],
+  "scopeMapping": {
+    "courier.miami-locker.read": [
+      "galago.courier.lockers.view",
+      "galago.courier.lockers.view-detail",
+      "galago.courier.lockers.subscribe",
+      "galago.courier.lockers.download-pdf"
+    ],
+    "courier.miami-locker.create": [
+      "galago.courier.lockers.create",
+      "galago.courier.lockers.lookup-taxpayer"
+    ],
+    "courier.miami-locker.update": [
+      "galago.courier.lockers.edit"
+    ],
+    "courier.miami-locker.delete": [
+      "galago.courier.lockers.delete"
+    ],
+    "courier.miami-locker.notify": [
+      "galago.courier.lockers.notify"
+    ],
+    "courier.miami-locker.sequence.read": [
+      "galago.courier.sequence.view"
+    ],
+    "courier.miami-locker.sequence.manage": [
+      "galago.courier.sequence.edit"
+    ],
+    "courier.miami-locker.import": [
+      "galago.courier.lockers.import"
+    ]
+  },
+  "manualReview": [
+    "Test-notification: previous create AND notify + superuser restriction; no automatic grant from either alone.",
+    "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration.",
+    "Signature client-only copy and PNG export are not server-enforceable independent actions; keep detail access prerequisite. Retained source grants require consumer audit.",
+    "Config item select and realtime-access historically require authentication only: audit default-access population before introducing explicit permissions; do not auto-grant administrative access.",
+    "Storage anonymous-capable upload/download and marketing, internal reseed and Operations record-authorized endpoints require service identity and record ACL review; no broad grants.",
+    "Auth administrative profile read retains existing dual policy and impersonation prohibition; owner realtime access, sessions and service consumers need separate coordinated review.",
+    "Sessions, impersonation start and administrative profile scopes added. Profile retains legacy users.view AND new profile scope; stop impersonation remains authenticated and session-bound, never requires the impersonated user's administrative grant. Review owner/session routes, service callers, maintenance and default access separately.",
+    "Gateway monitoring no longer bypasses explicit scopes by role name; standard SuperUsuario seed grants all active scopes. Verify historic SuperAdmin/SuperUser aliases and monitor notification recipient reconciliation in staging; retain public probes and realtime routes pending review."
+  ],
+  "productionDeploymentAuthorized": false,
+  "additionalCandidateScopes": [
+    {
+      "scope": "dhole.notifications.templates.view",
+      "action": "Notificaciones · Plantillas · Consultar listado",
+      "previousScope": "notifications.messages.view"
+    },
+    {
+      "scope": "dhole.notifications.templates.view-detail",
+      "action": "Notificaciones · Plantillas · Consultar detalle",
+      "previousScope": "notifications.messages.view"
+    },
+    {
+      "scope": "dhole.notifications.templates.create",
+      "action": "Notificaciones · Plantillas · Crear",
+      "previousScope": "notifications.templates.manage"
+    },
+    {
+      "scope": "dhole.notifications.templates.edit",
+      "action": "Notificaciones · Plantillas · Editar",
+      "previousScope": "notifications.templates.manage"
+    },
+    {
+      "scope": "dhole.notifications.templates.set-active",
+      "action": "Notificaciones · Plantillas · Activar o desactivar",
+      "previousScope": "notifications.templates.manage"
+    },
+    {
+      "scope": "dhole.notifications.templates.delete",
+      "action": "Notificaciones · Plantillas · Eliminar",
+      "previousScope": "notifications.templates.manage"
+    },
+    {
+      "scope": "dhole.data-extraction.queue.view-overview",
+      "action": "DataExtraction · Cola · Consultar resumen",
+      "previousScope": "ai.execution.view"
+    },
+    {
+      "scope": "dhole.data-extraction.queue-jobs.view",
+      "action": "DataExtraction · Cola · Consultar trabajos",
+      "previousScope": "ai.execution.view"
+    },
+    {
+      "scope": "dhole.data-extraction.queue-jobs.retry",
+      "action": "DataExtraction · Cola · Reintentar trabajo",
+      "previousScope": "ai.execution.cancel"
+    },
+    {
+      "scope": "dhole.reports.templates.view",
+      "action": "Consultar plantillas",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.view-by-code",
+      "action": "Consultar plantilla por código",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.view-detail",
+      "action": "Consultar detalle de plantilla",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.download-preview",
+      "action": "Descargar vista previa PDF",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.render-preview",
+      "action": "Renderizar vista previa",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.create",
+      "action": "Crear plantilla",
+      "previousScope": "reports.templates.create"
+    },
+    {
+      "scope": "dhole.reports.templates.edit",
+      "action": "Editar plantilla",
+      "previousScope": "reports.templates.update"
+    },
+    {
+      "scope": "dhole.reports.templates.delete",
+      "action": "Eliminar plantilla",
+      "previousScope": "reports.templates.delete"
+    },
+    {
+      "scope": "dhole.reports.reports.generate",
+      "action": "Generar reporte por ID",
+      "previousScope": "reports.reports.generate"
+    },
+    {
+      "scope": "dhole.reports.reports.generate-by-code",
+      "action": "Generar reporte por código",
+      "previousScope": "reports.reports.generate"
+    },
+    {
+      "scope": "dhole.content.signatures.view",
+      "action": "Consultar listado",
+      "previousScope": "content.signatures.view"
+    },
+    {
+      "scope": "dhole.content.signatures.view-detail",
+      "action": "Consultar detalle",
+      "previousScope": "content.signatures.view"
+    },
+    {
+      "scope": "dhole.content.signatures.subscribe",
+      "action": "Suscribirse a actualizaciones",
+      "previousScope": "content.signatures.view"
+    },
+    {
+      "scope": "dhole.content.signatures.create",
+      "action": "Crear",
+      "previousScope": "content.signatures.create"
+    },
+    {
+      "scope": "dhole.content.signatures.edit",
+      "action": "Editar",
+      "previousScope": "content.signatures.edit"
+    },
+    {
+      "scope": "dhole.content.signatures.delete",
+      "action": "Eliminar",
+      "previousScope": "content.signatures.delete"
+    },
+    {
+      "scope": "dhole.auditlogs.events.view",
+      "action": "Consultar listado",
+      "previousScope": "auditlogs.events.view"
+    },
+    {
+      "scope": "dhole.auditlogs.events.view-summary",
+      "action": "Consultar resumen",
+      "previousScope": "auditlogs.events.view"
+    },
+    {
+      "scope": "dhole.auditlogs.events.view-detail",
+      "action": "Consultar detalle",
+      "previousScope": "auditlogs.events.view"
+    },
+    {
+      "scope": "dhole.auditlogs.entity-history.view",
+      "action": "Consultar historial de entidad",
+      "previousScope": "auditlogs.entity-history.view"
+    },
+    {
+      "scope": "dhole.auditlogs.user-history.view",
+      "action": "Consultar historial de usuario",
+      "previousScope": "auditlogs.user-history.view"
+    },
+    {
+      "scope": "dhole.auditlogs.correlation-history.view",
+      "action": "Consultar historial de correlación",
+      "previousScope": "auditlogs.events.view"
+    },
+    {
+      "scope": "dhole.auditlogs.pricing-rate-history.view",
+      "action": "Consultar historial de cotización",
+      "previousScope": "pricing.rate.view"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.view",
+      "action": "Config · Grupos de catálogos · Listar",
+      "previousScope": "config.catalog-groups.view"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.view-detail",
+      "action": "Config · Grupos de catálogos · Consultar detalle",
+      "previousScope": "config.catalog-groups.view"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.select",
+      "action": "Config · Grupos de catálogos · Consultar selector",
+      "previousScope": "config.catalog-selects.view"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.create",
+      "action": "Config · Grupos de catálogos · Crear",
+      "previousScope": "config.catalog-groups.create"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.edit",
+      "action": "Config · Grupos de catálogos · Editar",
+      "previousScope": "config.catalog-groups.update"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.set-active",
+      "action": "Config · Grupos de catálogos · Activar/desactivar",
+      "previousScope": "config.catalog-groups.set-active"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.delete",
+      "action": "Config · Grupos de catálogos · Eliminar",
+      "previousScope": "config.catalog-groups.delete"
+    },
+    {
+      "scope": "dhole.config.catalog-items.view",
+      "action": "Config · Elementos de catálogos · Listar",
+      "previousScope": "config.catalog-items.view"
+    },
+    {
+      "scope": "dhole.config.catalog-items.view-by-group",
+      "action": "Config · Elementos de catálogos · Consultar por grupo",
+      "previousScope": "config.catalog-items.view"
+    },
+    {
+      "scope": "dhole.config.catalog-items.view-detail",
+      "action": "Config · Elementos de catálogos · Consultar detalle",
+      "previousScope": "config.catalog-items.view"
+    },
+    {
+      "scope": "dhole.config.catalog-items.validate",
+      "action": "Config · Elementos de catálogos · Validar",
+      "previousScope": "config.catalog-items.validate"
+    },
+    {
+      "scope": "dhole.config.catalog-items.create",
+      "action": "Config · Elementos de catálogos · Crear",
+      "previousScope": "config.catalog-items.create"
+    },
+    {
+      "scope": "dhole.config.catalog-items.create-for-group",
+      "action": "Config · Elementos de catálogos · Crear dentro del grupo",
+      "previousScope": "config.catalog-items.create"
+    },
+    {
+      "scope": "dhole.config.catalog-items.edit",
+      "action": "Config · Elementos de catálogos · Editar",
+      "previousScope": "config.catalog-items.update"
+    },
+    {
+      "scope": "dhole.config.catalog-items.set-active",
+      "action": "Config · Elementos de catálogos · Activar/desactivar",
+      "previousScope": "config.catalog-items.set-active"
+    },
+    {
+      "scope": "dhole.config.catalog-items.change-sort-order",
+      "action": "Config · Elementos de catálogos · Cambiar orden",
+      "previousScope": "config.catalog-items.change-sort-order"
+    },
+    {
+      "scope": "dhole.config.catalog-items.delete",
+      "action": "Config · Elementos de catálogos · Eliminar",
+      "previousScope": "config.catalog-items.delete"
+    },
+    {
+      "scope": "dhole.storage.files.view",
+      "action": "Storage · Listar archivos",
+      "previousScope": "storage.files.view"
+    },
+    {
+      "scope": "dhole.storage.files.view-summary",
+      "action": "Storage · Consultar indicadores",
+      "previousScope": "storage.files.view"
+    },
+    {
+      "scope": "dhole.storage.files.view-detail",
+      "action": "Storage · Consultar detalle de archivo",
+      "previousScope": "storage.files.view"
+    },
+    {
+      "scope": "dhole.storage.files.view-by-entity",
+      "action": "Storage · Consultar archivos por entidad",
+      "previousScope": "storage.files.view"
+    },
+    {
+      "scope": "dhole.storage.versions.create",
+      "action": "Storage · Cargar versión",
+      "previousScope": "storage.files.version"
+    },
+    {
+      "scope": "dhole.storage.versions.set-current",
+      "action": "Storage · Cambiar versión actual",
+      "previousScope": "storage.files.version"
+    },
+    {
+      "scope": "dhole.storage.files.delete",
+      "action": "Storage · Eliminar archivo",
+      "previousScope": "storage.files.delete"
+    },
+    {
+      "scope": "dhole.storage.providers.view",
+      "action": "Storage · Listar proveedores",
+      "previousScope": "storage.providers.view"
+    },
+    {
+      "scope": "dhole.storage.providers.view-detail",
+      "action": "Storage · Consultar proveedor",
+      "previousScope": "storage.providers.view"
+    },
+    {
+      "scope": "dhole.storage.providers.create",
+      "action": "Storage · Crear proveedor",
+      "previousScope": "storage.providers.create"
+    },
+    {
+      "scope": "dhole.storage.providers.edit",
+      "action": "Storage · Editar proveedor",
+      "previousScope": "storage.providers.update"
+    },
+    {
+      "scope": "dhole.storage.providers.set-active",
+      "action": "Storage · Activar o desactivar proveedor",
+      "previousScope": "storage.providers.set-active"
+    },
+    {
+      "scope": "dhole.auth.users.view",
+      "action": "Listar usuarios",
+      "previousScope": "auth.users.view"
+    },
+    {
+      "scope": "dhole.auth.users.roles.view",
+      "action": "Consultar roles asignados",
+      "previousScope": "auth.users.view"
+    },
+    {
+      "scope": "dhole.auth.users.scopes.view",
+      "action": "Consultar scopes directos",
+      "previousScope": "auth.users.view"
+    },
+    {
+      "scope": "dhole.auth.users.permissions.view",
+      "action": "Consultar permisos efectivos",
+      "previousScope": "auth.users.view"
+    },
+    {
+      "scope": "dhole.auth.users.create",
+      "action": "Crear usuario",
+      "previousScope": "auth.users.create"
+    },
+    {
+      "scope": "dhole.auth.users.edit",
+      "action": "Editar usuario",
+      "previousScope": "auth.users.update"
+    },
+    {
+      "scope": "dhole.auth.users.change-password",
+      "action": "Cambiar contraseña",
+      "previousScope": "auth.users.change-password"
+    },
+    {
+      "scope": "dhole.auth.users.send-credentials",
+      "action": "Enviar credenciales",
+      "previousScope": "auth.users.send-credentials"
+    },
+    {
+      "scope": "dhole.auth.users.set-active",
+      "action": "Activar o inactivar usuario",
+      "previousScope": "auth.users.set-active"
+    },
+    {
+      "scope": "dhole.auth.users.set-locked",
+      "action": "Bloquear o desbloquear usuario",
+      "previousScope": "auth.users.set-locked"
+    },
+    {
+      "scope": "dhole.auth.users.delete",
+      "action": "Eliminar usuario",
+      "previousScope": "auth.users.delete"
+    },
+    {
+      "scope": "dhole.auth.users.roles.assign",
+      "action": "Asignar roles",
+      "previousScope": "auth.users.roles.assign"
+    },
+    {
+      "scope": "dhole.auth.users.roles.revoke",
+      "action": "Revocar roles",
+      "previousScope": "auth.users.roles.revoke"
+    },
+    {
+      "scope": "dhole.auth.users.scopes.assign",
+      "action": "Asignar scopes directos",
+      "previousScope": "auth.users.scopes.assign"
+    },
+    {
+      "scope": "dhole.auth.users.scopes.revoke",
+      "action": "Revocar scopes directos",
+      "previousScope": "auth.users.scopes.revoke"
+    },
+    {
+      "scope": "dhole.auth.roles.view",
+      "action": "Listar roles",
+      "previousScope": "auth.roles.view"
+    },
+    {
+      "scope": "dhole.auth.roles.select",
+      "action": "Consultar selector de roles",
+      "previousScope": "auth.roles.view"
+    },
+    {
+      "scope": "dhole.auth.roles.scopes.view",
+      "action": "Consultar scopes del rol",
+      "previousScope": "auth.roles.view"
+    },
+    {
+      "scope": "dhole.auth.roles.create",
+      "action": "Crear rol",
+      "previousScope": "auth.roles.create"
+    },
+    {
+      "scope": "dhole.auth.roles.edit",
+      "action": "Editar rol",
+      "previousScope": "auth.roles.update"
+    },
+    {
+      "scope": "dhole.auth.roles.set-active",
+      "action": "Activar o inactivar rol",
+      "previousScope": "auth.roles.set-active"
+    },
+    {
+      "scope": "dhole.auth.roles.delete",
+      "action": "Eliminar rol",
+      "previousScope": "auth.roles.delete"
+    },
+    {
+      "scope": "dhole.auth.roles.scopes.assign",
+      "action": "Asignar scopes al rol",
+      "previousScope": "auth.roles.scopes.assign"
+    },
+    {
+      "scope": "dhole.auth.roles.scopes.revoke",
+      "action": "Revocar scopes del rol",
+      "previousScope": "auth.roles.scopes.revoke"
+    },
+    {
+      "scope": "dhole.auth.scopes.select",
+      "action": "Consultar catálogo de scopes",
+      "previousScope": "auth.scopes.view"
+    },
+    {
+      "scope": "dhole.auth.sessions.view",
+      "action": "Consultar sesiones",
+      "previousScope": "auth.sessions.view"
+    },
+    {
+      "scope": "dhole.auth.sessions.view-active",
+      "action": "Consultar sesiones activas",
+      "previousScope": "auth.sessions.view"
+    },
+    {
+      "scope": "dhole.auth.sessions.revoke",
+      "action": "Revocar sesión",
+      "previousScope": "auth.sessions.revoke"
+    },
+    {
+      "scope": "dhole.auth.sessions.revoke-all",
+      "action": "Revocar sesiones de usuario",
+      "previousScope": "auth.sessions.revoke-all"
+    },
+    {
+      "scope": "dhole.auth.users.impersonate",
+      "action": "Iniciar impersonación",
+      "previousScope": "auth.users.impersonate"
+    },
+    {
+      "scope": "dhole.auth.users.profile.view",
+      "action": "Consultar preferencias administrativas",
+      "previousScope": "auth.users.profile.view"
+    },
+    {
+      "scope": "dhole.gateway.monitoring.status.view",
+      "action": "Consultar estado de servicios",
+      "previousScope": "monitoring.services.view"
+    },
+    {
+      "scope": "dhole.gateway.monitoring.subscriptions.view",
+      "action": "Consultar suscripción propia",
+      "previousScope": "monitoring.services.view"
+    },
+    {
+      "scope": "dhole.gateway.monitoring.subscriptions.edit",
+      "action": "Cambiar suscripción propia",
+      "previousScope": "monitoring.services.view"
+    }
+  ]
+}

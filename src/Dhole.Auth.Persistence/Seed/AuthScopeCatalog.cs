@@ -14,6 +14,7 @@ internal static class AuthScopeCatalog
             .. MonitoringScopes.All,
             .. ReportsScopes.All,
             .. NotificationsScopes.All,
+            .. DataExtractionGranularScopes.All,
             .. ContentScopes.All,
             .. DynamicsScopes.All,
             .. ThirdPartyScopes.All,
