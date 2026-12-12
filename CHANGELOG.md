@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Add 17 granular Config catalog permissions and one-time equivalent grants for existing roles and direct users. Shared authenticated selects/realtime migration remains pending.
+
 - Register seven granular audit read scopes; migrate existing roles and direct grants without giving Pricing readers global audit access. Retain source grants pending consumer audit.
 - Register six granular signature scopes; migrate existing role/direct grants once, including previously retired CMS equivalents; preserve revoked permissions and existing read prerequisites.
 - Add ten report template and generation scopes; migrate existing grants on introduction and preserve still-used source scopes.

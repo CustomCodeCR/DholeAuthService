@@ -64,6 +64,12 @@
       "previousVersion": "1.6.3",
       "version": "2.0.0",
       "status": "candidate"
+    },
+    {
+      "component": "DholeConfigService",
+      "previousVersion": "1.15.0",
+      "version": "2.0.0",
+      "status": "draft-pr-62"
     }
   ],
   "scopeMapping": {
@@ -99,7 +105,8 @@
   "manualReview": [
     "Test-notification: previous create AND notify + superuser restriction; no automatic grant from either alone.",
     "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration.",
-    "Signature client-only copy and PNG export are not server-enforceable independent actions; keep detail access prerequisite. Retained source grants require consumer audit."
+    "Signature client-only copy and PNG export are not server-enforceable independent actions; keep detail access prerequisite. Retained source grants require consumer audit.",
+    "Config item select and realtime-access historically require authentication only: audit default-access population before introducing explicit permissions; do not auto-grant administrative access."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -262,6 +269,91 @@
       "scope": "dhole.auditlogs.pricing-rate-history.view",
       "action": "Consultar historial de cotización",
       "previousScope": "pricing.rate.view"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.view",
+      "action": "Config · Grupos de catálogos · Listar",
+      "previousScope": "config.catalog-groups.view"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.view-detail",
+      "action": "Config · Grupos de catálogos · Consultar detalle",
+      "previousScope": "config.catalog-groups.view"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.select",
+      "action": "Config · Grupos de catálogos · Consultar selector",
+      "previousScope": "config.catalog-selects.view"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.create",
+      "action": "Config · Grupos de catálogos · Crear",
+      "previousScope": "config.catalog-groups.create"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.edit",
+      "action": "Config · Grupos de catálogos · Editar",
+      "previousScope": "config.catalog-groups.update"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.set-active",
+      "action": "Config · Grupos de catálogos · Activar/desactivar",
+      "previousScope": "config.catalog-groups.set-active"
+    },
+    {
+      "scope": "dhole.config.catalog-groups.delete",
+      "action": "Config · Grupos de catálogos · Eliminar",
+      "previousScope": "config.catalog-groups.delete"
+    },
+    {
+      "scope": "dhole.config.catalog-items.view",
+      "action": "Config · Elementos de catálogos · Listar",
+      "previousScope": "config.catalog-items.view"
+    },
+    {
+      "scope": "dhole.config.catalog-items.view-by-group",
+      "action": "Config · Elementos de catálogos · Consultar por grupo",
+      "previousScope": "config.catalog-items.view"
+    },
+    {
+      "scope": "dhole.config.catalog-items.view-detail",
+      "action": "Config · Elementos de catálogos · Consultar detalle",
+      "previousScope": "config.catalog-items.view"
+    },
+    {
+      "scope": "dhole.config.catalog-items.validate",
+      "action": "Config · Elementos de catálogos · Validar",
+      "previousScope": "config.catalog-items.validate"
+    },
+    {
+      "scope": "dhole.config.catalog-items.create",
+      "action": "Config · Elementos de catálogos · Crear",
+      "previousScope": "config.catalog-items.create"
+    },
+    {
+      "scope": "dhole.config.catalog-items.create-for-group",
+      "action": "Config · Elementos de catálogos · Crear dentro del grupo",
+      "previousScope": "config.catalog-items.create"
+    },
+    {
+      "scope": "dhole.config.catalog-items.edit",
+      "action": "Config · Elementos de catálogos · Editar",
+      "previousScope": "config.catalog-items.update"
+    },
+    {
+      "scope": "dhole.config.catalog-items.set-active",
+      "action": "Config · Elementos de catálogos · Activar/desactivar",
+      "previousScope": "config.catalog-items.set-active"
+    },
+    {
+      "scope": "dhole.config.catalog-items.change-sort-order",
+      "action": "Config · Elementos de catálogos · Cambiar orden",
+      "previousScope": "config.catalog-items.change-sort-order"
+    },
+    {
+      "scope": "dhole.config.catalog-items.delete",
+      "action": "Config · Elementos de catálogos · Eliminar",
+      "previousScope": "config.catalog-items.delete"
     }
   ]
 }

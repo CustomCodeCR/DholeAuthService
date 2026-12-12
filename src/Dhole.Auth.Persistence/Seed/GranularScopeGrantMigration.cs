@@ -23,5 +23,18 @@ internal static class GranularScopeGrantMigration
             ["auditlogs.entity-history.view"] = ["dhole.auditlogs.entity-history.view"],
             ["auditlogs.user-history.view"] = ["dhole.auditlogs.user-history.view"],
             ["pricing.rate.view"] = ["dhole.auditlogs.pricing-rate-history.view"],
+            ["config.catalog-groups.view"] = ["dhole.config.catalog-groups.view", "dhole.config.catalog-groups.view-detail"],
+            ["config.catalog-selects.view"] = ["dhole.config.catalog-groups.select"],
+            ["config.catalog-groups.create"] = ["dhole.config.catalog-groups.create"],
+            ["config.catalog-groups.update"] = ["dhole.config.catalog-groups.edit"],
+            ["config.catalog-groups.set-active"] = ["dhole.config.catalog-groups.set-active"],
+            ["config.catalog-groups.delete"] = ["dhole.config.catalog-groups.delete"],
+            ["config.catalog-items.view"] = ["dhole.config.catalog-items.view", "dhole.config.catalog-items.view-by-group", "dhole.config.catalog-items.view-detail"],
+            ["config.catalog-items.validate"] = ["dhole.config.catalog-items.validate"],
+            ["config.catalog-items.create"] = ["dhole.config.catalog-items.create", "dhole.config.catalog-items.create-for-group"],
+            ["config.catalog-items.update"] = ["dhole.config.catalog-items.edit"],
+            ["config.catalog-items.set-active"] = ["dhole.config.catalog-items.set-active"],
+            ["config.catalog-items.change-sort-order"] = ["dhole.config.catalog-items.change-sort-order"],
+            ["config.catalog-items.delete"] = ["dhole.config.catalog-items.delete"],
         };
 }
