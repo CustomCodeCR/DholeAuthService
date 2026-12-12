@@ -37,7 +37,15 @@
     },
     {
       "component": "DholeWeb",
-      "status": "pending-full-catalog-and-ecosystem-version"
+      "status": "pending-candidate",
+      "version": "4.0.0",
+      "previousVersion": "3.50.0"
+    },
+    {
+      "component": "DholeDataExtractionService",
+      "previousVersion": "1.9.3",
+      "version": "2.0.0",
+      "status": "candidate"
     }
   ],
   "scopeMapping": {
@@ -74,5 +82,52 @@
     "Test-notification: previous create AND notify + superuser restriction; no automatic grant from either alone.",
     "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration."
   ],
-  "productionDeploymentAuthorized": false
+  "productionDeploymentAuthorized": false,
+  "additionalCandidateScopes": [
+    {
+      "scope": "dhole.notifications.templates.view",
+      "action": "Notificaciones · Plantillas · Consultar listado",
+      "previousScope": "notifications.messages.view"
+    },
+    {
+      "scope": "dhole.notifications.templates.view-detail",
+      "action": "Notificaciones · Plantillas · Consultar detalle",
+      "previousScope": "notifications.messages.view"
+    },
+    {
+      "scope": "dhole.notifications.templates.create",
+      "action": "Notificaciones · Plantillas · Crear",
+      "previousScope": "notifications.templates.manage"
+    },
+    {
+      "scope": "dhole.notifications.templates.edit",
+      "action": "Notificaciones · Plantillas · Editar",
+      "previousScope": "notifications.templates.manage"
+    },
+    {
+      "scope": "dhole.notifications.templates.set-active",
+      "action": "Notificaciones · Plantillas · Activar o desactivar",
+      "previousScope": "notifications.templates.manage"
+    },
+    {
+      "scope": "dhole.notifications.templates.delete",
+      "action": "Notificaciones · Plantillas · Eliminar",
+      "previousScope": "notifications.templates.manage"
+    },
+    {
+      "scope": "dhole.data-extraction.queue.view-overview",
+      "action": "DataExtraction · Cola · Consultar resumen",
+      "previousScope": "ai.execution.view"
+    },
+    {
+      "scope": "dhole.data-extraction.queue-jobs.view",
+      "action": "DataExtraction · Cola · Consultar trabajos",
+      "previousScope": "ai.execution.view"
+    },
+    {
+      "scope": "dhole.data-extraction.queue-jobs.retry",
+      "action": "DataExtraction · Cola · Reintentar trabajo",
+      "previousScope": "ai.execution.cancel"
+    }
+  ]
 }

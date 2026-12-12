@@ -180,7 +180,11 @@ public sealed class DatabaseSeeder(
             // Persist new catalog rows first, then migrate grants in the same transaction.
             // Old grants are retired below only after the replacement grants are staged.
             await dbContext.SaveChangesAsync(cancellationToken);
-            await MigrateCourierGrantsAsync(attemptUserIds, cancellationToken);
+            await MigrateGranularGrantsAsync(CourierScopes.RetiredGrants, null, attemptUserIds, cancellationToken);
+            // Only copy retained legacy grants when a target scope is introduced.
+            // A later seed must never restore an explicitly revoked permission.
+            var introduced = definitions.Keys.Where(code => !existingCodes.Contains(code)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            await MigrateGranularGrantsAsync(GranularScopeGrantMigration.ExistingGrants, introduced, attemptUserIds, cancellationToken);
 
             var obsoleteScopeIds = existingScopes
                 .Where(x => !definitions.ContainsKey(x.Code))
@@ -238,10 +242,14 @@ public sealed class DatabaseSeeder(
 
     // One-time migration: after the legacy rows are retired, subsequent seed runs
     // do not recreate grants that an administrator has explicitly revoked.
-    private async Task MigrateCourierGrantsAsync(HashSet<Guid> affectedUsers, CancellationToken ct)
+    private async Task MigrateGranularGrantsAsync(
+        IReadOnlyDictionary<string, string[]> mapping, HashSet<string>? introduced,
+        HashSet<Guid> affectedUsers, CancellationToken ct)
     {
-        foreach (var (oldCode, newCodes) in CourierScopes.RetiredGrants)
+        foreach (var (oldCode, candidates) in mapping)
         {
+            var newCodes = candidates.Where(code => introduced is null || introduced.Contains(code)).ToArray();
+            if (newCodes.Length == 0) continue;
             var old = await dbContext.Scopes.AsNoTracking().SingleOrDefaultAsync(x => x.Code == oldCode, ct);
             if (old is null || !old.IsActive) continue;
 

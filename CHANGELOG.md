@@ -1,5 +1,6 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Add six notification-template and three DataExtraction queue scopes. Copy corresponding existing role/direct grants only on first target introduction; retain old shared scopes pending consumer audit.
 - Breaking candidate: split Courier into 13 endpoint scopes, migrate existing role and direct user grants transactionally, preserve custom role membership and queue permission refresh. Test notification requires explicit review. Do not merge before coordinated API/frontend/realtime changes and staging tests.
 
 ## [2.6.0] - 2026-12-12 (staging candidate)

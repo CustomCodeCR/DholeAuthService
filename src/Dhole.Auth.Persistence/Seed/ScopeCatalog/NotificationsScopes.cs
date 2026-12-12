@@ -24,5 +24,11 @@ internal static class NotificationsScopes
                 "Ver historial de notificaciones",
                 "Permite consultar el historial por entidad y por destinatario."
             ),
+            ScopeCatalog.Create("dhole.notifications.templates.view", "Notificaciones · Plantillas · Consultar listado", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.templates.view-detail", "Notificaciones · Plantillas · Consultar detalle", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.templates.create", "Notificaciones · Plantillas · Crear", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.templates.edit", "Notificaciones · Plantillas · Editar", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.templates.set-active", "Notificaciones · Plantillas · Activar o desactivar", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.templates.delete", "Notificaciones · Plantillas · Eliminar", "Autoriza únicamente la operación indicada."),
         ];
 }
