@@ -1,0 +1,98 @@
+using System.Reflection;
+using Dhole.Auth.Application.Abstractions.Permissions;
+using Dhole.Auth.Domain.Roles.Entities;
+using Dhole.Auth.Domain.Scopes.Entities;
+using Dhole.Auth.Domain.Users.Entities;
+using Dhole.Auth.Domain.Users.Enums;
+using Dhole.Auth.Persistence.DbContexts;
+using Dhole.Auth.Persistence.Seed;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Npgsql;
+
+namespace Dhole.Auth.IntegrationTests;
+
+[TestClass]
+public sealed class GranularScopeMigrationTests
+{
+    private sealed class RecordingCache : IEffectivePermissionCache
+    {
+        public HashSet<Guid> Removed { get; } = [];
+        public Task<EffectivePermissions?> GetAsync(Guid userId, CancellationToken cancellationToken = default) => Task.FromResult<EffectivePermissions?>(null);
+        public Task SetAsync(EffectivePermissions permissions, TimeSpan expiration, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task RemoveAsync(Guid userId, CancellationToken cancellationToken = default) { Removed.Add(userId); return Task.CompletedTask; }
+    }
+
+    private static Task Seed(ServiceDbContext db, RecordingCache cache) =>
+        (Task)typeof(DatabaseSeeder).GetMethod("SeedScopesAsync", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .Invoke(new DatabaseSeeder(db, null!, cache, Options.Create(new SuperAdminSeedOptions())), [CancellationToken.None])!;
+
+    [TestMethod]
+    public async Task RetainedSharedGrantsMigrateOnceWithoutGivingUnrelatedActions()
+    {
+        var connectionString = Environment.GetEnvironmentVariable("AUTH_IDENTITY_TEST_POSTGRES");
+        if (string.IsNullOrWhiteSpace(connectionString)) Assert.Inconclusive("Requires isolated PostgreSQL CI database.");
+        var connection = new NpgsqlConnectionStringBuilder(connectionString!) { Database = "auth_granular_test_" + Guid.NewGuid().ToString("N"), Pooling = false };
+        var options = new DbContextOptionsBuilder<ServiceDbContext>().UseNpgsql(connection.ConnectionString, x => x.EnableRetryOnFailure()).Options;
+        Guid roleId, userId, otherId;
+        var cache = new RecordingCache();
+        try
+        {
+            await using (var db = new ServiceDbContext(options))
+            {
+                await db.Database.EnsureCreatedAsync();
+                var read = Scope.Create("notifications.messages.view", "Messages", null);
+                var manage = Scope.Create("notifications.templates.manage", "Templates", null);
+                var aiRead = Scope.Create("ai.execution.view", "AI view", null);
+                var aiCancel = Scope.Create("ai.execution.cancel", "AI cancel", null);
+                var role = Role.Create("Existing notification operator", null);
+                role.AssignScope(read.Id);
+                role.AssignScope(manage.Id);
+                var other = Role.Create("Existing AI reader", null);
+                other.AssignScope(aiRead.Id);
+                var user = User.Create("granular-test", "granular-test@example.test", "Granular test", UserType.Internal, "unused-test-hash", null);
+                user.AssignRole(role.Id);
+                user.AssignScope(aiCancel.Id);
+                db.Scopes.AddRange(read, manage, aiRead, aiCancel);
+                db.Roles.AddRange(role, other);
+                db.Users.Add(user);
+                await db.SaveChangesAsync();
+                roleId = role.Id; userId = user.Id; otherId = other.Id;
+            }
+            await using (var db = new ServiceDbContext(options)) await Seed(db, cache);
+            await using (var db = new ServiceDbContext(options))
+            {
+                var roleCodes = await (from grant in db.RoleScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
+                    where grant.RoleId == roleId select scope.Code).ToArrayAsync();
+                CollectionAssert.AreEquivalent(new[] { "notifications.messages.view", "notifications.templates.manage",
+                    "dhole.notifications.templates.view", "dhole.notifications.templates.view-detail",
+                    "dhole.notifications.templates.create", "dhole.notifications.templates.edit",
+                    "dhole.notifications.templates.set-active", "dhole.notifications.templates.delete" }, roleCodes);
+                var otherCodes = await (from grant in db.RoleScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
+                    where grant.RoleId == otherId select scope.Code).ToArrayAsync();
+                CollectionAssert.AreEquivalent(new[] { "ai.execution.view", "dhole.data-extraction.queue.view-overview",
+                    "dhole.data-extraction.queue-jobs.view" }, otherCodes);
+                var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
+                    where grant.UserId == userId select scope.Code).ToArrayAsync();
+                CollectionAssert.AreEquivalent(new[] { "ai.execution.cancel", "dhole.data-extraction.queue-jobs.retry" }, direct);
+                Assert.IsTrue(cache.Removed.Contains(userId));
+                Assert.IsTrue(await db.UserRoles.AnyAsync(x => x.UserId == userId && x.RoleId == roleId));
+                var target = await db.Scopes.SingleAsync(x => x.Code == "dhole.notifications.templates.delete");
+                await db.RoleScopes.Where(x => x.RoleId == roleId && x.ScopeId == target.Id).ExecuteDeleteAsync();
+            }
+            await using (var db = new ServiceDbContext(options)) await Seed(db, cache);
+            await using (var db = new ServiceDbContext(options))
+            {
+                var id = await db.Scopes.Where(x => x.Code == "dhole.notifications.templates.delete").Select(x => x.Id).SingleAsync();
+                Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == roleId && x.ScopeId == id));
+                Assert.AreEqual(7, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
+                Assert.AreEqual(2, await db.UserScopes.CountAsync(x => x.UserId == userId));
+            }
+        }
+        finally
+        {
+            await using var db = new ServiceDbContext(options);
+            await db.Database.EnsureDeletedAsync();
+        }
+    }
+}
