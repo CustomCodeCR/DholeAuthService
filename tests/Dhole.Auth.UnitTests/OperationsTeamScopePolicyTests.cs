@@ -201,6 +201,22 @@ public sealed class OperationsTeamScopePolicyTests
         Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
     }
 
+    [TestMethod]
+    public void RegionalCrAndInventoryMembershipNeverGrantFullCountryOrFinance()
+    {
+        var regional=OperationsTeamScopePolicy.Scopes("DESTINO_CR",false);
+        CollectionAssert.Contains(regional,"operations.destination.regional-cr");
+        CollectionAssert.DoesNotContain(regional,"operations.destination.cr");
+        CollectionAssert.DoesNotContain(regional,"operations.destination.pa");
+        CollectionAssert.DoesNotContain(regional,"operations.finance.manage");
+        var inventory=OperationsTeamScopePolicy.Scopes("INVENTARIOS",false);
+        CollectionAssert.Contains(inventory,"operations.inventory.write");
+        CollectionAssert.DoesNotContain(inventory,"operations.inventory.reconcile");
+        Assert.IsFalse(inventory.Any(s=>s.StartsWith("operations.destination.")));
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("INVENTARIOS",true),"operations.inventory.reconcile");
+        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("INVENTARIOS",true,"OPERATIONS_HEAD"));
+    }
+
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository
     {
         public Task<UserPermissionData?> GetUserPermissionDataAsync(Guid userId, CancellationToken cancellationToken = default)

@@ -1,3 +1,7 @@
+## [2.6.0] - 2026-12-12 (staging candidate)
+
+- Define explicit regional inventory read, write and independent reconciliation scopes. Inventory membership grants inventory-only scopes; supervisors may reconcile. Add explicit Regional Costa Rica partial scope without full Costa Rica or Panama access.
+
 ## [2.5.0] - 2026-12-09 (candidate parcial)
 
 - MINOR DH-20261209-SHARED-CONSOLIDATION-ITINERARIES-3300: permisos independientes de consulta y gestión de itinerarios de consolidados. Lectura por membresía operativa no financiera; gestión por Jefatura de Operaciones o asignación explícita. No concede acceso a tarifas ni amplía alcance de expedientes. Implementación coordinada, CI y staging pendientes.
