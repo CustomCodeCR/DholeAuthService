@@ -52,6 +52,12 @@
       "previousVersion": "1.8.5",
       "version": "2.0.0",
       "status": "candidate"
+    },
+    {
+      "component": "DholeContentService",
+      "previousVersion": "3.0.0",
+      "version": "4.0.0",
+      "status": "candidate"
     }
   ],
   "scopeMapping": {
@@ -86,7 +92,8 @@
   },
   "manualReview": [
     "Test-notification: previous create AND notify + superuser restriction; no automatic grant from either alone.",
-    "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration."
+    "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration.",
+    "Signature client-only copy and PNG export are not server-enforceable independent actions; keep detail access prerequisite. Retained source grants require consumer audit."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -184,6 +191,36 @@
       "scope": "dhole.reports.reports.generate-by-code",
       "action": "Generar reporte por código",
       "previousScope": "reports.reports.generate"
+    },
+    {
+      "scope": "dhole.content.signatures.view",
+      "action": "Consultar listado",
+      "previousScope": "content.signatures.view"
+    },
+    {
+      "scope": "dhole.content.signatures.view-detail",
+      "action": "Consultar detalle",
+      "previousScope": "content.signatures.view"
+    },
+    {
+      "scope": "dhole.content.signatures.subscribe",
+      "action": "Suscribirse a actualizaciones",
+      "previousScope": "content.signatures.view"
+    },
+    {
+      "scope": "dhole.content.signatures.create",
+      "action": "Crear",
+      "previousScope": "content.signatures.create"
+    },
+    {
+      "scope": "dhole.content.signatures.edit",
+      "action": "Editar",
+      "previousScope": "content.signatures.edit"
+    },
+    {
+      "scope": "dhole.content.signatures.delete",
+      "action": "Eliminar",
+      "previousScope": "content.signatures.delete"
     }
   ]
 }

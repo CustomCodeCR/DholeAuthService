@@ -15,5 +15,9 @@ internal static class GranularScopeGrantMigration
             ["reports.templates.update"] = ["dhole.reports.templates.edit"],
             ["reports.templates.delete"] = ["dhole.reports.templates.delete"],
             ["reports.reports.generate"] = ["dhole.reports.reports.generate", "dhole.reports.reports.generate-by-code"],
+            ["content.signatures.view"] = ["dhole.content.signatures.view", "dhole.content.signatures.view-detail", "dhole.content.signatures.subscribe"],
+            ["content.signatures.create"] = ["dhole.content.signatures.create"],
+            ["content.signatures.edit"] = ["dhole.content.signatures.edit"],
+            ["content.signatures.delete"] = ["dhole.content.signatures.delete"],
         };
 }

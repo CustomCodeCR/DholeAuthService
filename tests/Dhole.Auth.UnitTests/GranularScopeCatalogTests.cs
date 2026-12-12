@@ -18,6 +18,9 @@ public sealed class GranularScopeCatalogTests
         var expected = new[] { "dhole.notifications.templates.view", "dhole.notifications.templates.view-detail", "dhole.notifications.templates.create", "dhole.notifications.templates.edit", "dhole.notifications.templates.set-active", "dhole.notifications.templates.delete", "dhole.data-extraction.queue.view-overview", "dhole.data-extraction.queue-jobs.view", "dhole.data-extraction.queue-jobs.retry" };
         foreach (var report in new[] { "dhole.reports.templates.view", "dhole.reports.templates.view-by-code", "dhole.reports.templates.view-detail", "dhole.reports.templates.download-preview", "dhole.reports.templates.render-preview", "dhole.reports.templates.create", "dhole.reports.templates.edit", "dhole.reports.templates.delete", "dhole.reports.reports.generate", "dhole.reports.reports.generate-by-code" })
             Assert.AreEqual(1, codes.Count(x => x == report), report);
+        foreach (var signature in new[] { "dhole.content.signatures.view", "dhole.content.signatures.view-detail", "dhole.content.signatures.subscribe", "dhole.content.signatures.create", "dhole.content.signatures.edit", "dhole.content.signatures.delete" })
+            Assert.AreEqual(1, codes.Count(x => x == signature), signature);
+        Assert.IsFalse(codes.Any(x => x.StartsWith("cms.")));
         foreach (var code in expected) Assert.AreEqual(1, codes.Count(x => x == code), code);
         foreach (var old in new[] { "notifications.messages.view", "notifications.templates.manage", "ai.execution.view", "ai.execution.cancel" })
             Assert.IsTrue(codes.Contains(old), old);
