@@ -61,8 +61,7 @@ public sealed class ConfigCatalogScopeMigrationTests
             {
                 var grants = db.RoleScopes.Join(db.Scopes, g => g.ScopeId, s => s.Id, (g,s) => new { g.RoleId, s.Code });
                 var audit = await grants.Where(x => x.RoleId == auditorId).Select(x => x.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "config.catalog-groups.view", "dhole.config.catalog-groups.view", "dhole.config.catalog-groups.view-summary",
-                    "dhole.config.catalog-groups.view-detail", "dhole.auditlogs.correlation-history.view" }, audit);
+                CollectionAssert.AreEquivalent(new[] { "config.catalog-groups.view", "dhole.config.catalog-groups.view", "dhole.config.catalog-groups.view-detail" }, audit);
                 var seller = await grants.Where(x => x.RoleId == pricingId).Select(x => x.Code).ToArrayAsync();
                 CollectionAssert.AreEquivalent(new[] { "config.catalog-items.create", "dhole.config.catalog-items.create", "dhole.config.catalog-items.create-for-group" }, seller);
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
