@@ -113,7 +113,8 @@
     "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration.",
     "Signature client-only copy and PNG export are not server-enforceable independent actions; keep detail access prerequisite. Retained source grants require consumer audit.",
     "Config item select and realtime-access historically require authentication only: audit default-access population before introducing explicit permissions; do not auto-grant administrative access.",
-    "Storage anonymous-capable upload/download and marketing, internal reseed and Operations record-authorized endpoints require service identity and record ACL review; no broad grants."
+    "Storage anonymous-capable upload/download and marketing, internal reseed and Operations record-authorized endpoints require service identity and record ACL review; no broad grants.",
+    "Auth administrative profile read retains existing dual policy and impersonation prohibition; owner realtime access, sessions and service consumers need separate coordinated review."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -421,6 +422,131 @@
       "scope": "dhole.storage.providers.set-active",
       "action": "Storage · Activar o desactivar proveedor",
       "previousScope": "storage.providers.set-active"
+    },
+    {
+      "scope": "dhole.auth.users.view",
+      "action": "Listar usuarios",
+      "previousScope": "auth.users.view"
+    },
+    {
+      "scope": "dhole.auth.users.roles.view",
+      "action": "Consultar roles asignados",
+      "previousScope": "auth.users.view"
+    },
+    {
+      "scope": "dhole.auth.users.scopes.view",
+      "action": "Consultar scopes directos",
+      "previousScope": "auth.users.view"
+    },
+    {
+      "scope": "dhole.auth.users.permissions.view",
+      "action": "Consultar permisos efectivos",
+      "previousScope": "auth.users.view"
+    },
+    {
+      "scope": "dhole.auth.users.create",
+      "action": "Crear usuario",
+      "previousScope": "auth.users.create"
+    },
+    {
+      "scope": "dhole.auth.users.edit",
+      "action": "Editar usuario",
+      "previousScope": "auth.users.update"
+    },
+    {
+      "scope": "dhole.auth.users.change-password",
+      "action": "Cambiar contraseña",
+      "previousScope": "auth.users.change-password"
+    },
+    {
+      "scope": "dhole.auth.users.send-credentials",
+      "action": "Enviar credenciales",
+      "previousScope": "auth.users.send-credentials"
+    },
+    {
+      "scope": "dhole.auth.users.set-active",
+      "action": "Activar o inactivar usuario",
+      "previousScope": "auth.users.set-active"
+    },
+    {
+      "scope": "dhole.auth.users.set-locked",
+      "action": "Bloquear o desbloquear usuario",
+      "previousScope": "auth.users.set-locked"
+    },
+    {
+      "scope": "dhole.auth.users.delete",
+      "action": "Eliminar usuario",
+      "previousScope": "auth.users.delete"
+    },
+    {
+      "scope": "dhole.auth.users.roles.assign",
+      "action": "Asignar roles",
+      "previousScope": "auth.users.roles.assign"
+    },
+    {
+      "scope": "dhole.auth.users.roles.revoke",
+      "action": "Revocar roles",
+      "previousScope": "auth.users.roles.revoke"
+    },
+    {
+      "scope": "dhole.auth.users.scopes.assign",
+      "action": "Asignar scopes directos",
+      "previousScope": "auth.users.scopes.assign"
+    },
+    {
+      "scope": "dhole.auth.users.scopes.revoke",
+      "action": "Revocar scopes directos",
+      "previousScope": "auth.users.scopes.revoke"
+    },
+    {
+      "scope": "dhole.auth.roles.view",
+      "action": "Listar roles",
+      "previousScope": "auth.roles.view"
+    },
+    {
+      "scope": "dhole.auth.roles.select",
+      "action": "Consultar selector de roles",
+      "previousScope": "auth.roles.view"
+    },
+    {
+      "scope": "dhole.auth.roles.scopes.view",
+      "action": "Consultar scopes del rol",
+      "previousScope": "auth.roles.view"
+    },
+    {
+      "scope": "dhole.auth.roles.create",
+      "action": "Crear rol",
+      "previousScope": "auth.roles.create"
+    },
+    {
+      "scope": "dhole.auth.roles.edit",
+      "action": "Editar rol",
+      "previousScope": "auth.roles.update"
+    },
+    {
+      "scope": "dhole.auth.roles.set-active",
+      "action": "Activar o inactivar rol",
+      "previousScope": "auth.roles.set-active"
+    },
+    {
+      "scope": "dhole.auth.roles.delete",
+      "action": "Eliminar rol",
+      "previousScope": "auth.roles.delete"
+    },
+    {
+      "scope": "dhole.auth.roles.scopes.assign",
+      "action": "Asignar scopes al rol",
+      "previousScope": "auth.roles.scopes.assign"
+    },
+    {
+      "scope": "dhole.auth.roles.scopes.revoke",
+      "action": "Revocar scopes del rol",
+      "previousScope": "auth.roles.scopes.revoke"
+    },
+    {
+      "scope": "dhole.auth.scopes.select",
+      "action": "Consultar catálogo de scopes",
+      "previousScope": "auth.scopes.view"
     }
   ]
 }

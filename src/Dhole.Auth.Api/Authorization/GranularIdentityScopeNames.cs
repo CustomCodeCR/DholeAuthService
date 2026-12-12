@@ -1,0 +1,30 @@
+namespace Dhole.Auth.Api.Authorization;
+
+internal static class GranularIdentityScopeNames
+{
+    public const string UsersView = "dhole.auth.users.view";
+    public const string UsersRolesView = "dhole.auth.users.roles.view";
+    public const string UsersScopesView = "dhole.auth.users.scopes.view";
+    public const string UsersPermissionsView = "dhole.auth.users.permissions.view";
+    public const string UsersCreate = "dhole.auth.users.create";
+    public const string UsersEdit = "dhole.auth.users.edit";
+    public const string UsersChangePassword = "dhole.auth.users.change-password";
+    public const string UsersSendCredentials = "dhole.auth.users.send-credentials";
+    public const string UsersSetActive = "dhole.auth.users.set-active";
+    public const string UsersSetLocked = "dhole.auth.users.set-locked";
+    public const string UsersDelete = "dhole.auth.users.delete";
+    public const string UsersRolesAssign = "dhole.auth.users.roles.assign";
+    public const string UsersRolesRevoke = "dhole.auth.users.roles.revoke";
+    public const string UsersScopesAssign = "dhole.auth.users.scopes.assign";
+    public const string UsersScopesRevoke = "dhole.auth.users.scopes.revoke";
+    public const string RolesView = "dhole.auth.roles.view";
+    public const string RolesSelect = "dhole.auth.roles.select";
+    public const string RolesScopesView = "dhole.auth.roles.scopes.view";
+    public const string RolesCreate = "dhole.auth.roles.create";
+    public const string RolesEdit = "dhole.auth.roles.edit";
+    public const string RolesSetActive = "dhole.auth.roles.set-active";
+    public const string RolesDelete = "dhole.auth.roles.delete";
+    public const string RolesScopesAssign = "dhole.auth.roles.scopes.assign";
+    public const string RolesScopesRevoke = "dhole.auth.roles.scopes.revoke";
+    public const string ScopesSelect = "dhole.auth.scopes.select";
+}
