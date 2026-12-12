@@ -114,7 +114,8 @@
     "Signature client-only copy and PNG export are not server-enforceable independent actions; keep detail access prerequisite. Retained source grants require consumer audit.",
     "Config item select and realtime-access historically require authentication only: audit default-access population before introducing explicit permissions; do not auto-grant administrative access.",
     "Storage anonymous-capable upload/download and marketing, internal reseed and Operations record-authorized endpoints require service identity and record ACL review; no broad grants.",
-    "Auth administrative profile read retains existing dual policy and impersonation prohibition; owner realtime access, sessions and service consumers need separate coordinated review."
+    "Auth administrative profile read retains existing dual policy and impersonation prohibition; owner realtime access, sessions and service consumers need separate coordinated review.",
+    "Sessions, impersonation start and administrative profile scopes added. Profile retains legacy users.view AND new profile scope; stop impersonation remains authenticated and session-bound, never requires the impersonated user's administrative grant. Review owner/session routes, service callers, maintenance and default access separately."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -547,6 +548,36 @@
       "scope": "dhole.auth.scopes.select",
       "action": "Consultar catálogo de scopes",
       "previousScope": "auth.scopes.view"
+    },
+    {
+      "scope": "dhole.auth.sessions.view",
+      "action": "Consultar sesiones",
+      "previousScope": "auth.sessions.view"
+    },
+    {
+      "scope": "dhole.auth.sessions.view-active",
+      "action": "Consultar sesiones activas",
+      "previousScope": "auth.sessions.view"
+    },
+    {
+      "scope": "dhole.auth.sessions.revoke",
+      "action": "Revocar sesión",
+      "previousScope": "auth.sessions.revoke"
+    },
+    {
+      "scope": "dhole.auth.sessions.revoke-all",
+      "action": "Revocar sesiones de usuario",
+      "previousScope": "auth.sessions.revoke-all"
+    },
+    {
+      "scope": "dhole.auth.users.impersonate",
+      "action": "Iniciar impersonación",
+      "previousScope": "auth.users.impersonate"
+    },
+    {
+      "scope": "dhole.auth.users.profile.view",
+      "action": "Consultar preferencias administrativas",
+      "previousScope": "auth.users.profile.view"
     }
   ]
 }

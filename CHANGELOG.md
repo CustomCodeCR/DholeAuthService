@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Segregate four session endpoints, impersonation start and administrative profile read with six independent scopes; preserve dual profile policy and session-bound impersonation exit. Migrate equivalent existing grants only.
+
 - Segregate 25 administrative user, role and scope routes; migrate only equivalent existing grants. Retain dual-policy profile read, owner realtime and impersonation contracts pending separate review.
 
 - Register 12 granular Storage endpoint scopes and migrate equivalent existing role/direct grants; preserve protected document ACL and existing anonymous-capable routes pending service identity review.

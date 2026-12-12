@@ -27,4 +27,11 @@ internal static class GranularIdentityScopeNames
     public const string RolesScopesAssign = "dhole.auth.roles.scopes.assign";
     public const string RolesScopesRevoke = "dhole.auth.roles.scopes.revoke";
     public const string ScopesSelect = "dhole.auth.scopes.select";
+
+    public const string SessionsView = "dhole.auth.sessions.view";
+    public const string SessionsViewActive = "dhole.auth.sessions.view-active";
+    public const string SessionsRevoke = "dhole.auth.sessions.revoke";
+    public const string SessionsRevokeAll = "dhole.auth.sessions.revoke-all";
+    public const string UsersImpersonate = "dhole.auth.users.impersonate";
+    public const string UsersProfileView = "dhole.auth.users.profile.view";
 }

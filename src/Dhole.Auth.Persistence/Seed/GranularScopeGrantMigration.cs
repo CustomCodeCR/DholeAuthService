@@ -63,5 +63,10 @@ internal static class GranularScopeGrantMigration
             ["auth.roles.scopes.assign"] = ["dhole.auth.roles.scopes.assign"],
             ["auth.roles.scopes.revoke"] = ["dhole.auth.roles.scopes.revoke"],
             ["auth.scopes.view"] = ["dhole.auth.scopes.select"],
+            ["auth.sessions.view"] = ["dhole.auth.sessions.view", "dhole.auth.sessions.view-active"],
+            ["auth.sessions.revoke"] = ["dhole.auth.sessions.revoke"],
+            ["auth.sessions.revoke-all"] = ["dhole.auth.sessions.revoke-all"],
+            ["auth.users.impersonate"] = ["dhole.auth.users.impersonate"],
+            ["auth.users.profile.view"] = ["dhole.auth.users.profile.view"],
         };
 }

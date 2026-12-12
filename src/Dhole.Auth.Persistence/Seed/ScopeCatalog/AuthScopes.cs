@@ -132,5 +132,11 @@ internal static class AuthScopes
             ScopeCatalog.Create("dhole.auth.roles.scopes.assign", "Auth · Asignar scopes al rol", "Autoriza exclusivamente la operación administrativa indicada."),
             ScopeCatalog.Create("dhole.auth.roles.scopes.revoke", "Auth · Revocar scopes del rol", "Autoriza exclusivamente la operación administrativa indicada."),
             ScopeCatalog.Create("dhole.auth.scopes.select", "Auth · Consultar catálogo de scopes", "Autoriza exclusivamente la operación administrativa indicada."),
+            ScopeCatalog.Create("dhole.auth.sessions.view", "Auth · Consultar sesiones", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
+            ScopeCatalog.Create("dhole.auth.sessions.view-active", "Auth · Consultar sesiones activas", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
+            ScopeCatalog.Create("dhole.auth.sessions.revoke", "Auth · Revocar sesión", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
+            ScopeCatalog.Create("dhole.auth.sessions.revoke-all", "Auth · Revocar sesiones de usuario", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
+            ScopeCatalog.Create("dhole.auth.users.impersonate", "Auth · Iniciar impersonación", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
+            ScopeCatalog.Create("dhole.auth.users.profile.view", "Auth · Consultar preferencias administrativas", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
         ];
 }

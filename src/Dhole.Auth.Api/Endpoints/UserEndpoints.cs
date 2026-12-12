@@ -89,7 +89,7 @@ public static class UserEndpoints
                 return Results.NotFound();
 
             return await UserProfileEndpoints.ReadProfileAsync(db, userId, ct);
-        }).RequireScope(AuthScopeNames.UsersView).RequireScope(AuthScopeNames.UsersProfileView);
+        }).RequireScope(AuthScopeNames.UsersView).RequireScope(GranularIdentityScopeNames.UsersProfileView);
 
         group.MapGet(
             "/{userId:guid}/roles",

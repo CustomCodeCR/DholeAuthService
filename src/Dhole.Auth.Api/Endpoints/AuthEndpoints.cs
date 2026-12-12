@@ -132,7 +132,7 @@ public static class AuthEndpoints
             }
         )
         .RequireAuthorization()
-        .RequireScope(AuthScopeNames.UsersImpersonate);
+        .RequireScope(GranularIdentityScopeNames.UsersImpersonate);
 
         group.MapPost(
             "/impersonation/stop",
