@@ -29,5 +29,15 @@ internal static class ReportsScopes
                 "Generar reportes",
                 "Permite generar y descargar reportes PDF, XLSX y CSV desde una plantilla."
             ),
+            ScopeCatalog.Create("dhole.reports.templates.view", "Reportes · Consultar plantillas", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.templates.view-by-code", "Reportes · Consultar plantilla por código", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.templates.view-detail", "Reportes · Consultar detalle de plantilla", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.templates.download-preview", "Reportes · Descargar vista previa PDF", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.templates.render-preview", "Reportes · Renderizar vista previa", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.templates.create", "Reportes · Crear plantilla", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.templates.edit", "Reportes · Editar plantilla", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.templates.delete", "Reportes · Eliminar plantilla", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.reports.generate", "Reportes · Generar reporte por ID", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.reports.generate-by-code", "Reportes · Generar reporte por código", "Autoriza únicamente la operación indicada."),
         ];
 }

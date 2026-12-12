@@ -46,6 +46,12 @@
       "previousVersion": "1.9.3",
       "version": "2.0.0",
       "status": "candidate"
+    },
+    {
+      "component": "DholeReportsService",
+      "previousVersion": "1.8.5",
+      "version": "2.0.0",
+      "status": "candidate"
     }
   ],
   "scopeMapping": {
@@ -128,6 +134,56 @@
       "scope": "dhole.data-extraction.queue-jobs.retry",
       "action": "DataExtraction · Cola · Reintentar trabajo",
       "previousScope": "ai.execution.cancel"
+    },
+    {
+      "scope": "dhole.reports.templates.view",
+      "action": "Consultar plantillas",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.view-by-code",
+      "action": "Consultar plantilla por código",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.view-detail",
+      "action": "Consultar detalle de plantilla",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.download-preview",
+      "action": "Descargar vista previa PDF",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.render-preview",
+      "action": "Renderizar vista previa",
+      "previousScope": "reports.templates.view"
+    },
+    {
+      "scope": "dhole.reports.templates.create",
+      "action": "Crear plantilla",
+      "previousScope": "reports.templates.create"
+    },
+    {
+      "scope": "dhole.reports.templates.edit",
+      "action": "Editar plantilla",
+      "previousScope": "reports.templates.update"
+    },
+    {
+      "scope": "dhole.reports.templates.delete",
+      "action": "Eliminar plantilla",
+      "previousScope": "reports.templates.delete"
+    },
+    {
+      "scope": "dhole.reports.reports.generate",
+      "action": "Generar reporte por ID",
+      "previousScope": "reports.reports.generate"
+    },
+    {
+      "scope": "dhole.reports.reports.generate-by-code",
+      "action": "Generar reporte por código",
+      "previousScope": "reports.reports.generate"
     }
   ]
 }
