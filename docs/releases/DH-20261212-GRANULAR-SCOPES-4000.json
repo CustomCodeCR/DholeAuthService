@@ -7,19 +7,37 @@
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
       "version": "3.0.0",
-      "status": "candidate"
+      "status": "draft-pr-128"
     },
     {
       "component": "GalagoCourierService",
-      "status": "pending"
+      "previousVersion": "0.9.4",
+      "version": "1.0.0",
+      "status": "draft-pr-33"
     },
     {
       "component": "GalagoWeb",
-      "status": "pending"
+      "previousVersion": "0.10.1",
+      "version": "1.0.0",
+      "status": "draft-pr-52"
+    },
+    {
+      "component": "DholeNotificationsService",
+      "previousVersion": "1.12.2",
+      "version": "2.0.0",
+      "status": "draft-pr-47"
     },
     {
       "component": "DholeApiGateway",
       "status": "pending-review"
+    },
+    {
+      "component": "DholeSystem",
+      "status": "pending-central-release-manifest"
+    },
+    {
+      "component": "DholeWeb",
+      "status": "pending-full-catalog-and-ecosystem-version"
     }
   ],
   "scopeMapping": {
@@ -55,5 +73,6 @@
   "manualReview": [
     "Test-notification: previous create AND notify + superuser restriction; no automatic grant from either alone.",
     "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration."
-  ]
+  ],
+  "productionDeploymentAuthorized": false
 }
