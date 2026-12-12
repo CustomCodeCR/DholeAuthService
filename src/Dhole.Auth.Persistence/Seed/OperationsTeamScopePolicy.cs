@@ -5,14 +5,14 @@ namespace Dhole.Auth.Persistence.Seed;
 public static class OperationsTeamScopePolicy
 {
     public static bool Supports(string department) =>
-        department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "FINANZAS";
+        department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "DESTINO_CR" or "INVENTARIOS" or "FINANZAS";
 
     public static bool SupportsMembership(Membership member) =>
         Supports(member.DepartmentCode) && (member.RoleCode switch
         {
             "FINANCE_HEAD" => member.DepartmentCode == "FINANZAS",
             null or "OPERATOR" or "TEAM_SUPERVISOR" => true,
-            "LOGISTICS_MANAGER" or "OPERATIONS_HEAD" => member.DepartmentCode != "FINANZAS",
+            "LOGISTICS_MANAGER" or "OPERATIONS_HEAD" => member.DepartmentCode is not ("FINANZAS" or "INVENTARIOS" or "DESTINO_CR"),
             "ORIGIN_SUPERVISOR" => member.DepartmentCode == "COORDINACION_ORIGEN",
             _ => false
         });
@@ -20,6 +20,17 @@ public static class OperationsTeamScopePolicy
     public static string[] Scopes(string department, bool supervisor, string? roleCode = null, string? teamName = null)
     {
         if (!SupportsMembership(new(Guid.Empty, department, supervisor, roleCode))) return [];
+        if(department=="INVENTARIOS")
+        {
+            string[] inventory=["operations.case.read","operations.inventory.read","operations.inventory.write","operations.crm.account.select","operations.realtime.read"];
+            return roleCode=="TEAM_SUPERVISOR" || roleCode is null && supervisor
+                ? [..inventory,"operations.inventory.reconcile","operations.audit.read"] : inventory;
+        }
+        if(department=="DESTINO_CR")
+        {
+            string[] regional=["operations.case.read","operations.destination.read","operations.destination.update","operations.destination.regional-cr","operations.realtime.read","operations.document.upload"];
+            return roleCode=="TEAM_SUPERVISOR" || roleCode is null && supervisor ? [..regional,"operations.audit.read"] : regional;
+        }
         if (department == "FINANZAS")
         {
             // Financial data remains subject to Operations case visibility; only the
