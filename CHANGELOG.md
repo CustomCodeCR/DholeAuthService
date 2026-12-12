@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register three independent Gateway monitoring scopes and migrate existing monitoring grants; verify historical role aliases before staging.
+
 - Segregate four session endpoints, impersonation start and administrative profile read with six independent scopes; preserve dual profile policy and session-bound impersonation exit. Migrate equivalent existing grants only.
 
 - Segregate 25 administrative user, role and scope routes; migrate only equivalent existing grants. Retain dual-policy profile read, owner realtime and impersonation contracts pending separate review.

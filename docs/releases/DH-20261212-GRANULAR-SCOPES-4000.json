@@ -28,10 +28,6 @@
       "status": "draft-pr-47"
     },
     {
-      "component": "DholeApiGateway",
-      "status": "pending-review"
-    },
-    {
       "component": "DholeSystem",
       "status": "pending-central-release-manifest"
     },
@@ -76,6 +72,12 @@
       "previousVersion": "1.7.5",
       "version": "2.0.0",
       "status": "draft-pr-33"
+    },
+    {
+      "component": "DholeApiGateway",
+      "previousVersion": "1.18.3",
+      "version": "2.0.0",
+      "status": "draft-pr-100"
     }
   ],
   "scopeMapping": {
@@ -115,7 +117,8 @@
     "Config item select and realtime-access historically require authentication only: audit default-access population before introducing explicit permissions; do not auto-grant administrative access.",
     "Storage anonymous-capable upload/download and marketing, internal reseed and Operations record-authorized endpoints require service identity and record ACL review; no broad grants.",
     "Auth administrative profile read retains existing dual policy and impersonation prohibition; owner realtime access, sessions and service consumers need separate coordinated review.",
-    "Sessions, impersonation start and administrative profile scopes added. Profile retains legacy users.view AND new profile scope; stop impersonation remains authenticated and session-bound, never requires the impersonated user's administrative grant. Review owner/session routes, service callers, maintenance and default access separately."
+    "Sessions, impersonation start and administrative profile scopes added. Profile retains legacy users.view AND new profile scope; stop impersonation remains authenticated and session-bound, never requires the impersonated user's administrative grant. Review owner/session routes, service callers, maintenance and default access separately.",
+    "Gateway monitoring no longer bypasses explicit scopes by role name; standard SuperUsuario seed grants all active scopes. Verify historic SuperAdmin/SuperUser aliases and monitor notification recipient reconciliation in staging; retain public probes and realtime routes pending review."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -578,6 +581,21 @@
       "scope": "dhole.auth.users.profile.view",
       "action": "Consultar preferencias administrativas",
       "previousScope": "auth.users.profile.view"
+    },
+    {
+      "scope": "dhole.gateway.monitoring.status.view",
+      "action": "Consultar estado de servicios",
+      "previousScope": "monitoring.services.view"
+    },
+    {
+      "scope": "dhole.gateway.monitoring.subscriptions.view",
+      "action": "Consultar suscripción propia",
+      "previousScope": "monitoring.services.view"
+    },
+    {
+      "scope": "dhole.gateway.monitoring.subscriptions.edit",
+      "action": "Cambiar suscripción propia",
+      "previousScope": "monitoring.services.view"
     }
   ]
 }
