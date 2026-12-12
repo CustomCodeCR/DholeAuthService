@@ -177,6 +177,11 @@ public sealed class DatabaseSeeder(
                 );
             }
 
+            // Persist new catalog rows first, then migrate grants in the same transaction.
+            // Old grants are retired below only after the replacement grants are staged.
+            await dbContext.SaveChangesAsync(cancellationToken);
+            await MigrateCourierGrantsAsync(attemptUserIds, cancellationToken);
+
             var obsoleteScopeIds = existingScopes
                 .Where(x => !definitions.ContainsKey(x.Code))
                 .Select(x => x.Id)
@@ -229,6 +234,41 @@ public sealed class DatabaseSeeder(
         {
             await permissionCache.RemoveAsync(userId, cancellationToken);
         }
+    }
+
+    // One-time migration: after the legacy rows are retired, subsequent seed runs
+    // do not recreate grants that an administrator has explicitly revoked.
+    private async Task MigrateCourierGrantsAsync(HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        foreach (var (oldCode, newCodes) in CourierScopes.RetiredGrants)
+        {
+            var old = await dbContext.Scopes.AsNoTracking().SingleOrDefaultAsync(x => x.Code == oldCode, ct);
+            if (old is null || !old.IsActive) continue;
+
+            var users = await dbContext.UserScopes.AsNoTracking().Where(x => x.ScopeId == old.Id).ToListAsync(ct);
+            var roles = await dbContext.RoleScopes.AsNoTracking().Where(x => x.ScopeId == old.Id).ToListAsync(ct);
+            var roleIds = roles.Select(x => x.RoleId).Distinct().ToArray();
+            affectedUsers.UnionWith(users.Select(x => x.UserId));
+            affectedUsers.UnionWith(await dbContext.UserRoles.Where(x => roleIds.Contains(x.RoleId))
+                .Select(x => x.UserId).Distinct().ToListAsync(ct));
+
+            foreach (var newCode in newCodes)
+            {
+                var target = await dbContext.Scopes.AsNoTracking().SingleAsync(x => x.Code == newCode, ct);
+                if (!target.IsActive) throw new InvalidOperationException("Inactive replacement permission: " + newCode);
+                var targetUsers = (await dbContext.UserScopes.Where(x => x.ScopeId == target.Id)
+                    .Select(x => x.UserId).ToListAsync(ct)).ToHashSet();
+                var targetRoles = (await dbContext.RoleScopes.Where(x => x.ScopeId == target.Id)
+                    .Select(x => x.RoleId).ToListAsync(ct)).ToHashSet();
+                foreach (var user in users)
+                    if (targetUsers.Add(user.UserId))
+                        dbContext.UserScopes.Add(UserScope.Create(user.UserId, target.Id, user.AssignedBy));
+                foreach (var role in roles)
+                    if (targetRoles.Add(role.RoleId))
+                        dbContext.RoleScopes.Add(RoleScope.Create(role.RoleId, target.Id, role.AssignedBy));
+            }
+        }
+        await dbContext.SaveChangesAsync(ct);
     }
 
     // Keep the original authorization boundary: only the four equivalent CRUD grants migrate.

@@ -1,0 +1,59 @@
+{
+  "releaseId": "DH-20261212-GRANULAR-SCOPES-4000",
+  "ecosystemVersion": "4.0.0",
+  "status": "partial-candidate-do-not-merge",
+  "components": [
+    {
+      "component": "DholeAuthService",
+      "previousVersion": "2.6.0",
+      "version": "3.0.0",
+      "status": "candidate"
+    },
+    {
+      "component": "GalagoCourierService",
+      "status": "pending"
+    },
+    {
+      "component": "GalagoWeb",
+      "status": "pending"
+    },
+    {
+      "component": "DholeApiGateway",
+      "status": "pending-review"
+    }
+  ],
+  "scopeMapping": {
+    "courier.miami-locker.read": [
+      "galago.courier.lockers.view",
+      "galago.courier.lockers.view-detail",
+      "galago.courier.lockers.subscribe",
+      "galago.courier.lockers.download-pdf"
+    ],
+    "courier.miami-locker.create": [
+      "galago.courier.lockers.create",
+      "galago.courier.lockers.lookup-taxpayer"
+    ],
+    "courier.miami-locker.update": [
+      "galago.courier.lockers.edit"
+    ],
+    "courier.miami-locker.delete": [
+      "galago.courier.lockers.delete"
+    ],
+    "courier.miami-locker.notify": [
+      "galago.courier.lockers.notify"
+    ],
+    "courier.miami-locker.sequence.read": [
+      "galago.courier.sequence.view"
+    ],
+    "courier.miami-locker.sequence.manage": [
+      "galago.courier.sequence.edit"
+    ],
+    "courier.miami-locker.import": [
+      "galago.courier.lockers.import"
+    ]
+  },
+  "manualReview": [
+    "Test-notification: previous create AND notify + superuser restriction; no automatic grant from either alone.",
+    "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration."
+  ]
+}

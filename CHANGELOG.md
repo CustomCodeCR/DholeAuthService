@@ -1,3 +1,7 @@
+## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Breaking candidate: split Courier into 13 endpoint scopes, migrate existing role and direct user grants transactionally, preserve custom role membership and queue permission refresh. Test notification requires explicit review. Do not merge before coordinated API/frontend/realtime changes and staging tests.
+
 ## [2.6.0] - 2026-12-12 (staging candidate)
 
 - Define explicit regional inventory read, write and independent reconciliation scopes. Inventory membership grants inventory-only scopes; supervisors may reconcile. Add explicit Regional Costa Rica partial scope without full Costa Rica or Panama access.
