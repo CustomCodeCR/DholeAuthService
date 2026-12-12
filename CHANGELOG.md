@@ -1,4 +1,4 @@
-## [2.6.0] - 2026-12-12 (regional candidate)
+## [2.6.0] - 2026-12-12 (staging candidate)
 
 - Define explicit regional inventory read, write and independent reconciliation scopes. Inventory membership grants inventory-only scopes; supervisors may reconcile. Add explicit Regional Costa Rica partial scope without full Costa Rica or Panama access.
 
