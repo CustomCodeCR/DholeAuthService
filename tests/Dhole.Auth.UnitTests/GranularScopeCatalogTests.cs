@@ -21,6 +21,8 @@ public sealed class GranularScopeCatalogTests
         foreach (var signature in new[] { "dhole.content.signatures.view", "dhole.content.signatures.view-detail", "dhole.content.signatures.subscribe", "dhole.content.signatures.create", "dhole.content.signatures.edit", "dhole.content.signatures.delete" })
             Assert.AreEqual(1, codes.Count(x => x == signature), signature);
         Assert.IsFalse(codes.Any(x => x.StartsWith("cms.")));
+        foreach (var audit in new[] { "dhole.auditlogs.events.view", "dhole.auditlogs.events.view-summary", "dhole.auditlogs.events.view-detail", "dhole.auditlogs.entity-history.view", "dhole.auditlogs.user-history.view", "dhole.auditlogs.correlation-history.view", "dhole.auditlogs.pricing-rate-history.view" })
+            Assert.AreEqual(1, codes.Count(x => x == audit), audit);
         foreach (var code in expected) Assert.AreEqual(1, codes.Count(x => x == code), code);
         foreach (var old in new[] { "notifications.messages.view", "notifications.templates.manage", "ai.execution.view", "ai.execution.cancel" })
             Assert.IsTrue(codes.Contains(old), old);

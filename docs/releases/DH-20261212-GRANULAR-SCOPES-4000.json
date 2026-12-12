@@ -58,6 +58,12 @@
       "previousVersion": "3.0.0",
       "version": "4.0.0",
       "status": "candidate"
+    },
+    {
+      "component": "DholeAuditLogsService",
+      "previousVersion": "1.6.3",
+      "version": "2.0.0",
+      "status": "candidate"
     }
   ],
   "scopeMapping": {
@@ -221,6 +227,41 @@
       "scope": "dhole.content.signatures.delete",
       "action": "Eliminar",
       "previousScope": "content.signatures.delete"
+    },
+    {
+      "scope": "dhole.auditlogs.events.view",
+      "action": "Consultar listado",
+      "previousScope": "auditlogs.events.view"
+    },
+    {
+      "scope": "dhole.auditlogs.events.view-summary",
+      "action": "Consultar resumen",
+      "previousScope": "auditlogs.events.view"
+    },
+    {
+      "scope": "dhole.auditlogs.events.view-detail",
+      "action": "Consultar detalle",
+      "previousScope": "auditlogs.events.view"
+    },
+    {
+      "scope": "dhole.auditlogs.entity-history.view",
+      "action": "Consultar historial de entidad",
+      "previousScope": "auditlogs.entity-history.view"
+    },
+    {
+      "scope": "dhole.auditlogs.user-history.view",
+      "action": "Consultar historial de usuario",
+      "previousScope": "auditlogs.user-history.view"
+    },
+    {
+      "scope": "dhole.auditlogs.correlation-history.view",
+      "action": "Consultar historial de correlación",
+      "previousScope": "auditlogs.events.view"
+    },
+    {
+      "scope": "dhole.auditlogs.pricing-rate-history.view",
+      "action": "Consultar historial de cotización",
+      "previousScope": "pricing.rate.view"
     }
   ]
 }

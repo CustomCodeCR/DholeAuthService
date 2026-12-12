@@ -1,5 +1,6 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register seven granular audit read scopes; migrate existing roles and direct grants without giving Pricing readers global audit access. Retain source grants pending consumer audit.
 - Register six granular signature scopes; migrate existing role/direct grants once, including previously retired CMS equivalents; preserve revoked permissions and existing read prerequisites.
 - Add ten report template and generation scopes; migrate existing grants on introduction and preserve still-used source scopes.
 - Add six notification-template and three DataExtraction queue scopes. Copy corresponding existing role/direct grants only on first target introduction; retain old shared scopes pending consumer audit.
