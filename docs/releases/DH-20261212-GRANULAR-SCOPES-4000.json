@@ -70,6 +70,12 @@
       "previousVersion": "1.15.0",
       "version": "2.0.0",
       "status": "draft-pr-62"
+    },
+    {
+      "component": "DholeStorageService",
+      "previousVersion": "1.7.5",
+      "version": "2.0.0",
+      "status": "draft-pr-33"
     }
   ],
   "scopeMapping": {
@@ -106,7 +112,8 @@
     "Test-notification: previous create AND notify + superuser restriction; no automatic grant from either alone.",
     "Verify system claims, frontend, realtime consumers, existing custom role effective access and rollback before integration.",
     "Signature client-only copy and PNG export are not server-enforceable independent actions; keep detail access prerequisite. Retained source grants require consumer audit.",
-    "Config item select and realtime-access historically require authentication only: audit default-access population before introducing explicit permissions; do not auto-grant administrative access."
+    "Config item select and realtime-access historically require authentication only: audit default-access population before introducing explicit permissions; do not auto-grant administrative access.",
+    "Storage anonymous-capable upload/download and marketing, internal reseed and Operations record-authorized endpoints require service identity and record ACL review; no broad grants."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -354,6 +361,66 @@
       "scope": "dhole.config.catalog-items.delete",
       "action": "Config · Elementos de catálogos · Eliminar",
       "previousScope": "config.catalog-items.delete"
+    },
+    {
+      "scope": "dhole.storage.files.view",
+      "action": "Storage · Listar archivos",
+      "previousScope": "storage.files.view"
+    },
+    {
+      "scope": "dhole.storage.files.view-summary",
+      "action": "Storage · Consultar indicadores",
+      "previousScope": "storage.files.view"
+    },
+    {
+      "scope": "dhole.storage.files.view-detail",
+      "action": "Storage · Consultar detalle de archivo",
+      "previousScope": "storage.files.view"
+    },
+    {
+      "scope": "dhole.storage.files.view-by-entity",
+      "action": "Storage · Consultar archivos por entidad",
+      "previousScope": "storage.files.view"
+    },
+    {
+      "scope": "dhole.storage.versions.create",
+      "action": "Storage · Cargar versión",
+      "previousScope": "storage.files.version"
+    },
+    {
+      "scope": "dhole.storage.versions.set-current",
+      "action": "Storage · Cambiar versión actual",
+      "previousScope": "storage.files.version"
+    },
+    {
+      "scope": "dhole.storage.files.delete",
+      "action": "Storage · Eliminar archivo",
+      "previousScope": "storage.files.delete"
+    },
+    {
+      "scope": "dhole.storage.providers.view",
+      "action": "Storage · Listar proveedores",
+      "previousScope": "storage.providers.view"
+    },
+    {
+      "scope": "dhole.storage.providers.view-detail",
+      "action": "Storage · Consultar proveedor",
+      "previousScope": "storage.providers.view"
+    },
+    {
+      "scope": "dhole.storage.providers.create",
+      "action": "Storage · Crear proveedor",
+      "previousScope": "storage.providers.create"
+    },
+    {
+      "scope": "dhole.storage.providers.edit",
+      "action": "Storage · Editar proveedor",
+      "previousScope": "storage.providers.update"
+    },
+    {
+      "scope": "dhole.storage.providers.set-active",
+      "action": "Storage · Activar o desactivar proveedor",
+      "previousScope": "storage.providers.set-active"
     }
   ]
 }

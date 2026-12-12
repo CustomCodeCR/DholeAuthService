@@ -49,5 +49,17 @@ internal static class StorageScopes
                 "Activar/Inactivar proveedores de Storage",
                 "Permite activar o inactivar proveedores de almacenamiento."
             ),
+            ScopeCatalog.Create("dhole.storage.files.view", "Storage · Listar archivos", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.files.view-summary", "Storage · Consultar indicadores", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.files.view-detail", "Storage · Consultar detalle de archivo", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.files.view-by-entity", "Storage · Consultar archivos por entidad", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.versions.create", "Storage · Cargar versión", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.versions.set-current", "Storage · Cambiar versión actual", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.files.delete", "Storage · Eliminar archivo", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.providers.view", "Storage · Listar proveedores", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.providers.view-detail", "Storage · Consultar proveedor", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.providers.create", "Storage · Crear proveedor", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.providers.edit", "Storage · Editar proveedor", "Autoriza exclusivamente la acción indicada de almacenamiento."),
+            ScopeCatalog.Create("dhole.storage.providers.set-active", "Storage · Activar o desactivar proveedor", "Autoriza exclusivamente la acción indicada de almacenamiento."),
         ];
 }
