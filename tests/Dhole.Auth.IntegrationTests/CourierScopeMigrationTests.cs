@@ -67,11 +67,15 @@ public sealed class CourierScopeMigrationTests
                     join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.RoleId == roleId select scope.Code).ToArrayAsync();
                 CollectionAssert.AreEquivalent(new[] { "galago.courier.lockers.view", "galago.courier.lockers.view-detail",
-                    "galago.courier.lockers.subscribe", "galago.courier.lockers.download-pdf", "content.signatures.view" }, roleCodes);
+                    "galago.courier.lockers.subscribe", "galago.courier.lockers.download-pdf", "content.signatures.view",
+                    "dhole.content.signatures.view", "dhole.content.signatures.view-detail", "dhole.content.signatures.subscribe" }, roleCodes);
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == userId select scope.Code).ToArrayAsync();
                 CollectionAssert.AreEquivalent(new[] { "galago.courier.lockers.create", "galago.courier.lockers.lookup-taxpayer" }, direct);
-                Assert.AreEqual(1, await db.RoleScopes.CountAsync(x => x.RoleId == otherRoleId));
+                var otherRoleCodes = await (from grant in db.RoleScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
+                    where grant.RoleId == otherRoleId select scope.Code).ToArrayAsync();
+                CollectionAssert.AreEquivalent(new[] { "content.signatures.view", "dhole.content.signatures.view",
+                    "dhole.content.signatures.view-detail", "dhole.content.signatures.subscribe" }, otherRoleCodes);
                 Assert.IsTrue(await db.UserRoles.AnyAsync(x => x.UserId == userId && x.RoleId == roleId));
                 Assert.IsFalse(await db.Scopes.AnyAsync(x => x.Code.StartsWith("courier.miami-locker.")));
                 Assert.IsTrue(cache.Removed.Contains(userId));
@@ -83,7 +87,7 @@ public sealed class CourierScopeMigrationTests
             {
                 var pdfId = await db.Scopes.Where(x => x.Code == "galago.courier.lockers.download-pdf").Select(x => x.Id).SingleAsync();
                 Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == roleId && x.ScopeId == pdfId));
-                Assert.AreEqual(4, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
+                Assert.AreEqual(7, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
                 Assert.AreEqual(2, await db.UserScopes.CountAsync(x => x.UserId == userId));
             }
         }
