@@ -1,3 +1,7 @@
+## [3.21.1] - 2026-12-13 (candidate batch 62)
+
+- Fix catalog separator reported by Auth CI; retain all 22 grant mappings.
+
 ## [3.21.0] - 2026-12-13 (candidate batch 62)
 
 - Register 22 Operations collaboration and document scopes. Migrate existing role/direct grants on introduction and extend team-derived projections with existing source scopes; retain resource ACL and original action predicates. No document review grant from upload alone.
