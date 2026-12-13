@@ -30,5 +30,11 @@ internal static class NotificationsScopes
             ScopeCatalog.Create("dhole.notifications.templates.edit", "Notificaciones · Plantillas · Editar", "Autoriza únicamente la operación indicada."),
             ScopeCatalog.Create("dhole.notifications.templates.set-active", "Notificaciones · Plantillas · Activar o desactivar", "Autoriza únicamente la operación indicada."),
             ScopeCatalog.Create("dhole.notifications.templates.delete", "Notificaciones · Plantillas · Eliminar", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.messages.create", "Notificaciones · Crear notificación", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.messages.view", "Notificaciones · Consultar mensajes", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.messages.view-detail", "Notificaciones · Consultar detalle", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.messages.cancel", "Notificaciones · Cancelar notificación", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.history.entity.view", "Notificaciones · Consultar historial por entidad", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.history.recipient.view", "Notificaciones · Consultar historial por destinatario", "Autoriza únicamente la operación indicada."),
         ];
 }

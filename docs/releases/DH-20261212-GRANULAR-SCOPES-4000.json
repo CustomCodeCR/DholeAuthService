@@ -681,6 +681,36 @@
       "scope": "dhole.gateway.operations.realtime-events.view",
       "action": "Consultar eventos de recuperación Operations",
       "previousScope": "operations.realtime.read"
+    },
+    {
+      "scope": "dhole.notifications.messages.create",
+      "action": "Crear notificación",
+      "previousScope": "notifications.messages.create"
+    },
+    {
+      "scope": "dhole.notifications.messages.view",
+      "action": "Consultar mensajes",
+      "previousScope": "notifications.messages.view"
+    },
+    {
+      "scope": "dhole.notifications.messages.view-detail",
+      "action": "Consultar detalle",
+      "previousScope": "notifications.messages.view"
+    },
+    {
+      "scope": "dhole.notifications.messages.cancel",
+      "action": "Cancelar notificación",
+      "previousScope": "notifications.messages.create"
+    },
+    {
+      "scope": "dhole.notifications.history.entity.view",
+      "action": "Consultar historial por entidad",
+      "previousScope": "notifications.history.view"
+    },
+    {
+      "scope": "dhole.notifications.history.recipient.view",
+      "action": "Consultar historial por destinatario",
+      "previousScope": "notifications.history.view"
     }
   ]
 }
