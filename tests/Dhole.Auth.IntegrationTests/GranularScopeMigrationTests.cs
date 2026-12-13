@@ -74,10 +74,10 @@ public sealed class GranularScopeMigrationTests
                 var otherCodes = await (from grant in db.RoleScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.RoleId == otherId select scope.Code).ToArrayAsync();
                 CollectionAssert.AreEquivalent(new[] { "ai.execution.view", "dhole.data-extraction.queue.view-overview",
-                    "dhole.data-extraction.queue-jobs.view" }, otherCodes);
+                    "dhole.data-extraction.queue-jobs.view", "dhole.ai.executions.view", "dhole.ai.executions.view-detail", "dhole.ai.operations.view-state", "dhole.ai.jobs.search" }, otherCodes);
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == userId select scope.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "ai.execution.cancel", "dhole.data-extraction.queue-jobs.retry",
+                CollectionAssert.AreEquivalent(new[] { "ai.execution.cancel", "dhole.data-extraction.queue-jobs.retry", "dhole.ai.executions.cancel", "dhole.ai.jobs.cancel", "dhole.ai.jobs.retry", "dhole.ai.redis.clear-pending", "dhole.ai.redis.trim", "dhole.ai.mongo.purge-execution-snapshots", "dhole.ai.ollama.unload-model",
                     "notifications.history.view", "dhole.notifications.history.entity.view", "dhole.notifications.history.recipient.view", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource", "dhole.config.catalog-items.select", "dhole.config.catalog-items.realtime-access", "dhole.auth.version-update-notifications.me.view", "dhole.auth.version-update-notifications.me.edit", "dhole.auth.users.realtime-access", "dhole.auth.profile.view", "dhole.auth.profile.preferences.edit", "dhole.auth.profile.images.view", "dhole.auth.profile.images.edit", "dhole.auth.profile.images.delete", "dhole.auth.system-access.view", "dhole.auth.account.password.edit", "dhole.pricing.lcl.view-route-rules", "dhole.pricing.lcl.calculate-cargo", "dhole.pricing.config.view-catalog", "dhole.pricing.config.view-health", "dhole.pricing.seller-visibility.view-rate-options", "dhole.pricing.rates.view-expired-update-approval" }, direct);
                 Assert.IsTrue(cache.Removed.Contains(userId));
                 Assert.IsTrue(await db.UserRoles.AnyAsync(x => x.UserId == userId && x.RoleId == roleId));
@@ -90,7 +90,7 @@ public sealed class GranularScopeMigrationTests
                 var id = await db.Scopes.Where(x => x.Code == "dhole.notifications.templates.delete").Select(x => x.Id).SingleAsync();
                 Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == roleId && x.ScopeId == id));
                 Assert.AreEqual(9, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
-                Assert.AreEqual(32, await db.UserScopes.CountAsync(x => x.UserId == userId));
+                Assert.AreEqual(39, await db.UserScopes.CountAsync(x => x.UserId == userId));
             }
         }
         finally

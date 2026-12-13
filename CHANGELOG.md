@@ -1,3 +1,7 @@
+## [3.48.0] - 2026-12-13 (candidate batch 92)
+
+- Register 17 independent AI REST scopes with equivalent one-time legacy grant migration. Keep legacy scopes registered for older consumers and UI navigation; no new grants from unrelated capabilities. Extend migration assertions and verify no grant resurrection.
+
 ## [3.47.0] - 2026-12-13 (candidate batch 91)
 
 - Register three independent DataExtraction realtime recovery capabilities and migrate existing extraction-view grants once; retain legacy grant for existing subscription checks. Correct four stale Pricing and baseline grant-count test expectations without weakening revocation checks. CI and staging pending.

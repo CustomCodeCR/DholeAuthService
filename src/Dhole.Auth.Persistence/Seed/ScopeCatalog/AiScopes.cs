@@ -143,5 +143,22 @@ internal static class AiScopes
                 "Cancelar ejecuciones de IA",
                 "Permite cancelar ejecuciones de inteligencia artificial."
             ),
+            ScopeCatalog.Create("dhole.ai.executions.view", "AI · Consultar ejecuciones", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.executions.view-detail", "AI · Consultar detalle de ejecución", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.operations.view-state", "AI · Consultar estado operativo", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.jobs.search", "AI · Buscar trabajos", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.executions.chat", "AI · Ejecutar chat", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.executions.structured", "AI · Ejecutar respuesta estructurada", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.executions.embeddings", "AI · Generar embeddings", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.executions.chat-file", "AI · Analizar archivo con chat", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.executions.cancel", "AI · Cancelar ejecución", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.jobs.cancel", "AI · Cancelar trabajo", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.jobs.retry", "AI · Reintentar trabajo", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.redis.clear-pending", "AI · Limpiar pendientes Redis", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.redis.trim", "AI · Recortar stream Redis", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.mongo.purge-execution-snapshots", "AI · Purgar snapshots Mongo", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.ollama.unload-model", "AI · Descargar modelo de memoria Ollama", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.logistics.nearest-ports", "AI · Recomendar puertos cercanos", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.logistics.analyze-news", "AI · Analizar noticia logística", "Autoriza únicamente la operación indicada."),
         ];
 }
