@@ -1,3 +1,7 @@
+## [3.32.0] - 2026-12-13 (candidate batch 74)
+
+- Coordinate independent Storage and DataExtraction reseed credentials, validate both local configurations before seeding Auth and disable automatic redirects. Existing superuser confirmation retained; provision matching secrets before coordinated staging.
+
 ## [3.31.0] - 2026-12-13 (candidate batch 72)
 
 - Register four exact rate comparison scopes, with introduction-only migration from rate view/create/update. Creation retains independent FCL import conversion authorization in Pricing. CI and staging pending.
