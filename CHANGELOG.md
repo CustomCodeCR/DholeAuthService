@@ -1,3 +1,7 @@
+## [3.21.0] - 2026-12-13 (candidate batch 62)
+
+- Register 22 Operations collaboration and document scopes. Migrate existing role/direct grants on introduction and extend team-derived projections with existing source scopes; retain resource ACL and original action predicates. No document review grant from upload alone.
+
 ## [3.20.0] - 2026-12-13 (candidate batch 61)
 
 - Register 32 CRM endpoint scopes; migrate existing direct and role grants only on introduction. Preserve role-only calendar reads and legacy conjunctive checks. No new role-only writes.

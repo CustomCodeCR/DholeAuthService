@@ -36,7 +36,29 @@ public static class OperationsTeamScopePolicy
         ("operations.origin.update", "dhole.operations.origin.edit-planning"),
         ("operations.origin.update", "dhole.operations.origin.edit-progress"),
         ("operations.origin.read", "dhole.operations.origin.view-profile"),
-        ("operations.origin.read", "dhole.operations.origin.view-transition-checklist")
+        ("operations.origin.read", "dhole.operations.origin.view-transition-checklist"),
+        ("operations.case.read", "dhole.operations.collaboration.view"),
+        ("operations.case.read", "dhole.operations.collaboration.create-note"),
+        ("operations.case.read", "dhole.operations.collaboration.create-attachment"),
+        ("operations.case.read", "dhole.operations.collaboration.create-instruction"),
+        ("operations.case.read", "dhole.operations.collaboration.create-followup"),
+        ("operations.case.read", "dhole.operations.collaboration.create-task"),
+        ("operations.case.read", "dhole.operations.collaboration.edit-task"),
+        ("operations.case.read", "dhole.operations.collaboration.delete-task"),
+        ("operations.case.read", "dhole.operations.collaboration.complete-task"),
+        ("operations.case.read", "dhole.operations.documents.view"),
+        ("operations.document.upload", "dhole.operations.documents.create"),
+        ("operations.document.validate", "dhole.operations.documents.review"),
+        ("operations.case.read", "dhole.operations.road-documents.view-reference"),
+        ("operations.case.read", "dhole.operations.road-documents.view-draft"),
+        ("operations.case.read", "dhole.operations.road-documents.view-preview"),
+        ("operations.document.upload", "dhole.operations.road-documents.edit-draft"),
+        ("operations.document.upload", "dhole.operations.road-documents.analyze"),
+        ("operations.consolidation-itinerary.read", "dhole.operations.road-documents.view-manifest"),
+        ("operations.document.manage", "dhole.operations.documents.create-legacy"),
+        ("operations.document.manage", "dhole.operations.documents.create-extraction"),
+        ("operations.case.read", "dhole.operations.customer-notifications.view"),
+        ("operations.case.read", "dhole.operations.customer-notifications.send")
     ];
 
     public static bool Supports(string department) =>
