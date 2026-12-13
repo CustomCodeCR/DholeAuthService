@@ -6,13 +6,13 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
-            ["agent.browser-profiles.view"] = ["dhole.agent.browser-profiles.view", "dhole.agent.browser-profiles.view-detail"],
-            ["agent.browser-profiles.authenticate"] = ["dhole.agent.browser-profiles.create", "dhole.agent.browser-profiles.authenticate", "dhole.agent.browser-profiles.repair-session"],
+            ["agent.browser-profiles.view"] = ["dhole.agent.browser-profiles.view", "dhole.agent.browser-profiles.view-detail", "dhole.agent.maersk-circuit.view", "dhole.agent.maersk-profiles.view-health", "dhole.agent.standby-authentication.view"],
+            ["agent.browser-profiles.authenticate"] = ["dhole.agent.browser-profiles.create", "dhole.agent.browser-profiles.authenticate", "dhole.agent.browser-profiles.repair-session", "dhole.agent.maersk-circuit.viewer-access", "dhole.agent.maersk-circuit.verify-session", "dhole.agent.maersk-circuit.reset", "dhole.agent.maersk-alerts.acknowledge", "dhole.agent.maersk-executions.resume", "dhole.agent.runtime-generations.register", "dhole.agent.runtime-generations.request-change", "dhole.agent.runtime-generations.edit-rule", "dhole.agent.runtime-actions.execute", "dhole.agent.standby-authentication.viewer-access", "dhole.agent.standby-authentication.view-credentials", "dhole.agent.standby-authentication.prepare", "dhole.agent.standby-authentication.inspect", "dhole.agent.standby-authentication.restart", "dhole.agent.standby-authentication.complete"],
             ["agent.schedules.view"] = ["dhole.agent.schedules.view", "dhole.agent.schedules.view-detail"],
             ["agent.schedules.create"] = ["dhole.agent.schedules.create"],
             ["agent.schedules.update"] = ["dhole.agent.schedules.edit", "dhole.agent.schedules.set-active"],
             ["agent.schedules.execute"] = ["dhole.agent.schedules.execute"],
-            ["agent.executions.view"] = ["dhole.agent.executions.view", "dhole.agent.executions.view-detail", "dhole.agent.executions.view-prompt", "dhole.agent.executions.view-result"],
+            ["agent.executions.view"] = ["dhole.agent.executions.view", "dhole.agent.executions.view-detail", "dhole.agent.executions.view-prompt", "dhole.agent.executions.view-result", "dhole.agent.maersk-operations.view", "dhole.agent.maersk-executions.view-waiting", "dhole.agent.runtime-generations.view", "dhole.agent.runtime-actions.view"],
             ["agent.executions.create"] = ["dhole.agent.executions.create"],
             ["agent.executions.cancel"] = ["dhole.agent.executions.cancel", "dhole.agent.executions.cancel-queued"],
             ["agent.extraction-fields.manage"] = ["dhole.agent.extraction-fields.view", "dhole.agent.extraction-fields.create", "dhole.agent.extraction-fields.edit", "dhole.agent.extraction-fields.delete"],

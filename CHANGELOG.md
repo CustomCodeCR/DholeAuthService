@@ -1,3 +1,7 @@
+## [3.15.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 53: register 22 Agent runtime scopes and migrate equivalent existing grants once. Secondary legacy policies preserve prior conjunctions without expanding effective endpoint access.
+
 ## [3.14.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 52: Register 18 independent Agent execution, schedule and browser profile scopes and migrate equivalent existing role/user grants; preserve legacy scopes for remaining consumers. Add catalog and grant mapping assertions.
