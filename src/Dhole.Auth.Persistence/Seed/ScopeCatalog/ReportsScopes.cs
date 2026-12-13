@@ -44,5 +44,6 @@ internal static class ReportsScopes
             ScopeCatalog.Create("dhole.reports.content-analytics.campaigns.view", "Reportes · Analítica de contenido · campañas", "Autoriza únicamente la lectura indicada; asignación explícita."),
             ScopeCatalog.Create("dhole.reports.content-analytics.forms.view", "Reportes · Analítica de contenido · formularios", "Autoriza únicamente la lectura indicada; asignación explícita."),
             ScopeCatalog.Create("dhole.reports.content-analytics.interactions.view", "Reportes · Analítica de contenido · interacciones", "Autoriza únicamente la lectura indicada; asignación explícita."),
+            ScopeCatalog.Create("dhole.reports.tabular.generate", "Reportes · Generar archivo tabular", "Autoriza generar archivos XLSX o CSV; asignación explícita."),
         ];
 }

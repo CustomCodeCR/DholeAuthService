@@ -1,3 +1,7 @@
+## [3.50.0] - 2026-12-13 (candidate batch 94)
+
+- Register independent tabular report generation permission with explicit assignment only; do not inherit grants from generic authentication. CI pending.
+
 ## [3.49.0] - 2026-12-13 (candidate batch 93)
 
 - Register nine independent AI catalog read scopes and migrate equivalent legacy grants once. Register five content analytics report scopes requiring explicit assignment; no automatic baseline grants. CI/staging pending.

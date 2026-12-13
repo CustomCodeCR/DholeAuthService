@@ -33,7 +33,7 @@ public sealed class AiCatalogContentAnalyticsScopeTests
             Assert.AreEqual(1, codes.Count(x => x == scope), scope);
             CollectionAssert.AreEquivalent(new[] { legacy }, grants.Where(x => x.Value.Contains(scope)).Select(x => x.Key).ToArray(), scope);
         }
-        foreach (var scope in new[] { "dhole.reports.content-analytics.summary.view", "dhole.reports.content-analytics.pages.view", "dhole.reports.content-analytics.campaigns.view", "dhole.reports.content-analytics.forms.view", "dhole.reports.content-analytics.interactions.view" })
+        foreach (var scope in new[] { "dhole.reports.content-analytics.summary.view", "dhole.reports.content-analytics.pages.view", "dhole.reports.content-analytics.campaigns.view", "dhole.reports.content-analytics.forms.view", "dhole.reports.content-analytics.interactions.view", "dhole.reports.tabular.generate" })
         {
             Assert.AreEqual(1, codes.Count(x => x == scope), scope);
             Assert.IsFalse(grants.Values.Any(items => items.Contains(scope)), scope);
