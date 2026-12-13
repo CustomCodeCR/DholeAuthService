@@ -25,6 +25,8 @@ internal static class GranularScopeGrantMigration
             ["auditlogs.entity-history.view"] = ["dhole.auditlogs.entity-history.view"],
             ["auditlogs.user-history.view"] = ["dhole.auditlogs.user-history.view"],
             ["pricing.rate.view"] = ["dhole.auditlogs.pricing-rate-history.view"],
+            ["srm.supplier.read"] = ["dhole.config.srm.supplier-types.view", "dhole.config.srm.legacy-partners.view", "dhole.config.srm.hacienda.lookup"],
+            ["srm.supplier.create"] = ["dhole.config.srm.legacy-partners.import"],
             ["config.catalog-groups.view"] = ["dhole.config.catalog-groups.view", "dhole.config.catalog-groups.view-detail"],
             ["config.catalog-selects.view"] = ["dhole.config.catalog-groups.select"],
             ["config.catalog-groups.create"] = ["dhole.config.catalog-groups.create"],

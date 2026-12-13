@@ -4,6 +4,10 @@ internal static class SrmScopes
 {
     public static IReadOnlyCollection<ScopeSeedDefinition> All =>
     [
+        ScopeCatalog.Create("dhole.config.srm.supplier-types.view", "SRM · Tipos de proveedor · Consultar", "Consulta el catálogo especializado de tipos de proveedor."),
+        ScopeCatalog.Create("dhole.config.srm.legacy-partners.view", "SRM · Socios anteriores · Consultar", "Consulta los directorios anteriores para importación."),
+        ScopeCatalog.Create("dhole.config.srm.legacy-partners.import", "SRM · Socios anteriores · Importar", "Importa un socio anterior al directorio SRM sin modificar su origen."),
+        ScopeCatalog.Create("dhole.config.srm.hacienda.lookup", "SRM · Hacienda · Consultar", "Consulta datos fiscales de proveedores de Costa Rica."),
         ScopeCatalog.Create("srm.supplier.read", "SRM · Proveedores · Consultar", "Permiso específico de SRM: srm.supplier.read."),
         ScopeCatalog.Create("srm.supplier.create", "SRM · Proveedores · Crear", "Permiso específico de SRM: srm.supplier.create."),
         ScopeCatalog.Create("srm.supplier.update", "SRM · Proveedores · Editar", "Permiso específico de SRM: srm.supplier.update."),
