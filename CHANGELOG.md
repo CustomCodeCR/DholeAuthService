@@ -1,3 +1,7 @@
+## [3.33.0] - 2026-12-13 (candidate batch 76)
+
+- Register eight independent Dynamics administrative scopes; migrate only existing dynamics.security.admin grants using the existing introduction-only mechanism. No new grant for normal Dynamics administrators. CI and staging pending.
+
 ## [3.32.1] - 2026-12-13 (batch 74 test correction)
 
 - Align recovery authorization tests with the existing integration test project and framework. No runtime contract change.

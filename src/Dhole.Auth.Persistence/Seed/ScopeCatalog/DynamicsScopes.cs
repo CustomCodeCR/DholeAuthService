@@ -103,5 +103,13 @@ internal static class DynamicsScopes
         ScopeCatalog.Create("dhole.dynamics.legacy-migration.view-preview", "Dynamics · Previsualizar migración", "Autoriza únicamente la acción administrativa indicada."),
         ScopeCatalog.Create("dhole.dynamics.legacy-migration.view-history", "Dynamics · Consultar historial de migración", "Autoriza únicamente la acción administrativa indicada."),
         ScopeCatalog.Create("dhole.dynamics.legacy-migration.import", "Dynamics · Importar migración", "Autoriza únicamente la acción administrativa indicada."),
+        ScopeCatalog.Create("dhole.dynamics.delete-policies.view", "Dynamics · Consultar políticas de eliminación", "Autoriza únicamente la acción administrativa indicada."),
+        ScopeCatalog.Create("dhole.dynamics.delete-policies.edit", "Dynamics · Editar políticas de eliminación", "Autoriza únicamente la acción administrativa indicada."),
+        ScopeCatalog.Create("dhole.dynamics.write-operations.view", "Dynamics · Consultar operación de escritura", "Autoriza únicamente la acción administrativa indicada."),
+        ScopeCatalog.Create("dhole.dynamics.write-operations.reconcile", "Dynamics · Reconciliar operación de escritura", "Autoriza únicamente la acción administrativa indicada."),
+        ScopeCatalog.Create("dhole.dynamics.quotes.reconcile", "Dynamics · Reconciliar cotización", "Autoriza únicamente la acción administrativa indicada."),
+        ScopeCatalog.Create("dhole.dynamics.quote-total-grants.create", "Dynamics · Otorgar permisos de totales de cotización", "Autoriza únicamente la acción administrativa indicada."),
+        ScopeCatalog.Create("dhole.dynamics.quote-sync-ledger.view", "Dynamics · Consultar ledger de cotización", "Autoriza únicamente la acción administrativa indicada."),
+        ScopeCatalog.Create("dhole.dynamics.quote-sync-ledger.link-legacy", "Dynamics · Vincular cotización histórica", "Autoriza únicamente la acción administrativa indicada."),
     ];
 }
