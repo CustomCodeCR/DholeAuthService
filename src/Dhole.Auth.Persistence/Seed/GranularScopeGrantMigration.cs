@@ -64,7 +64,7 @@ internal static class GranularScopeGrantMigration
             ["storage.providers.update"] = ["dhole.storage.providers.edit"],
             ["storage.providers.set-active"] = ["dhole.storage.providers.set-active"],
             ["auth.database-maintenance.manage"] = ["dhole.auth.database-maintenance.catalog.view", "dhole.auth.database-maintenance.truncate", "dhole.auth.database-maintenance.reseed-environment"],
-            ["auth.users.view"] = ["dhole.auth.users.view", "dhole.auth.users.roles.view", "dhole.auth.users.scopes.view", "dhole.auth.users.permissions.view"],
+            ["auth.users.view"] = ["dhole.auth.users.view", "dhole.auth.users.roles.view", "dhole.auth.users.scopes.view", "dhole.auth.users.permissions.view", "dhole.auth.users.realtime-access.others"],
             ["auth.users.create"] = ["dhole.auth.users.create"],
             ["auth.users.update"] = ["dhole.auth.users.edit"],
             ["auth.users.change-password"] = ["dhole.auth.users.change-password"],

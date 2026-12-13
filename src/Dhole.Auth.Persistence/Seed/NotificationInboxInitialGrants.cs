@@ -19,5 +19,6 @@ internal static class NotificationInboxInitialGrants
         "dhole.config.catalog-items.realtime-access",
         "dhole.auth.version-update-notifications.me.view",
         "dhole.auth.version-update-notifications.me.edit",
+        "dhole.auth.users.realtime-access",
     ];
 }

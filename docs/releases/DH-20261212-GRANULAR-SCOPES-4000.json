@@ -6,7 +6,7 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.4.0",
+      "version": "3.5.0",
       "status": "draft-pr-128"
     },
     {
@@ -122,7 +122,8 @@
     "Batch 26: nine technical Auth endpoint permissions are implemented in the opt-in Scoped mode; do not count as fully migrated until CRM, Pricing and Config/Operations callers use distinct credentials, strict mode is enabled in staging and integration tests pass. Owner realtime access still pending.",
     "Batch 27: five version-update notification scopes; two personal baseline grants and three restricted SuperUsuario operations. Validate existing/future users, revocation, frontend and realtime before promotion.",
     "Batch 28: three independent Operations directory endpoint scopes; audit actor grant follows existing team audit responsibility. Verify frontend callers, roles and team projection in staging.",
-    "Batch 29: three independent database maintenance scopes. Supersedes batch 24 audit; scope selector already granular. Preserve SuperUsuario restrictions. Validate denial cases and recovery only on disposable staging databases; no destructive production calls."
+    "Batch 29: three independent database maintenance scopes. Supersedes batch 24 audit; scope selector already granular. Preserve SuperUsuario restrictions. Validate denial cases and recovery only on disposable staging databases; no destructive production calls.",
+    "Batch 30: one realtime-access endpoint plus a separate cross-user/impersonation ACL scope. Preserve dedicated security event delivery; verify permission refresh, reconnect and revocation across consumers in staging."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -769,6 +770,20 @@
       "action": "Cancelar suscripción a recurso",
       "previousScope": null,
       "initialGrant": "explicit direct grant; previously authenticated only, owner ACL retained"
+    },
+    {
+      "scope": "dhole.auth.users.realtime-access",
+      "action": "Validar acceso realtime a usuario",
+      "endpoint": "GET /api/auth/users/{userId}/realtime-access",
+      "previousScope": null,
+      "initialGrant": "revocable direct baseline; owner ACL retained"
+    },
+    {
+      "scope": "dhole.auth.users.realtime-access.others",
+      "action": "Autorizar acceso realtime a otros usuarios o impersonación",
+      "endpoint": "GET /api/auth/users/{userId}/realtime-access",
+      "previousScope": "auth.users.view",
+      "additionalResourceAcl": true
     }
   ]
 }

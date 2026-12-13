@@ -1,3 +1,7 @@
+## [3.5.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Require an independent Auth user realtime-access endpoint scope and a separate cross-user/impersonation resource permission. Backfill revocable authenticated baseline grants and equivalent administrative role/direct grants only once. Keep targeted security-event delivery separate and retain existing record existence checks. Coordinated realtime staging validation pending.
+
 ## [3.4.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Separate database catalog, truncate and environment reseed authorization into three scopes. Migrate equivalent legacy role/direct grants once and preserve the system SuperUsuario checks, confirmation and existing maintenance safeguards. No maintenance operation is executed by this change.

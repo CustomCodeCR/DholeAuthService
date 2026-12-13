@@ -2,6 +2,8 @@ namespace Dhole.Auth.Api.Authorization;
 
 internal static class GranularIdentityScopeNames
 {
+    public const string UsersRealtimeAccess = "dhole.auth.users.realtime-access";
+    public const string UsersRealtimeAccessOthers = "dhole.auth.users.realtime-access.others";
     public const string UsersView = "dhole.auth.users.view";
     public const string UsersRolesView = "dhole.auth.users.roles.view";
     public const string UsersScopesView = "dhole.auth.users.scopes.view";

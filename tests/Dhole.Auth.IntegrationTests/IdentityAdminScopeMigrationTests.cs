@@ -61,12 +61,12 @@ public sealed class IdentityAdminScopeMigrationTests
             {
                 var grants = db.RoleScopes.Join(db.Scopes, g => g.ScopeId, s => s.Id, (g,s) => new { g.RoleId, s.Code });
                 var audit = await grants.Where(x => x.RoleId == auditorId).Select(x => x.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "auth.users.view", "dhole.auth.users.view", "dhole.auth.users.roles.view", "dhole.auth.users.scopes.view", "dhole.auth.users.permissions.view" }, audit);
+                CollectionAssert.AreEquivalent(new[] { "auth.users.view", "dhole.auth.users.view", "dhole.auth.users.roles.view", "dhole.auth.users.scopes.view", "dhole.auth.users.permissions.view", "dhole.auth.users.realtime-access.others" }, audit);
                 var seller = await grants.Where(x => x.RoleId == pricingId).Select(x => x.Code).ToArrayAsync();
                 CollectionAssert.AreEquivalent(new[] { "auth.roles.view", "dhole.auth.roles.view", "dhole.auth.roles.select", "dhole.auth.roles.scopes.view" }, seller);
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == userId select scope.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "auth.scopes.view", "dhole.auth.scopes.select", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource", "dhole.config.catalog-items.select", "dhole.config.catalog-items.realtime-access", "dhole.auth.version-update-notifications.me.view", "dhole.auth.version-update-notifications.me.edit" }, direct);
+                CollectionAssert.AreEquivalent(new[] { "auth.scopes.view", "dhole.auth.scopes.select", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource", "dhole.config.catalog-items.select", "dhole.config.catalog-items.realtime-access", "dhole.auth.version-update-notifications.me.view", "dhole.auth.version-update-notifications.me.edit", "dhole.auth.users.realtime-access" }, direct);
                 Assert.IsTrue(cache.Removed.Contains(userId));
                 var target = await db.Scopes.SingleAsync(x => x.Code == "dhole.auth.roles.select");
                 await db.RoleScopes.Where(x => x.RoleId == pricingId && x.ScopeId == target.Id).ExecuteDeleteAsync();

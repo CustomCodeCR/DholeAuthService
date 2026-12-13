@@ -40,17 +40,17 @@ public static class UserEndpoints
             ServiceDbContext db, CancellationToken cancellationToken) =>
         {
             // Ordinary users may receive invalidations of their own profile.
-            // Other users still require the original UsersView policy.
+            // Other users and impersonated sessions require the separate administrative resource permission.
             if (http.GetCurrentUserId() != userId || http.IsImpersonating())
             {
                 var allowed = await authorization.AuthorizeAsync(http.User, null,
-                    $"Scope:{AuthScopeNames.UsersView}");
+                    $"Scope:{GranularIdentityScopeNames.UsersRealtimeAccessOthers}");
                 if (!allowed.Succeeded) return Results.Forbid();
             }
             var visible = await db.Users.AsNoTracking()
                 .AnyAsync(x => x.Id == userId && !x.IsDeleted, cancellationToken);
             return visible ? Results.Ok() : Results.NotFound();
-        });
+        }).RequireScope(GranularIdentityScopeNames.UsersRealtimeAccess);
 
 
         group.MapGet(

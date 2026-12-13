@@ -107,6 +107,8 @@ internal static class AuthScopes
                 "Administrar mantenimiento de bases de datos",
                 "Permite consultar y ejecutar truncados controlados. El endpoint además exige el rol de sistema SuperUsuario."
             ),
+            ScopeCatalog.Create("dhole.auth.users.realtime-access", "Auth · Validar acceso realtime a usuario", "Autoriza la comprobación de acceso a invalidaciones; para otros usuarios requiere un permiso adicional."),
+            ScopeCatalog.Create("dhole.auth.users.realtime-access.others", "Auth · Validar acceso realtime a otros usuarios", "Autoriza el acceso realtime a otros usuarios y durante impersonación; requiere también el permiso del endpoint."),
             ScopeCatalog.Create("dhole.auth.users.view", "Auth · Listar usuarios", "Autoriza exclusivamente la operación administrativa indicada."),
             ScopeCatalog.Create("dhole.auth.users.roles.view", "Auth · Consultar roles asignados", "Autoriza exclusivamente la operación administrativa indicada."),
             ScopeCatalog.Create("dhole.auth.users.scopes.view", "Auth · Consultar scopes directos", "Autoriza exclusivamente la operación administrativa indicada."),
