@@ -1,3 +1,7 @@
+## [3.26.0] - 2026-12-13 (candidate batch 67)
+
+- Register five granular protected document scopes in Storage and Operations. Preserve existing case-reader capabilities (including supervisor-owned notes and assigned stage/inventory ACLs) and derive only the two read capabilities from financial approval for the restricted receipt exception. Preserve role/direct and team-grant migration and existing per-resource controls. CI and staging pending.
+
 ## [3.25.1] - 2026-12-13 (candidate batch 66)
 
 - Update exact cumulative SRM migration test expectations for the new origin tracking and case itinerary grants, including reseed after revocation. No grant logic changes.
