@@ -200,5 +200,6 @@ internal static class GranularScopeGrantMigration
             ["pricing.rate.report.generate"] = ["dhole.pricing.rates.generate-document"],
             ["pricing.rate.delete"] = ["dhole.pricing.rates.delete", "dhole.pricing.competitor-tariffs.delete"],
             ["pricing.competitor-analysis.manage"] = ["dhole.pricing.competitor-analyses.view", "dhole.pricing.competitor-analyses.create", "dhole.pricing.competitor-analyses.edit-validity", "dhole.pricing.competitor-analyses.delete"],
+            ["operations.pricing.quote.read"] = ["dhole.pricing.operations-quotes.search", "dhole.pricing.operations-quotes.view-consolidations", "dhole.pricing.operations-quotes.view-detail"],
         };
 }

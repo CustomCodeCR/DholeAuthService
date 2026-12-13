@@ -12,6 +12,9 @@ public static class OperationsTeamScopePolicy
     // Keep these permissions in the authoritative team projection, never as direct grants.
     internal static readonly (string Source, string Target)[] ConfigEndpointGrants =
     [
+        ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.search"),
+        ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.view-consolidations"),
+        ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.view-detail"),
         ("operations.origin.read", RoadSupplierCoverageScope),
         ("operations.destination.read", DestinationProfilesResolveScope),
         ("operations.itinerary.configure", RouteLocationsResolveScope),

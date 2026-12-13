@@ -1,3 +1,7 @@
+## [3.43.0] - 2026-12-13 (candidate batch 87)
+
+- Add three independent operational quotation read scopes and migrate existing role/direct grants and authoritative team memberships. CI and staging pending.
+
 ## [3.42.0] - 2026-12-13 (candidate batch 86)
 
 - Register 15 competitor tariff and analysis scopes from exact persisted legacy grants. Update cumulative migration expectations and add exact grant-source tests. CI and staging pending.

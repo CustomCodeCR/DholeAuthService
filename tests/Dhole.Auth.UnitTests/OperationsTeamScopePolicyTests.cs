@@ -270,6 +270,19 @@ public sealed class OperationsTeamScopePolicyTests
         Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("INVENTARIOS",true,"OPERATIONS_HEAD"));
     }
 
+    [TestMethod]
+    public void OperationalQuoteScopesFollowOpeningAndLeadershipOnly()
+    {
+        foreach (var scope in new[] { "dhole.pricing.operations-quotes.search", "dhole.pricing.operations-quotes.view-consolidations", "dhole.pricing.operations-quotes.view-detail" })
+        {
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", false), scope);
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), scope);
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", true, "LOGISTICS_MANAGER"), scope);
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false), scope);
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", false), scope);
+        }
+    }
+
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository
     {
         public Task<UserPermissionData?> GetUserPermissionDataAsync(Guid userId, CancellationToken cancellationToken = default)

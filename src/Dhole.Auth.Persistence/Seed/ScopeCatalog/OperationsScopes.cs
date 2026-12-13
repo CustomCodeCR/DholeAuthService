@@ -145,5 +145,8 @@ internal static class OperationsScopes
         ScopeCatalog.Create("dhole.operations.workflow.complete-documentation", "Operaciones · Completar documentación", "Autoriza la acción del endpoint; conserva las restricciones del expediente, empresa, equipo y etapa."),
         ScopeCatalog.Create("dhole.operations.document-access.check-upload", "Operaciones · Verificar autorización de carga documental", "Autoriza esta acción documental sin sustituir los controles de empresa, recurso, equipo o etapa."),
         ScopeCatalog.Create("dhole.operations.document-access.check-read", "Operaciones · Verificar autorización de lectura documental", "Autoriza esta acción documental sin sustituir los controles de empresa, recurso, equipo o etapa."),
+        ScopeCatalog.Create("dhole.pricing.operations-quotes.search", "Operaciones · Buscar cotizaciones aceptadas", "Autoriza exclusivamente la proyección logística de cotizaciones; no concede acceso a importes."),
+        ScopeCatalog.Create("dhole.pricing.operations-quotes.view-consolidations", "Operaciones · Consultar consolidados", "Autoriza exclusivamente la proyección logística de cotizaciones; no concede acceso a importes."),
+        ScopeCatalog.Create("dhole.pricing.operations-quotes.view-detail", "Operaciones · Consultar detalle logístico de QUO", "Autoriza exclusivamente la proyección logística de cotizaciones; no concede acceso a importes."),
     ];
 }
