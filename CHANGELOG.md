@@ -1,3 +1,7 @@
+## [3.31.0] - 2026-12-13 (candidate batch 72)
+
+- Register four exact rate comparison scopes, with introduction-only migration from rate view/create/update. Creation retains independent FCL import conversion authorization in Pricing. CI and staging pending.
+
 ## [3.30.0] - 2026-12-13 (candidate batch 71)
 
 - Register nine exact Market Benchmark and Auto Pricing scopes and introduce grants from existing roles and direct assignments. CI and staging pending.
