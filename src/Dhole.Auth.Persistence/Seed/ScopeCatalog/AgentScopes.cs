@@ -114,5 +114,21 @@ internal static class AgentScopes
                 "Cancelar ejecuciones Agent",
                 "Permite cancelar extracciones Agent pendientes o en ejecución."
             ),
+            ScopeCatalog.Create("dhole.agent.providers.view", "Agent · Consultar proveedores", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.providers.view-detail", "Agent · Consultar detalle de proveedores", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.providers.create", "Agent · Crear proveedores", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.providers.edit", "Agent · Editar proveedores", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.providers.set-active", "Agent · Activar/desactivar proveedores", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.definitions.view", "Agent · Consultar definiciones", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.definitions.view-detail", "Agent · Consultar detalle de definiciones", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.definitions.create", "Agent · Crear definiciones", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.definitions.edit", "Agent · Editar definiciones", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.definitions.set-active", "Agent · Activar/desactivar definiciones", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.credentials.view", "Agent · Consultar credenciales", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.credentials.view-detail", "Agent · Consultar detalle de credenciales", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.credentials.create", "Agent · Crear credenciales", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.credentials.edit", "Agent · Editar credenciales", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.credentials.set-active", "Agent · Activar/desactivar credenciales", "Autoriza únicamente la acción especificada."),
+            ScopeCatalog.Create("dhole.agent.credentials.verify", "Agent · Verificar credenciales", "Autoriza únicamente la acción especificada."),
         ];
 }

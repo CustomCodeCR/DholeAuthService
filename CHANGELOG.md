@@ -1,3 +1,7 @@
+## [3.12.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register sixteen Agent endpoint scopes and migrate equivalent role/direct grants once. Retain legacy scopes for extraction profile and other unmigrated consumers.
+
 ## [3.11.1] - 2026-12-12 (partial candidate; not deployable)
 
 - Make converging granular role/direct grant migrations duplicate-safe inside the existing transaction; add PostgreSQL regression for dashboard CRUD grants and revocation persistence.

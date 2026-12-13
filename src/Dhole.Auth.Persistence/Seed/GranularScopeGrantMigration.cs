@@ -6,6 +6,13 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
+            ["agent.providers.view"] = ["dhole.agent.providers.view", "dhole.agent.providers.view-detail"],
+            ["agent.providers.manage"] = ["dhole.agent.providers.create", "dhole.agent.providers.edit", "dhole.agent.providers.set-active"],
+            ["agent.definitions.view"] = ["dhole.agent.definitions.view", "dhole.agent.definitions.view-detail"],
+            ["agent.definitions.manage"] = ["dhole.agent.definitions.create", "dhole.agent.definitions.edit", "dhole.agent.definitions.set-active"],
+            ["agent.credentials.view"] = ["dhole.agent.credentials.view", "dhole.agent.credentials.view-detail"],
+            ["agent.credentials.manage"] = ["dhole.agent.credentials.create", "dhole.agent.credentials.edit", "dhole.agent.credentials.set-active"],
+            ["agent.credentials.verify"] = ["dhole.agent.credentials.verify"],
             ["integrations.webhooks.read"] = ["dhole.integrations.webhooks.status.view", "dhole.integrations.webhooks.subscriptions.view", "dhole.integrations.webhooks.receipts.view", "dhole.integrations.carriers.status.view"],
             ["integrations.webhooks.manage"] = ["dhole.integrations.webhooks.subscriptions.create", "dhole.integrations.webhooks.subscriptions.edit", "dhole.integrations.webhooks.oauth.credentials.issue", "dhole.integrations.webhooks.subscriptions.set-enabled", "dhole.integrations.carriers.credentials.edit", "dhole.integrations.carriers.endpoints.test"],
             ["analytics.datasource.query"] = ["dhole.analytics.datasets.view", "dhole.analytics.datasets.view-detail", "dhole.analytics.metrics.view", "dhole.analytics.studio.datasets.view", "dhole.analytics.studio.query.execute"],
