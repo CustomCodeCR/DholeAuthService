@@ -1,3 +1,7 @@
+## [3.42.0] - 2026-12-13 (candidate batch 86)
+
+- Register 15 competitor tariff and analysis scopes from exact persisted legacy grants. Update cumulative migration expectations and add exact grant-source tests. CI and staging pending.
+
 ## [3.41.0] - 2026-12-13 (candidate batch 85)
 
 - Register 16 granular core quotation scopes from exact legacy permissions. Preserve privileged server-side role restrictions; update cumulative tests and add exact source tests. CI and staging pending.
