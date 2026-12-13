@@ -1,3 +1,7 @@
+## [3.29.0] - 2026-12-13 (candidate batch 70)
+
+- Register three independent general file and marketing upload scopes, migrate old create/download grants on introduction only. Technical DataExtraction credentials are intentionally not human scopes. CI and staging pending.
+
 ## [3.28.0] - 2026-12-13 (candidate batch 69)
 
 - Register fifteen Dynamics administrative scopes. Backfill six standard and nine security-only permissions from the previous role/direct grants only at first introduction. Extend exact cumulative catalog and grant-boundary regression checks. CI and staging pending.

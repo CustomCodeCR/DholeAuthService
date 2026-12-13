@@ -130,6 +130,8 @@ internal static class GranularScopeGrantMigration
             ["config.catalog-items.set-active"] = ["dhole.config.catalog-items.set-active"],
             ["config.catalog-items.change-sort-order"] = ["dhole.config.catalog-items.change-sort-order"],
             ["config.catalog-items.delete"] = ["dhole.config.catalog-items.delete"],
+            ["storage.files.create"] = ["dhole.storage.files.create", "dhole.storage.marketing-files.create"],
+            ["storage.files.download"] = ["dhole.storage.files.download"],
             ["storage.files.view"] = ["dhole.storage.files.view", "dhole.storage.files.view-summary", "dhole.storage.files.view-detail", "dhole.storage.files.view-by-entity"],
             ["storage.files.version"] = ["dhole.storage.versions.create", "dhole.storage.versions.set-current"],
             ["storage.files.delete"] = ["dhole.storage.files.delete"],

@@ -64,5 +64,8 @@ internal static class StorageScopes
             ScopeCatalog.Create("dhole.storage.operations-documents.create", "Storage · Cargar documento operativo", "Autoriza esta acción documental sin sustituir los controles de empresa, recurso, equipo o etapa."),
             ScopeCatalog.Create("dhole.storage.operations-documents.view-registration", "Storage · Consultar registro documental", "Autoriza esta acción documental sin sustituir los controles de empresa, recurso, equipo o etapa."),
             ScopeCatalog.Create("dhole.storage.operations-documents.download", "Storage · Descargar documento operativo", "Autoriza esta acción documental sin sustituir los controles de empresa, recurso, equipo o etapa."),
+            ScopeCatalog.Create("dhole.storage.files.create", "Storage · Cargar archivo general", "Autoriza exclusivamente esta acción; no concede acceso a documentos protegidos de Operations."),
+            ScopeCatalog.Create("dhole.storage.files.download", "Storage · Descargar archivo general", "Autoriza exclusivamente esta acción; no concede acceso a documentos protegidos de Operations."),
+            ScopeCatalog.Create("dhole.storage.marketing-files.create", "Storage · Cargar medio de Marketing", "Autoriza exclusivamente esta acción; no concede acceso a documentos protegidos de Operations."),
         ];
 }
