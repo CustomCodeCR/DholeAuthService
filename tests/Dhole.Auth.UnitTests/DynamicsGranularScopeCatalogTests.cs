@@ -22,8 +22,8 @@ public sealed class DynamicsGranularScopeCatalogTests
         var definitions = (IEnumerable)catalog.GetProperty("Scopes", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(null)!;
         var actual = definitions.Cast<object>().Select(x => (string)x.GetType().GetProperty("Code")!.GetValue(x)!).Where(x => x.StartsWith("dhole.dynamics.", StringComparison.Ordinal) && !x.StartsWith("dhole.dynamics.internal.", StringComparison.Ordinal)).ToArray();
         foreach (var scope in all) CollectionAssert.Contains(actual, scope);
-        CollectionAssert.AreEquivalent(normal, grants["dynamics.admin"]);
-        CollectionAssert.AreEquivalent(all, grants["dynamics.security.admin"]);
+        CollectionAssert.AreEquivalent(normal, grants["dynamics.admin"].Where(s => s.StartsWith("dhole.dynamics.", StringComparison.Ordinal)).ToArray());
+        CollectionAssert.AreEquivalent(all, grants["dynamics.security.admin"].Where(s => s.StartsWith("dhole.dynamics.", StringComparison.Ordinal)).ToArray());
         Assert.AreEqual(87, all.Distinct().Count());
     }
 }

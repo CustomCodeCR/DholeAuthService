@@ -1,3 +1,7 @@
+## [3.40.0] - 2026-12-13 (candidate batch 84)
+
+- Register 17 Pricing–Dynamics synchronization scopes with exact persisted legacy grant sources. Keep administrative recovery restricted to the existing elevated security capability. Update cumulative migration tests and add exact source tests. CI and staging pending.
+
 ## [3.39.0] - 2026-12-13 (candidate batch 83)
 
 - Register eight Pricing action scopes and derive grants only from existing capabilities. Correct exact rate-grant regression expectations from batch 82 and add source tests. CI and coordinated staging pending.
