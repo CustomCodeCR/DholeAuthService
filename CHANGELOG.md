@@ -1,3 +1,7 @@
+## [3.22.0] - 2026-12-13 (candidate batch 63)
+
+- Register 30 request, lease and seller endpoint scopes and compatibility grants from their original capabilities; retain existing seller visibility and state rules. CI/staging pending.
+
 ## [3.21.2] - 2026-12-13 (candidate batch 62)
 
 - Read the internal team grant mapping by reflection in the unit test without exposing implementation internals.
