@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register two independent shared Config item selector/realtime ACL scopes; preserve previously authenticated access for existing and future users via revocable baseline grants, without Config administration rights.
+
 - Register five independently revocable SignalR scopes; extend initial personal grants for existing and future users while retaining resource-owner authorization.
 
 - Register four revocable personal inbox scopes, backfill existing non-deleted accounts only on introduction, and assign active defaults to new accounts in the persistence transaction.

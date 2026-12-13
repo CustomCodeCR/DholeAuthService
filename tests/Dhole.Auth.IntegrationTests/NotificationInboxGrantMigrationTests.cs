@@ -28,14 +28,14 @@ public sealed class NotificationInboxGrantMigrationTests
             .Invoke(new DatabaseSeeder(db, null!, cache, Options.Create(new SuperAdminSeedOptions())), [CancellationToken.None])!;
 
     [TestMethod]
-    public async Task ExistingAndFutureUsersGetRevocablePersonalGrants()
+    public async Task ExistingAndFutureUsersGetRevocableBaselineGrants()
     {
         var connectionString = Environment.GetEnvironmentVariable("AUTH_IDENTITY_TEST_POSTGRES");
         if (string.IsNullOrWhiteSpace(connectionString)) Assert.Inconclusive("Requires isolated PostgreSQL CI database.");
         var connection = new NpgsqlConnectionStringBuilder(connectionString!) { Database = "auth_inbox_test_" + Guid.NewGuid().ToString("N"), Pooling = false };
         var options = new DbContextOptionsBuilder<ServiceDbContext>().UseNpgsql(connection.ConnectionString, x => x.EnableRetryOnFailure()).Options;
         var cache = new RecordingCache();
-        var expected = new[] { "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource" };
+        var expected = new[] { "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource", "dhole.config.catalog-items.select", "dhole.config.catalog-items.realtime-access" };
         try
         {
             Guid oldId, newId;
@@ -61,7 +61,7 @@ public sealed class NotificationInboxGrantMigrationTests
                         where grant.UserId == id select scope.Code).ToArrayAsync();
                     CollectionAssert.AreEquivalent(expected, codes);
                 }
-                var revoke = await db.Scopes.SingleAsync(s => s.Code == expected[0]);
+                var revoke = await db.Scopes.SingleAsync(s => s.Code == "dhole.config.catalog-items.realtime-access");
                 await db.UserScopes.Where(x => x.UserId == oldId && x.ScopeId == revoke.Id).ExecuteDeleteAsync();
             }
             await using (var db = new ServiceDbContext(options)) await Seed(db, cache);
@@ -69,7 +69,7 @@ public sealed class NotificationInboxGrantMigrationTests
             {
                 var codes = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == oldId select scope.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(expected.Skip(1).ToArray(), codes);
+                CollectionAssert.AreEquivalent(expected.Where(code => code != "dhole.config.catalog-items.realtime-access").ToArray(), codes);
             }
         }
         finally

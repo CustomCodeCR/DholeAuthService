@@ -84,6 +84,8 @@ internal static class ConfigScopes
             ScopeCatalog.Create("dhole.config.catalog-groups.edit", "Config · Grupos de catálogos · Editar", "Autoriza exclusivamente la acción indicada de catálogos."),
             ScopeCatalog.Create("dhole.config.catalog-groups.set-active", "Config · Grupos de catálogos · Activar/desactivar", "Autoriza exclusivamente la acción indicada de catálogos."),
             ScopeCatalog.Create("dhole.config.catalog-groups.delete", "Config · Grupos de catálogos · Eliminar", "Autoriza exclusivamente la acción indicada de catálogos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.select", "Config · Elementos de catálogos · Consultar selector compartido", "Permite consultar opciones de referencia sin permisos administrativos."),
+            ScopeCatalog.Create("dhole.config.catalog-items.realtime-access", "Config · Elementos de catálogos · Suscripción realtime", "Autoriza la comprobación de acceso al canal de invalidación de catálogos."),
             ScopeCatalog.Create("dhole.config.catalog-items.view", "Config · Elementos de catálogos · Listar", "Autoriza exclusivamente la acción indicada de catálogos."),
             ScopeCatalog.Create("dhole.config.catalog-items.view-by-group", "Config · Elementos de catálogos · Consultar por grupo", "Autoriza exclusivamente la acción indicada de catálogos."),
             ScopeCatalog.Create("dhole.config.catalog-items.view-detail", "Config · Elementos de catálogos · Consultar detalle", "Autoriza exclusivamente la acción indicada de catálogos."),
