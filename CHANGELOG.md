@@ -1,3 +1,7 @@
+## [3.33.1] - 2026-12-13 (batch 77 CI correction)
+
+- Correct two cumulative migration integration test expectations to include exactly the two read-only Pricing comparison scopes introduced in batch 72 from pricing.rate.view. Preserve exact set checks, role separation, and revocation/idempotence assertions; no runtime grant changes.
+
 ## [3.33.0] - 2026-12-13 (candidate batch 76)
 
 - Register eight independent Dynamics administrative scopes; migrate only existing dynamics.security.admin grants using the existing introduction-only mechanism. No new grant for normal Dynamics administrators. CI and staging pending.
