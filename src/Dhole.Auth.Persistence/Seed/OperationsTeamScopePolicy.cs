@@ -16,7 +16,27 @@ public static class OperationsTeamScopePolicy
         ("operations.destination.read", DestinationProfilesResolveScope),
         ("operations.itinerary.configure", RouteLocationsResolveScope),
         ("operations.origin.read", TransitionRulesViewScope),
-        ("operations.audit.read", "dhole.auth.operations-audit-actors.view")
+        ("operations.audit.read", "dhole.auth.operations-audit-actors.view"),
+        ("operations.case.read", "dhole.operations.cases.view-contacts"),
+        ("operations.case.read", "dhole.operations.cases.view-detail"),
+        ("operations.case.read", "dhole.operations.cases.view-extraction-jobs"),
+        ("operations.case.read", "dhole.operations.dashboard.view"),
+        ("operations.case.read", "dhole.operations.cases.view-tabs"),
+        ("operations.case.read", "dhole.operations.cases.view-tabs-v2"),
+        ("operations.case.read", "dhole.operations.cases.view-workspace"),
+        ("operations.case.read", "dhole.operations.apertures.view-completeness"),
+        ("operations.case.read", "dhole.operations.apertures.view-draft"),
+        ("operations.case.create", "dhole.operations.apertures.view-create-context"),
+        ("operations.case.create", "dhole.operations.aperture-drafts.view"),
+        ("operations.case.create", "dhole.operations.aperture-drafts.save"),
+        ("operations.case.create", "dhole.operations.aperture-drafts.delete"),
+        ("operations.cost.read", "dhole.operations.costs.view"),
+        ("operations.cost.read", "dhole.operations.costs.view-origin"),
+        ("operations.origin.update", "dhole.operations.origin.confirm-weight"),
+        ("operations.origin.update", "dhole.operations.origin.edit-planning"),
+        ("operations.origin.update", "dhole.operations.origin.edit-progress"),
+        ("operations.origin.read", "dhole.operations.origin.view-profile"),
+        ("operations.origin.read", "dhole.operations.origin.view-transition-checklist")
     ];
 
     public static bool Supports(string department) =>

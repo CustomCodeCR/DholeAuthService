@@ -1,3 +1,7 @@
+## [3.18.0] - 2026-12-13 (candidate batch 56)
+
+- Register 20 Operations endpoint scopes; migrate explicit grants and independently backfill team-projected grants.
+
 ## [3.17.0] - 2026-12-13 (candidate batch 55)
 
 - Register 14 new Pricing scopes and migrate previous grants, including retention of the audit-history grant.

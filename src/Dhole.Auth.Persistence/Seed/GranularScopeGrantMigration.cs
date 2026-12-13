@@ -6,6 +6,9 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
+            ["operations.origin.update"] = ["dhole.operations.origin.confirm-weight", "dhole.operations.origin.edit-planning", "dhole.operations.origin.edit-progress"],
+            ["operations.cost.read"] = ["dhole.operations.costs.view", "dhole.operations.costs.view-origin"],
+            ["operations.case.create"] = ["dhole.operations.apertures.view-create-context", "dhole.operations.aperture-drafts.view", "dhole.operations.aperture-drafts.save", "dhole.operations.aperture-drafts.delete"],
             ["pricing.rate.approve-low-margin"] = ["dhole.pricing.rates.reject-margin"],
             ["pricing.rate.update"] = ["dhole.pricing.rates.select-group", "dhole.pricing.rates.resend-revision", "dhole.pricing.rates.retry-acceptance-email", "dhole.pricing.rates.resend-acceptance-email"],
             ["pricing.rate.create"] = ["dhole.pricing.rates.create-group", "dhole.pricing.rates.duplicate"],
@@ -65,7 +68,7 @@ internal static class GranularScopeGrantMigration
             ["operations.team.member.assign"] = ["dhole.auth.operations-directory.view", "dhole.auth.operations-eligibility.view"],
             ["operations.team.manage"] = ["dhole.auth.operations-directory.view", "dhole.auth.operations-eligibility.view"],
             ["operations.audit.read"] = ["dhole.auth.operations-audit-actors.view"],
-            ["operations.origin.read"] = ["dhole.config.srm.operations-road-supplier-coverage.view", "dhole.config.operations.transition-rules.view"],
+            ["operations.origin.read"] = ["dhole.config.srm.operations-road-supplier-coverage.view", "dhole.config.operations.transition-rules.view", "dhole.operations.origin.view-profile", "dhole.operations.origin.view-transition-checklist"],
             ["operations.destination.read"] = ["dhole.config.operations.destination-profiles.resolve"],
             ["operations.itinerary.configure"] = ["dhole.config.operations.route-locations.resolve"],
             ["srm.supplier.read"] = ["dhole.config.srm.supplier-types.view", "dhole.config.srm.legacy-partners.view", "dhole.config.srm.hacienda.lookup", "dhole.config.srm.supplier-followups.view", "dhole.config.srm.supplier-routes.view", "dhole.config.srm.suppliers.view"],
@@ -125,7 +128,7 @@ internal static class GranularScopeGrantMigration
             ["auth.users.impersonate"] = ["dhole.auth.users.impersonate"],
             ["auth.users.profile.view"] = ["dhole.auth.users.profile.view"],
             ["integrations.thirdparty.manage"] = ["dhole.gateway.third-party.status.view", "dhole.gateway.third-party.catalog.view", "dhole.gateway.third-party.services.view", "dhole.gateway.third-party.routes.discover", "dhole.gateway.third-party.routes.resolve", "dhole.gateway.third-party.endpoints.view", "dhole.gateway.third-party.endpoints.create", "dhole.gateway.third-party.endpoints.edit", "dhole.gateway.third-party.endpoint-keys.view", "dhole.gateway.third-party.endpoint-keys.create", "dhole.gateway.third-party.keys.view", "dhole.gateway.third-party.keys.create", "dhole.gateway.third-party.keys.assign-endpoints", "dhole.gateway.third-party.keys.revoke", "dhole.gateway.third-party.preview.execute"],
-            ["operations.case.read"] = ["dhole.gateway.operations.realtime-ticket.create"],
+            ["operations.case.read"] = ["dhole.gateway.operations.realtime-ticket.create", "dhole.operations.cases.view-contacts", "dhole.operations.cases.view-detail", "dhole.operations.cases.view-extraction-jobs", "dhole.operations.dashboard.view", "dhole.operations.cases.view-tabs", "dhole.operations.cases.view-tabs-v2", "dhole.operations.cases.view-workspace", "dhole.operations.apertures.view-completeness", "dhole.operations.apertures.view-draft"],
             ["operations.realtime.read"] = ["dhole.gateway.operations.realtime-events.view"],
             ["monitoring.services.view"] = ["dhole.gateway.monitoring.status.view", "dhole.gateway.monitoring.subscriptions.view", "dhole.gateway.monitoring.subscriptions.edit"],
         };
