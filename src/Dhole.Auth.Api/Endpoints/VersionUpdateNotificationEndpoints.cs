@@ -1,3 +1,4 @@
+using Dhole.Auth.Api.Authorization;
 using System.Security.Claims;
 using System.Text.Json;
 using CustomCodeFramework.Messaging.Outbox;
@@ -23,7 +24,7 @@ public static class VersionUpdateNotificationEndpoints
             var userId = http.GetCurrentUserId();
             if (userId is null) return Results.Unauthorized();
             return Results.Ok(await GetEffectiveAsync(db, userId.Value, ct));
-        });
+        }).RequireScope("dhole.auth.version-update-notifications.me.view");
 
         group.MapPut("/me", async (UpdatePreferenceRequest request, HttpContext http,
             ServiceDbContext db, ILoggerFactory loggerFactory, CancellationToken ct) =>
@@ -34,7 +35,7 @@ public static class VersionUpdateNotificationEndpoints
             loggerFactory.CreateLogger("Dhole.VersionUpdateSettings").LogInformation(
                 "Version update preference changed by {Actor} for self; enabled={Enabled}", actor, request.Enabled);
             return Results.Ok(await GetEffectiveAsync(db, actor.Value, ct));
-        });
+        }).RequireScope("dhole.auth.version-update-notifications.me.edit");
 
         group.MapGet("/users/{userId:guid}", async (Guid userId, HttpContext http,
             ServiceDbContext db, CancellationToken ct) =>
@@ -42,7 +43,7 @@ public static class VersionUpdateNotificationEndpoints
             if (!IsSuperUser(http.User)) return Results.Forbid();
             if (!await db.Users.AnyAsync(u => u.Id == userId, ct)) return Results.NotFound();
             return Results.Ok(await GetEffectiveAsync(db, userId, ct));
-        });
+        }).RequireScope("dhole.auth.version-update-notifications.users.view");
 
         group.MapPut("/users/{userId:guid}", async (Guid userId, UpdatePreferenceRequest request,
             HttpContext http, ServiceDbContext db, ILoggerFactory loggerFactory, CancellationToken ct) =>
@@ -55,7 +56,7 @@ public static class VersionUpdateNotificationEndpoints
             loggerFactory.CreateLogger("Dhole.VersionUpdateSettings").LogInformation(
                 "Version update preference changed by {Actor} for {Target}; enabled={Enabled}", actor, userId, request.Enabled);
             return Results.Ok(await GetEffectiveAsync(db, userId, ct));
-        });
+        }).RequireScope("dhole.auth.version-update-notifications.users.edit");
 
         group.MapPut("/global", async (UpdateGlobalPreferenceRequest request,
             HttpContext http, ServiceDbContext db, ILoggerFactory loggerFactory, CancellationToken ct) =>
@@ -67,7 +68,7 @@ public static class VersionUpdateNotificationEndpoints
             loggerFactory.CreateLogger("Dhole.VersionUpdateSettings").LogInformation(
                 "Version update global preference changed by {Actor}; enabled={Enabled}", actor, request.Enabled);
             return Results.Ok(await GetEffectiveAsync(db, actor.Value, ct));
-        });
+        }).RequireScope("dhole.auth.version-update-notifications.global.edit");
         return app;
     }
 

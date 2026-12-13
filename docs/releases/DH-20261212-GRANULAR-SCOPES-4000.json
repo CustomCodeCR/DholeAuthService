@@ -6,7 +6,7 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "status": "draft-pr-128"
     },
     {
@@ -119,7 +119,8 @@
     "Auth administrative profile read retains existing dual policy and impersonation prohibition; owner realtime access, sessions and service consumers need separate coordinated review.",
     "Sessions, impersonation start and administrative profile scopes added. Profile retains legacy users.view AND new profile scope; stop impersonation remains authenticated and session-bound, never requires the impersonated user's administrative grant. Review owner/session routes, service callers, maintenance and default access separately.",
     "Gateway monitoring no longer bypasses explicit scopes by role name; standard SuperUsuario seed grants all active scopes. Verify historic SuperAdmin/SuperUser aliases and monitor notification recipient reconciliation in staging; retain public probes and realtime routes pending review.",
-    "Batch 26: nine technical Auth endpoint permissions are implemented in the opt-in Scoped mode; do not count as fully migrated until CRM, Pricing and Config/Operations callers use distinct credentials, strict mode is enabled in staging and integration tests pass. Owner realtime access still pending."
+    "Batch 26: nine technical Auth endpoint permissions are implemented in the opt-in Scoped mode; do not count as fully migrated until CRM, Pricing and Config/Operations callers use distinct credentials, strict mode is enabled in staging and integration tests pass. Owner realtime access still pending.",
+    "Batch 27: five version-update notification scopes; two personal baseline grants and three restricted SuperUsuario operations. Validate existing/future users, revocation, frontend and realtime before promotion."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [

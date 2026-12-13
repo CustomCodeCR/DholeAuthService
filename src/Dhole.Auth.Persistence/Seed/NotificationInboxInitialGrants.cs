@@ -17,5 +17,7 @@ internal static class NotificationInboxInitialGrants
         "dhole.notifications.hub.unsubscribe-resource",
         "dhole.config.catalog-items.select",
         "dhole.config.catalog-items.realtime-access",
+        "dhole.auth.version-update-notifications.me.view",
+        "dhole.auth.version-update-notifications.me.edit",
     ];
 }

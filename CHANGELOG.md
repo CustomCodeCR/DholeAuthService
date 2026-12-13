@@ -1,3 +1,7 @@
+## [3.2.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate five version-update notification endpoints into individual scopes. Introduce revocable personal grants through the existing one-time baseline migration; retain SuperUsuario checks for administrative operations and keep the existing transactional outbox unchanged.
+
 ## [3.1.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Add nine independent technical endpoint permissions through scoped service credentials. Preserve the shared-key compatibility mode until callers migrate; strict Scoped mode rejects legacy credentials. Do not add technical grants to human roles. Add policy contract tests and migration instructions. Owner realtime and security-event delivery remain unchanged pending end-to-end validation.

@@ -138,5 +138,10 @@ internal static class AuthScopes
             ScopeCatalog.Create("dhole.auth.sessions.revoke-all", "Auth · Revocar sesiones de usuario", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
             ScopeCatalog.Create("dhole.auth.users.impersonate", "Auth · Iniciar impersonación", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
             ScopeCatalog.Create("dhole.auth.users.profile.view", "Auth · Consultar preferencias administrativas", "Autoriza exclusivamente la operación indicada; conserva las demás restricciones de seguridad."),
+            ScopeCatalog.Create("dhole.auth.version-update-notifications.me.view", "Auth · Versiones · Consultar preferencias propias", "Autoriza exclusivamente la operación indicada; conserva las restricciones de propietario o SuperUsuario."),
+            ScopeCatalog.Create("dhole.auth.version-update-notifications.me.edit", "Auth · Versiones · Modificar preferencias propias", "Autoriza exclusivamente la operación indicada; conserva las restricciones de propietario o SuperUsuario."),
+            ScopeCatalog.Create("dhole.auth.version-update-notifications.users.view", "Auth · Versiones · Consultar preferencias de otro usuario", "Autoriza exclusivamente la operación indicada; conserva las restricciones de propietario o SuperUsuario."),
+            ScopeCatalog.Create("dhole.auth.version-update-notifications.users.edit", "Auth · Versiones · Modificar preferencias de otro usuario", "Autoriza exclusivamente la operación indicada; conserva las restricciones de propietario o SuperUsuario."),
+            ScopeCatalog.Create("dhole.auth.version-update-notifications.global.edit", "Auth · Versiones · Modificar configuración global", "Autoriza exclusivamente la operación indicada; conserva las restricciones de propietario o SuperUsuario."),
         ];
 }
