@@ -1,3 +1,7 @@
+## [3.21.2] - 2026-12-13 (candidate batch 62)
+
+- Read the internal team grant mapping by reflection in the unit test without exposing implementation internals.
+
 ## [3.21.1] - 2026-12-13 (candidate batch 62)
 
 - Fix catalog separator reported by Auth CI; retain all 22 grant mappings.

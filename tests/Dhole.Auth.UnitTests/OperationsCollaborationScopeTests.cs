@@ -17,7 +17,8 @@ public sealed class OperationsCollaborationScopeTests
         Assert.IsTrue(grants.Contains(new(user, "dhole.operations.road-documents.edit-draft")));
         Assert.IsFalse(grants.Contains(new(user, "dhole.operations.documents.review")));
         Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
-        var mappings = OperationsTeamScopePolicy.ConfigEndpointGrants;
+        var field = typeof(OperationsTeamScopePolicy).GetField("ConfigEndpointGrants", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
+        var mappings = ((string Source, string Target)[])field.GetValue(null)!;
         foreach (var scope in new[] { "dhole.operations.collaboration.view", "dhole.operations.collaboration.create-note", "dhole.operations.collaboration.create-attachment", "dhole.operations.collaboration.create-instruction", "dhole.operations.collaboration.create-followup", "dhole.operations.collaboration.create-task", "dhole.operations.collaboration.edit-task", "dhole.operations.collaboration.delete-task", "dhole.operations.collaboration.complete-task", "dhole.operations.documents.view", "dhole.operations.documents.create", "dhole.operations.documents.review", "dhole.operations.road-documents.view-reference", "dhole.operations.road-documents.view-draft", "dhole.operations.road-documents.view-preview", "dhole.operations.road-documents.edit-draft", "dhole.operations.road-documents.analyze", "dhole.operations.road-documents.view-manifest", "dhole.operations.documents.create-legacy", "dhole.operations.documents.create-extraction", "dhole.operations.customer-notifications.view", "dhole.operations.customer-notifications.send" })
             Assert.AreEqual(1, mappings.Count(x => x.Target == scope), scope);
     }
