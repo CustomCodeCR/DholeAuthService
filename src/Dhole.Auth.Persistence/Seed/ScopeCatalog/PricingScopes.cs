@@ -261,5 +261,13 @@ internal static class PricingScopes
             ScopeCatalog.Create("dhole.pricing.cabys.search", "Pricing · cabys.search", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
             ScopeCatalog.Create("dhole.pricing.panama-continuation.view-land", "Pricing · panama-continuation.view-land", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
             ScopeCatalog.Create("dhole.pricing.import-rates.create-manual-ocean-freight", "Pricing · import-rates.create-manual-ocean-freight", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rates.edit-comments", "Pricing · rates.edit-comments", "Autoriza la acción indicada y conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rates.assign-idtra", "Pricing · rates.assign-idtra", "Autoriza la acción indicada y conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rates.request-expired-update-approval", "Pricing · rates.request-expired-update-approval", "Autoriza la acción indicada y conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.operations-reviews.claim", "Pricing · operations-reviews.claim", "Autoriza la acción indicada y conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.operations-reviews.heartbeat", "Pricing · operations-reviews.heartbeat", "Autoriza la acción indicada y conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.operations-reviews.release", "Pricing · operations-reviews.release", "Autoriza la acción indicada y conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.operations-reviews.edit-work-status", "Pricing · operations-reviews.edit-work-status", "Autoriza la acción indicada y conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.operations-reviews.publish-saved-revision", "Pricing · operations-reviews.publish-saved-revision", "Autoriza la acción indicada y conserva las restricciones existentes."),
         ];
 }

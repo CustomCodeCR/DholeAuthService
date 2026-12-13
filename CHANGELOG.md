@@ -1,3 +1,7 @@
+## [3.39.0] - 2026-12-13 (candidate batch 83)
+
+- Register eight Pricing action scopes and derive grants only from existing capabilities. Correct exact rate-grant regression expectations from batch 82 and add source tests. CI and coordinated staging pending.
+
 ## [3.38.0] - 2026-12-13 (candidate batch 82)
 
 - Register 13 specialized Pricing scopes, preserving prior alternative grants for CABYS. Extend exact cumulative migration assertions for eight batch 81 and three batch 82 read scopes, retaining revocation and unrelated-role checks. CI and staging pending.
