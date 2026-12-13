@@ -324,5 +324,13 @@ internal static class PricingScopes
             ScopeCatalog.Create("dhole.pricing.config.view-catalog", "Pricing · Consultar catálogo de Pricing", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
             ScopeCatalog.Create("dhole.pricing.config.view-health", "Pricing · Consultar estado de configuración de Pricing", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
             ScopeCatalog.Create("dhole.pricing.seller-visibility.view-rate-options", "Pricing · Consultar opciones de ejecutivos comerciales", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
+            ScopeCatalog.Create("dhole.pricing.rates.edit-status", "Pricing · Cambiar estado de cotización", "Autoriza exclusivamente la acción indicada; conserva las restricciones comerciales y de identidad existentes."),
+            ScopeCatalog.Create("dhole.pricing.lcl.view-rate-sources", "Pricing · Consultar fuentes tarifarias LCL", "Autoriza exclusivamente la acción indicada; conserva las restricciones comerciales y de identidad existentes."),
+            ScopeCatalog.Create("dhole.pricing.lcl.create-own-consolidation", "Pricing · Crear fuente LCL propia", "Autoriza exclusivamente la acción indicada; conserva las restricciones comerciales y de identidad existentes."),
+            ScopeCatalog.Create("dhole.pricing.lcl.create-coloader-rate", "Pricing · Crear tarifa coloader", "Autoriza exclusivamente la acción indicada; conserva las restricciones comerciales y de identidad existentes."),
+            ScopeCatalog.Create("dhole.pricing.lcl.approve-coloader-rate", "Pricing · Aprobar tarifa coloader", "Autoriza exclusivamente la acción indicada; conserva las restricciones comerciales y de identidad existentes."),
+            ScopeCatalog.Create("dhole.pricing.rates.view-expired-update-approval", "Pricing · Consultar aprobación de cotización vencida", "Autoriza exclusivamente la acción indicada; conserva las restricciones comerciales y de identidad existentes."),
+            ScopeCatalog.Create("dhole.pricing.expired-rate-updates.view-pending", "Pricing · Consultar aprobaciones pendientes", "Autoriza exclusivamente la acción indicada; conserva las restricciones comerciales y de identidad existentes."),
+            ScopeCatalog.Create("dhole.pricing.expired-rate-updates.decide", "Pricing · Resolver aprobación de cotización vencida", "Autoriza exclusivamente la acción indicada; conserva las restricciones comerciales y de identidad existentes."),
         ];
 }

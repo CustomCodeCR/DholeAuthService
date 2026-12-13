@@ -32,5 +32,6 @@ internal static class NotificationInboxInitialGrants
         "dhole.pricing.config.view-catalog",
         "dhole.pricing.config.view-health",
         "dhole.pricing.seller-visibility.view-rate-options",
+        "dhole.pricing.rates.view-expired-update-approval",
     ];
 }

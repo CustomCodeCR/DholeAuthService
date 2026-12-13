@@ -1,3 +1,7 @@
+## [3.45.0] - 2026-12-13 (candidate batch 89)
+
+- Register eight independent Pricing scopes. Migrate conditional status and LCL read/create grants from explicit legacy sources; preserve revocable authenticated approval-history access and require explicit sensitive approval assignments. CI and staging pending.
+
 ## [3.44.0] - 2026-12-13 (candidate batch 88)
 
 - Add seven independent Pricing dashboard and auxiliary endpoint scopes. Preserve exact legacy dashboard role/direct grants and aliases at introduction; five previously authenticated-only read/calculation grants remain explicitly revocable. CI and staging pending.
