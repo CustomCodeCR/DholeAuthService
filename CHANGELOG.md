@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register ten canonical supplier/finance/evaluation/contract scopes; migrate equivalent prior role and direct assignments once. Preserve read and replace as distinct bank permissions; no ordinary supplier role gains bank access.
+
 - Register six supplier followup/route scopes; copy equivalent prior read/update role and direct grants once, retaining old grants for untouched consumers. Keep append-only history and no unrelated grants.
 
 - Register four specialized SRM Config scopes and migrate equivalent prior supplier read/create role and direct grants once; no bank, route, or unrelated administration grants.

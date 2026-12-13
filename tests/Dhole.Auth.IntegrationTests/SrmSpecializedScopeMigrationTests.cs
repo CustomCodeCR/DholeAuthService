@@ -61,12 +61,12 @@ public sealed class SrmSpecializedScopeMigrationTests
             {
                 var grants = db.RoleScopes.Join(db.Scopes, g => g.ScopeId, s => s.Id, (g,s) => new { g.RoleId, s.Code });
                 var audit = await grants.Where(x => x.RoleId == auditorId).Select(x => x.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "srm.supplier.read", "dhole.config.srm.supplier-types.view", "dhole.config.srm.legacy-partners.view", "dhole.config.srm.hacienda.lookup", "dhole.config.srm.supplier-followups.view", "dhole.config.srm.supplier-routes.view" }, audit);
+                CollectionAssert.AreEquivalent(new[] { "srm.supplier.read", "dhole.config.srm.supplier-types.view", "dhole.config.srm.legacy-partners.view", "dhole.config.srm.hacienda.lookup", "dhole.config.srm.supplier-followups.view", "dhole.config.srm.supplier-routes.view", "dhole.config.srm.suppliers.view" }, audit);
                 var seller = await grants.Where(x => x.RoleId == pricingId).Select(x => x.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "srm.supplier.create", "dhole.config.srm.legacy-partners.import" }, seller);
+                CollectionAssert.AreEquivalent(new[] { "srm.supplier.create", "dhole.config.srm.legacy-partners.import", "dhole.config.srm.suppliers.create" }, seller);
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == userId select scope.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "srm.supplier.read", "dhole.config.srm.supplier-types.view", "dhole.config.srm.legacy-partners.view", "dhole.config.srm.hacienda.lookup", "dhole.config.srm.supplier-followups.view", "dhole.config.srm.supplier-routes.view", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource", "dhole.config.catalog-items.select", "dhole.config.catalog-items.realtime-access" }, direct);
+                CollectionAssert.AreEquivalent(new[] { "srm.supplier.read", "dhole.config.srm.supplier-types.view", "dhole.config.srm.legacy-partners.view", "dhole.config.srm.hacienda.lookup", "dhole.config.srm.supplier-followups.view", "dhole.config.srm.supplier-routes.view", "dhole.config.srm.suppliers.view", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource", "dhole.config.catalog-items.select", "dhole.config.catalog-items.realtime-access" }, direct);
                 Assert.IsTrue(cache.Removed.Contains(userId));
                 var target = await db.Scopes.SingleAsync(x => x.Code == "dhole.config.srm.legacy-partners.import");
                 await db.RoleScopes.Where(x => x.RoleId == pricingId && x.ScopeId == target.Id).ExecuteDeleteAsync();
@@ -76,7 +76,7 @@ public sealed class SrmSpecializedScopeMigrationTests
             {
                 var target = await db.Scopes.SingleAsync(x => x.Code == "dhole.config.srm.legacy-partners.import");
                 Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == pricingId && x.ScopeId == target.Id));
-                Assert.AreEqual(1, await db.RoleScopes.CountAsync(x => x.RoleId == pricingId));
+                Assert.AreEqual(2, await db.RoleScopes.CountAsync(x => x.RoleId == pricingId));
             }
         }
         finally
