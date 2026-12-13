@@ -2,6 +2,8 @@ namespace Dhole.Auth.Api.Authorization;
 
 internal static class GranularIdentityScopeNames
 {
+    public const string SystemAccessView = "dhole.auth.system-access.view";
+    public const string OwnPasswordEdit = "dhole.auth.account.password.edit";
     public const string ProfileMeView = "dhole.auth.profile.view";
     public const string ProfilePreferencesEdit = "dhole.auth.profile.preferences.edit";
     public const string ProfileImagesView = "dhole.auth.profile.images.view";

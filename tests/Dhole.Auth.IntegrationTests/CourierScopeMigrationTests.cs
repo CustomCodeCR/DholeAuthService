@@ -71,7 +71,7 @@ public sealed class CourierScopeMigrationTests
                     "dhole.content.signatures.view", "dhole.content.signatures.view-detail", "dhole.content.signatures.subscribe" }, roleCodes);
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == userId select scope.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "galago.courier.lockers.create", "galago.courier.lockers.lookup-taxpayer", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource", "dhole.config.catalog-items.select", "dhole.config.catalog-items.realtime-access", "dhole.auth.version-update-notifications.me.view", "dhole.auth.version-update-notifications.me.edit", "dhole.auth.users.realtime-access", "dhole.auth.profile.view", "dhole.auth.profile.preferences.edit", "dhole.auth.profile.images.view", "dhole.auth.profile.images.edit", "dhole.auth.profile.images.delete" }, direct);
+                CollectionAssert.AreEquivalent(new[] { "galago.courier.lockers.create", "galago.courier.lockers.lookup-taxpayer", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource", "dhole.config.catalog-items.select", "dhole.config.catalog-items.realtime-access", "dhole.auth.version-update-notifications.me.view", "dhole.auth.version-update-notifications.me.edit", "dhole.auth.users.realtime-access", "dhole.auth.profile.view", "dhole.auth.profile.preferences.edit", "dhole.auth.profile.images.view", "dhole.auth.profile.images.edit", "dhole.auth.profile.images.delete", "dhole.auth.system-access.view", "dhole.auth.account.password.edit" }, direct);
                 var otherRoleCodes = await (from grant in db.RoleScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.RoleId == otherRoleId select scope.Code).ToArrayAsync();
                 CollectionAssert.AreEquivalent(new[] { "content.signatures.view", "dhole.content.signatures.view",
@@ -88,7 +88,7 @@ public sealed class CourierScopeMigrationTests
                 var pdfId = await db.Scopes.Where(x => x.Code == "galago.courier.lockers.download-pdf").Select(x => x.Id).SingleAsync();
                 Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == roleId && x.ScopeId == pdfId));
                 Assert.AreEqual(7, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
-                Assert.AreEqual(21, await db.UserScopes.CountAsync(x => x.UserId == userId));
+                Assert.AreEqual(23, await db.UserScopes.CountAsync(x => x.UserId == userId));
             }
         }
         finally

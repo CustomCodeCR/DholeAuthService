@@ -64,7 +64,7 @@ public static class AuthEndpoints
             var activeSession = await db.Sessions.AsNoTracking().AnyAsync(
                 s => s.Id == sessionId && s.UserId == userId && !s.IsRevoked && s.ExpiresAt > now, ct);
             return activeSession ? Results.NoContent() : Results.Unauthorized();
-        }).RequireAuthorization();
+        }).RequireAuthorization().RequireScope(GranularIdentityScopeNames.SystemAccessView);
 
         group.MapPost(
             "/change-password",
@@ -72,14 +72,33 @@ public static class AuthEndpoints
                 ChangeOwnPasswordRequest request,
                 ICommandDispatcher dispatcher,
                 HttpContext httpContext,
+                ServiceDbContext db,
+                Microsoft.AspNetCore.Authorization.IAuthorizationService authorization,
                 CancellationToken cancellationToken
             ) =>
             {
                 var currentUserId = httpContext.GetCurrentUserId();
-                if (currentUserId is null)
-                {
+                var sessionId = httpContext.GetCurrentSessionId();
+                if (currentUserId is null || sessionId is null)
                     return Results.Unauthorized();
-                }
+                if (httpContext.IsImpersonating()) return Results.Forbid();
+
+                var account = await db.Users.AsNoTracking()
+                    .Where(u => u.Id == currentUserId && u.IsActive && !u.IsLocked && !u.IsDeleted)
+                    .Select(u => new { u.MustChangePassword })
+                    .SingleOrDefaultAsync(cancellationToken);
+                if (account is null) return Results.Forbid();
+                var now = DateTime.UtcNow;
+                if (!await db.Sessions.AsNoTracking().AnyAsync(s =>
+                    s.Id == sessionId && s.UserId == currentUserId && !s.IsRevoked && s.ExpiresAt > now,
+                    cancellationToken)) return Results.Unauthorized();
+
+                // A server-verified mandatory password change is a recovery capability,
+                // not an administrative grant. Never trust a client flag for this exception.
+                var allowed = await authorization.AuthorizeAsync(httpContext.User, null,
+                    $"Scope:{GranularIdentityScopeNames.OwnPasswordEdit}");
+                if (!CanChangeOwnPassword(account.MustChangePassword, allowed.Succeeded))
+                    return Results.Forbid();
 
                 var result = await dispatcher.DispatchAsync(
                     new ChangeUserPasswordCommand(
@@ -196,6 +215,8 @@ public static class AuthEndpoints
 
         return app;
     }
+
+    public static bool CanChangeOwnPassword(bool mandatoryChange, bool hasScope) => mandatoryChange || hasScope;
 
     private sealed record LoginRequest(string Email, string Password, string? System = null);
 

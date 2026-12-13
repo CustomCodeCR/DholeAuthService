@@ -6,7 +6,7 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.6.0",
+      "version": "3.7.0",
       "status": "draft-pr-128"
     },
     {
@@ -124,7 +124,8 @@
     "Batch 28: three independent Operations directory endpoint scopes; audit actor grant follows existing team audit responsibility. Verify frontend callers, roles and team projection in staging.",
     "Batch 29: three independent database maintenance scopes. Supersedes batch 24 audit; scope selector already granular. Preserve SuperUsuario restrictions. Validate denial cases and recovery only on disposable staging databases; no destructive production calls.",
     "Batch 30: one realtime-access endpoint plus a separate cross-user/impersonation ACL scope. Preserve dedicated security event delivery; verify permission refresh, reconnect and revocation across consumers in staging.",
-    "Batch 31: five owner-profile endpoint scopes; validate existing and future user baseline grants, independent revocation, all clients and cross-session synchronization before promotion."
+    "Batch 31: five owner-profile endpoint scopes; validate existing and future user baseline grants, independent revocation, all clients and cross-session synchronization before promotion.",
+    "Batch 32: two account endpoint scopes. System access permission affects Gateway requests; seed Auth before enforcement and validate all systems. Mandatory password change is a server-verified recovery exception; login, refresh and session-bound impersonation exit remain security paths, not counted as granular RBAC. Verify revocation and session checks."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -820,6 +821,21 @@
       "endpoint": "DELETE /api/auth/profile/me/images/{kind}",
       "previousScope": null,
       "initialGrant": "revocable direct baseline; owner and impersonation ACL retained"
+    },
+    {
+      "scope": "dhole.auth.system-access.view",
+      "action": "Validar acceso al sistema",
+      "endpoint": "GET /api/auth/system-access/{system}",
+      "previousScope": null,
+      "initialGrant": "revocable direct baseline"
+    },
+    {
+      "scope": "dhole.auth.account.password.edit",
+      "action": "Cambiar contraseña propia",
+      "endpoint": "POST /api/auth/change-password",
+      "previousScope": null,
+      "initialGrant": "revocable direct baseline",
+      "exception": "server-verified mandatory password change in active own session"
     }
   ]
 }

@@ -1,3 +1,7 @@
+## [3.7.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Scope system-access checks and ordinary own-password changes independently. Preserve the mandatory password recovery path only for a server-verified active account/session and prohibit password mutation during impersonation. Keep login, refresh and session-bound impersonation exit independent of revocable business grants. Backfill two revocable baseline grants once.
+
 ## [3.6.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Separate five owner profile endpoints into independent read, preference edit, image read, image upload and image delete scopes. Preserve owner, active-account, impersonation, image validation and transactional outbox boundaries. Backfill revocable baseline grants once. Correct batch 30 test expectations for initial grants.

@@ -114,6 +114,8 @@ internal static class AuthScopes
             ScopeCatalog.Create("dhole.auth.profile.images.view", "Auth · Perfil · Consultar imágenes propias", "Autoriza únicamente esta operación del propietario; conserva la prohibición de impersonación."),
             ScopeCatalog.Create("dhole.auth.profile.images.edit", "Auth · Perfil · Actualizar imágenes propias", "Autoriza únicamente esta operación del propietario; conserva la prohibición de impersonación."),
             ScopeCatalog.Create("dhole.auth.profile.images.delete", "Auth · Perfil · Eliminar imágenes propias", "Autoriza únicamente esta operación del propietario; conserva la prohibición de impersonación."),
+            ScopeCatalog.Create("dhole.auth.system-access.view", "Auth · Cuenta · Validar acceso al sistema", "Autoriza la operación de cuenta propia; conserva las comprobaciones de sesión y seguridad."),
+            ScopeCatalog.Create("dhole.auth.account.password.edit", "Auth · Cuenta · Cambiar contraseña propia", "Autoriza la operación de cuenta propia; conserva las comprobaciones de sesión y seguridad."),
             ScopeCatalog.Create("dhole.auth.users.view", "Auth · Listar usuarios", "Autoriza exclusivamente la operación administrativa indicada."),
             ScopeCatalog.Create("dhole.auth.users.roles.view", "Auth · Consultar roles asignados", "Autoriza exclusivamente la operación administrativa indicada."),
             ScopeCatalog.Create("dhole.auth.users.scopes.view", "Auth · Consultar scopes directos", "Autoriza exclusivamente la operación administrativa indicada."),

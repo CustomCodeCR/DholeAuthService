@@ -25,5 +25,7 @@ internal static class NotificationInboxInitialGrants
         "dhole.auth.profile.images.view",
         "dhole.auth.profile.images.edit",
         "dhole.auth.profile.images.delete",
+        "dhole.auth.system-access.view",
+        "dhole.auth.account.password.edit",
     ];
 }
