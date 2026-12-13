@@ -146,5 +146,8 @@ internal static class AuthScopes
             ScopeCatalog.Create("dhole.auth.operations-directory.view", "Auth · Operations · Consultar directorio operativo", "Autoriza exclusivamente la consulta indicada; conserva filtros de elegibilidad y visibilidad de datos."),
             ScopeCatalog.Create("dhole.auth.operations-audit-actors.view", "Auth · Operations · Consultar actores de auditoría", "Autoriza exclusivamente la consulta indicada; conserva filtros de elegibilidad y visibilidad de datos."),
             ScopeCatalog.Create("dhole.auth.operations-eligibility.view", "Auth · Operations · Consultar elegibilidad de usuario", "Autoriza exclusivamente la consulta indicada; conserva filtros de elegibilidad y visibilidad de datos."),
+            ScopeCatalog.Create("dhole.auth.database-maintenance.catalog.view", "Auth · Mantenimiento · Consultar catálogo de bases", "Autoriza exclusivamente esta operación; conserva la exigencia de SuperUsuario y las protecciones existentes."),
+            ScopeCatalog.Create("dhole.auth.database-maintenance.truncate", "Auth · Mantenimiento · Truncar datos", "Autoriza exclusivamente esta operación; conserva la exigencia de SuperUsuario y las protecciones existentes."),
+            ScopeCatalog.Create("dhole.auth.database-maintenance.reseed-environment", "Auth · Mantenimiento · Regenerar datos del ambiente", "Autoriza exclusivamente esta operación; conserva la exigencia de SuperUsuario y las protecciones existentes."),
         ];
 }

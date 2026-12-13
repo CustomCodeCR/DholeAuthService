@@ -16,7 +16,7 @@ public static class EnvironmentRecoveryEndpoints
         app.MapPost("/api/auth/database-maintenance/reseed-environment", ReseedEnvironmentAsync)
             .WithTags("Database maintenance")
             .RequireAuthorization()
-            .RequireScope(AuthConstants.Scopes.DatabaseMaintenanceManage);
+            .RequireScope("dhole.auth.database-maintenance.reseed-environment");
 
         return app;
     }

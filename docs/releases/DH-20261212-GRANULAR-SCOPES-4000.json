@@ -6,7 +6,7 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.3.0",
+      "version": "3.4.0",
       "status": "draft-pr-128"
     },
     {
@@ -121,7 +121,8 @@
     "Gateway monitoring no longer bypasses explicit scopes by role name; standard SuperUsuario seed grants all active scopes. Verify historic SuperAdmin/SuperUser aliases and monitor notification recipient reconciliation in staging; retain public probes and realtime routes pending review.",
     "Batch 26: nine technical Auth endpoint permissions are implemented in the opt-in Scoped mode; do not count as fully migrated until CRM, Pricing and Config/Operations callers use distinct credentials, strict mode is enabled in staging and integration tests pass. Owner realtime access still pending.",
     "Batch 27: five version-update notification scopes; two personal baseline grants and three restricted SuperUsuario operations. Validate existing/future users, revocation, frontend and realtime before promotion.",
-    "Batch 28: three independent Operations directory endpoint scopes; audit actor grant follows existing team audit responsibility. Verify frontend callers, roles and team projection in staging."
+    "Batch 28: three independent Operations directory endpoint scopes; audit actor grant follows existing team audit responsibility. Verify frontend callers, roles and team projection in staging.",
+    "Batch 29: three independent database maintenance scopes. Supersedes batch 24 audit; scope selector already granular. Preserve SuperUsuario restrictions. Validate denial cases and recovery only on disposable staging databases; no destructive production calls."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [

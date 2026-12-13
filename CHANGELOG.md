@@ -1,3 +1,7 @@
+## [3.4.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate database catalog, truncate and environment reseed authorization into three scopes. Migrate equivalent legacy role/direct grants once and preserve the system SuperUsuario checks, confirmation and existing maintenance safeguards. No maintenance operation is executed by this change.
+
 ## [3.3.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Separate three Operations directory, audit-actor and eligibility endpoints. Migrate equivalent role and direct grants once; preserve audit-derived team grants in the authoritative team projection, never as direct grants. Keep internal technical eligibility and all response filters unchanged.
