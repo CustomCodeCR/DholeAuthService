@@ -173,5 +173,15 @@ internal static class PricingScopes
             ScopeCatalog.Create("dhole.pricing.quotation-reports.export-basic", "Pricing · Exportar reporte básico", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
             ScopeCatalog.Create("dhole.pricing.quotation-reports.view-commercial", "Pricing · Consultar reporte comercial", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
             ScopeCatalog.Create("dhole.pricing.quotation-reports.export-commercial", "Pricing · Exportar reporte comercial", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.costs.export", "Pricing · Exportar costos", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.costs.view-detail", "Pricing · Consultar detalle de costo", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.costs.view-route-ports", "Pricing · Consultar puertos asociados", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.costs.edit-route-ports", "Pricing · Modificar puertos asociados", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.costs.view-payees", "Pricing · Consultar beneficiarios", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.costs.view-payee", "Pricing · Consultar beneficiario", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.costs.edit-payee", "Pricing · Modificar beneficiario", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.logistics-news.create", "Pricing · Crear noticia logística", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.logistics-news.reprocess", "Pricing · Reprocesar noticia logística", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.logistics-news.set-active", "Pricing · Cambiar estado de noticia logística", "Autoriza exclusivamente la acción indicada."),
         ];
 }

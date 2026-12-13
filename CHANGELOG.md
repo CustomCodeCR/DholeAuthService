@@ -1,3 +1,7 @@
+## [3.34.0] - 2026-12-13 (candidate batch 78)
+
+- Register ten specialized Pricing cost and logistics-news scopes, backfill only their prior role/direct grants on introduction, and test source isolation. No workspace grant expansion; CI and staging pending.
+
 ## [3.33.1] - 2026-12-13 (batch 77 CI correction)
 
 - Correct two cumulative migration integration test expectations to include exactly the two read-only Pricing comparison scopes introduced in batch 72 from pricing.rate.view. Preserve exact set checks, role separation, and revocation/idempotence assertions; no runtime grant changes.
