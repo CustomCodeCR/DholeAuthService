@@ -1,3 +1,7 @@
+## [3.35.0] - 2026-12-13 (candidate batch 79)
+
+- Register 28 Pricing catalog and FTL tariff scopes and migrate existing grants from the exact prior permission; add isolated-source catalog regression tests. No new workspace write grants; CI and staging pending.
+
 ## [3.34.0] - 2026-12-13 (candidate batch 78)
 
 - Register ten specialized Pricing cost and logistics-news scopes, backfill only their prior role/direct grants on introduction, and test source isolation. No workspace grant expansion; CI and staging pending.
