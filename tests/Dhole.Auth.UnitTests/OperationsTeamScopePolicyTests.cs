@@ -8,6 +8,22 @@ namespace Dhole.Auth.UnitTests;
 public sealed class OperationsTeamScopePolicyTests
 {
     [TestMethod]
+    public void RoadSupplierCoverageFollowsOriginMembershipOnly()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        var origin = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", false);
+        var supervisor = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", true, "ORIGIN_SUPERVISOR");
+        var docs = new OperationsTeamScopePolicy.Membership(user, "DOCUMENTACION", false);
+        var target = OperationsTeamScopePolicy.RoadSupplierCoverageScope;
+        Assert.IsTrue(OperationsTeamScopePolicy.Resolve([origin, docs], eligible).Contains(new(user, target)));
+        Assert.IsTrue(OperationsTeamScopePolicy.Resolve([supervisor], eligible).Contains(new(user, target)));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([docs], eligible).Contains(new(user, target)));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([origin], new HashSet<Guid>()));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([origin], eligible).Any(g => g.ScopeCode.StartsWith("dhole.config.srm.") && g.ScopeCode != target));
+    }
+
+    [TestMethod]
     public void MembershipUnionAndRemovalDoNotConferAdministrativeScopes()
     {
         var user = Guid.NewGuid();

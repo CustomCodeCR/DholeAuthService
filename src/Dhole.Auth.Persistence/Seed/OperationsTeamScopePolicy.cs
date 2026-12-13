@@ -4,6 +4,8 @@ namespace Dhole.Auth.Persistence.Seed;
 /// are validated independently of the caller's supplied scope claims.</summary>
 public static class OperationsTeamScopePolicy
 {
+    public const string RoadSupplierCoverageScope = "dhole.config.srm.operations-road-supplier-coverage.view";
+
     public static bool Supports(string department) =>
         department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "DESTINO_CR" or "INVENTARIOS" or "FINANZAS";
 
@@ -42,12 +44,12 @@ public static class OperationsTeamScopePolicy
         if (roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD")
             return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read", .. (roleCode == "OPERATIONS_HEAD" ? new[] { OperationsScopes.ConsolidationItineraryManage, "operations.closure.operational.approve", "operations.itinerary.configure", "operations.transit.read" } : Array.Empty<string>())];
         if (roleCode == "ORIGIN_SUPERVISOR")
-            return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read"];
+            return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.origin.read", RoadSupplierCoverageScope, "operations.origin.read-all", "operations.realtime.read"];
         string[] scopes = department switch
         {
             "APERTURAS" => ["operations.case.read", "operations.case.create", "operations.case.update",
                 "operations.aperture.update", "operations.aperture.validation.review", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read"],
-            "COORDINACION_ORIGEN" => ["operations.case.read", "operations.origin.read", "operations.origin.update",
+            "COORDINACION_ORIGEN" => ["operations.case.read", "operations.origin.read", RoadSupplierCoverageScope, "operations.origin.update",
                 "operations.origin.departure.confirm", "operations.internal-note.read",
                 "operations.internal-note.create", "operations.document.manage", "operations.realtime.read"],
             "DOCUMENTACION" => ["operations.case.read", "operations.document.manage", "operations.realtime.read"],

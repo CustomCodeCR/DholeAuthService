@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register three cross-module supplier queries. Migrate prior Pricing and origin role/direct grants once; backfill the authoritative origin team projection under the same advisory lock, invalidate affected users and keep future membership reconciliation authoritative.
+
 - Register ten canonical supplier/finance/evaluation/contract scopes; migrate equivalent prior role and direct assignments once. Preserve read and replace as distinct bank permissions; no ordinary supplier role gains bank access.
 
 - Register six supplier followup/route scopes; copy equivalent prior read/update role and direct grants once, retaining old grants for untouched consumers. Keep append-only history and no unrelated grants.

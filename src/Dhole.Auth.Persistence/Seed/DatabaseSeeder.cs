@@ -185,6 +185,8 @@ public sealed class DatabaseSeeder(
             // A later seed must never restore an explicitly revoked permission.
             var introduced = definitions.Keys.Where(code => !existingCodes.Contains(code)).ToHashSet(StringComparer.OrdinalIgnoreCase);
             await MigrateGranularGrantsAsync(GranularScopeGrantMigration.ExistingGrants, introduced, attemptUserIds, cancellationToken);
+            if (introduced.Contains(OperationsTeamScopePolicy.RoadSupplierCoverageScope))
+                await BackfillRoadSupplierTeamGrantsAsync(attemptUserIds, cancellationToken);
             // Backfill only newly introduced authenticated baseline scopes. Never restore a revoked grant.
             var baselineIntroduced = NotificationInboxInitialGrants.Codes.Where(introduced.Contains).ToArray();
             if (baselineIntroduced.Length > 0)
@@ -256,6 +258,27 @@ public sealed class DatabaseSeeder(
         foreach (var userId in affectedUserIds)
         {
             await permissionCache.RemoveAsync(userId, cancellationToken);
+        }
+    }
+
+    // Preserve existing team-derived grants as team grants, never direct user grants.
+    // EnsureCreated test databases omit the SQL-only projection table; migrated DBs have it.
+    private async Task BackfillRoadSupplierTeamGrantsAsync(HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        var exists = await dbContext.Database.SqlQueryRaw<bool>(
+            """SELECT to_regclass('auth."OperationsTeamScopeGrants"') IS NOT NULL AS "Value" """).SingleAsync(ct);
+        if (!exists) return;
+        // Same transaction lock as the authoritative membership snapshot endpoint.
+        await dbContext.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(839162097425);", ct);
+        var users = await dbContext.Database.SqlQueryRaw<Guid>(
+            """SELECT "UserId" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "ScopeCode" = 'operations.origin.read'""").ToListAsync(ct);
+        foreach (var userId in users)
+        {
+            await dbContext.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO auth."OperationsTeamScopeGrants" ("UserId", "ScopeCode")
+                VALUES ({userId}, {OperationsTeamScopePolicy.RoadSupplierCoverageScope}) ON CONFLICT DO NOTHING
+                """, ct);
+            affectedUsers.Add(userId);
         }
     }
 
