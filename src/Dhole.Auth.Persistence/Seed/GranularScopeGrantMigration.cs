@@ -6,6 +6,13 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
+            ["pricing.market-benchmark.calculate"] = ["dhole.pricing.market-benchmark.calculate", "dhole.pricing.market-benchmark.view-coverage"],
+            ["pricing.market-benchmark.view"] = ["dhole.pricing.market-benchmark.view"],
+            ["pricing.auto-pricing.calculate"] = ["dhole.pricing.auto-pricing.calculate", "dhole.pricing.auto-pricing.recalculate"],
+            ["pricing.auto-pricing.view"] = ["dhole.pricing.auto-pricing.view"],
+            ["pricing.auto-pricing.apply"] = ["dhole.pricing.auto-pricing.apply"],
+            ["pricing.auto-pricing.override"] = ["dhole.pricing.auto-pricing.override"],
+            ["pricing.auto-pricing.approve"] = ["dhole.pricing.auto-pricing.approve"],
             ["pricing.rate.report.export"] = ["dhole.pricing.quotation-reports.export-commercial"],
             ["pricing.seller.assignment.manage"] = ["dhole.pricing.seller-visibility.view-assignment-options", "dhole.pricing.seller-visibility.view-assignments", "dhole.pricing.seller-visibility.edit-assignments"],
             ["pricing.rate-request.report.view-all"] = ["dhole.pricing.rate-requests.view-report", "dhole.pricing.rate-requests.export-report", "dhole.pricing.rate-requests.view-operational-report"],

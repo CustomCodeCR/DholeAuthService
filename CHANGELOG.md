@@ -1,3 +1,7 @@
+## [3.30.0] - 2026-12-13 (candidate batch 71)
+
+- Register nine exact Market Benchmark and Auto Pricing scopes and introduce grants from existing roles and direct assignments. CI and staging pending.
+
 ## [3.29.0] - 2026-12-13 (candidate batch 70)
 
 - Register three independent general file and marketing upload scopes, migrate old create/download grants on introduction only. Technical DataExtraction credentials are intentionally not human scopes. CI and staging pending.
