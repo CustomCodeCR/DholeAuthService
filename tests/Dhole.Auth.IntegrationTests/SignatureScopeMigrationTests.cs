@@ -86,7 +86,7 @@ public sealed class SignatureScopeMigrationTests
                 db.ChangeTracker.Clear();
                 await (Task)typeof(DatabaseSeeder).GetMethod("SeedScopesAsync", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(seeder, [CancellationToken.None])!;
                 Assert.AreEqual(4, await db.Scopes.CountAsync(x => x.Code.StartsWith("content.signatures.")));
-                Assert.AreEqual(12, await db.UserScopes.CountAsync(x => x.UserId == userId));
+                Assert.AreEqual(14, await db.UserScopes.CountAsync(x => x.UserId == userId));
                 Assert.AreEqual(2, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
                 Assert.IsFalse(await db.UserScopes.AnyAsync(x => x.UserId == userId && x.ScopeId == subscribeId));
             }

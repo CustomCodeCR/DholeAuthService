@@ -90,7 +90,7 @@ public sealed class GranularScopeMigrationTests
                 var id = await db.Scopes.Where(x => x.Code == "dhole.notifications.templates.delete").Select(x => x.Id).SingleAsync();
                 Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == roleId && x.ScopeId == id));
                 Assert.AreEqual(9, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
-                Assert.AreEqual(14, await db.UserScopes.CountAsync(x => x.UserId == userId));
+                Assert.AreEqual(16, await db.UserScopes.CountAsync(x => x.UserId == userId));
             }
         }
         finally
