@@ -1,3 +1,7 @@
+## [3.1.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Add nine independent technical endpoint permissions through scoped service credentials. Preserve the shared-key compatibility mode until callers migrate; strict Scoped mode rejects legacy credentials. Do not add technical grants to human roles. Add policy contract tests and migration instructions. Owner realtime and security-event delivery remain unchanged pending end-to-end validation.
+
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Register three Operations Config endpoint scopes and migrate equivalent legacy role/direct grants once. Generalize existing team-projection backfill and authoritative membership policy for the three additional actions, preserving the original source responsibilities.

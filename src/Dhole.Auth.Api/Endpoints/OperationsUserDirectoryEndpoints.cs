@@ -74,8 +74,8 @@ public static class OperationsUserDirectoryEndpoints
             Guid userId, HttpRequest request, IConfiguration configuration,
             ServiceDbContext db, IEffectivePermissionService permissions, CancellationToken ct) =>
         {
-            if (!InternalCrmUserEndpoints.Authorized(request, configuration))
-                return Results.Unauthorized();
+            if (InternalServiceAuthorization.Reject(request, configuration, InternalServiceAuthorization.OperationsEligibilityView) is { } denied)
+                return denied;
             return await EligibilityAsync(userId, db, permissions, ct, includeEmail: true);
         }).AllowAnonymous().WithTags("Internal");
         return app;

@@ -1,5 +1,4 @@
-using System.Security.Cryptography;
-using System.Text;
+using Dhole.Auth.Api.Authorization;
 using Dhole.Auth.Application.Abstractions.Permissions;
 using Dhole.Auth.Persistence.DbContexts;
 using Dhole.Auth.Domain.Users.Enums;
@@ -32,9 +31,14 @@ public static class InternalCrmUserEndpoints
         Guid userId, HttpRequest request, IConfiguration configuration,
         ServiceDbContext db, IEffectivePermissionService permissions, CancellationToken ct)
     {
-        if (!Authorized(request, configuration))
-            return Results.Unauthorized();
+        if (InternalServiceAuthorization.Reject(request, configuration, InternalServiceAuthorization.CrmUserView) is { } denied)
+            return denied;
+        return await GetCrmUserCoreAsync(userId, db, permissions, ct);
+    }
 
+    private static async Task<IResult> GetCrmUserCoreAsync(
+        Guid userId, ServiceDbContext db, IEffectivePermissionService permissions, CancellationToken ct)
+    {
         var user = await db.Users.AsNoTracking()
             .Where(u => u.Id == userId && !u.IsDeleted && u.IsActive && !u.IsLocked)
             .Select(u => new { u.Id, u.Email, u.DisplayName })
@@ -67,8 +71,8 @@ public static class InternalCrmUserEndpoints
         string username, HttpRequest request, IConfiguration configuration,
         ServiceDbContext db, IEffectivePermissionService permissions, CancellationToken ct)
     {
-        if (!Authorized(request, configuration))
-            return Results.Unauthorized();
+        if (InternalServiceAuthorization.Reject(request, configuration, InternalServiceAuthorization.CrmUserByUsernameView) is { } denied)
+            return denied;
         if (string.IsNullOrWhiteSpace(username) || username.Length > 80)
             return Results.NotFound();
 
@@ -79,7 +83,7 @@ public static class InternalCrmUserEndpoints
             .Select(u => (Guid?)u.Id)
             .SingleOrDefaultAsync(ct);
         return userId.HasValue
-            ? await GetCrmUserAsync(userId.Value, request, configuration, db, permissions, ct)
+            ? await GetCrmUserCoreAsync(userId.Value, db, permissions, ct)
             : Results.NotFound();
     }
 
@@ -89,7 +93,7 @@ public static class InternalCrmUserEndpoints
         HttpRequest request,IConfiguration configuration,ServiceDbContext db,
         int? page,int? pageSize,string? search,CancellationToken ct)
     {
-        if(!Authorized(request,configuration))return Results.Unauthorized();
+        if (InternalServiceAuthorization.Reject(request, configuration, InternalServiceAuthorization.CrmDirectoryView) is { } denied) return denied;
         if(search?.Length>100)return Results.BadRequest(new{error="Search too long"});
         var agendaScopes = new[] { "crm.activity.read", "crm.activity.read-all", "crm.followup.manage" };
         var query=db.Users.AsNoTracking()
@@ -129,18 +133,4 @@ public static class InternalCrmUserEndpoints
         return Results.Ok(new{total,page=n,pageSize=size,items=users});
     }
 
-    internal static bool Authorized(HttpRequest req, IConfiguration configuration)
-    {
-        var header = configuration["InternalServices:HeaderName"]?.Trim();
-        if (string.IsNullOrEmpty(header)) header = "X-Dhole-Service-Key";
-        var expected = configuration["InternalServices:ServiceKey"]?.Trim();
-        var supplied = req.Headers[header].FirstOrDefault()?.Trim();
-        if (string.IsNullOrEmpty(expected) || string.IsNullOrEmpty(supplied))
-            return false;
-
-        var expectedBytes = Encoding.UTF8.GetBytes(expected);
-        var suppliedBytes = Encoding.UTF8.GetBytes(supplied);
-        return expectedBytes.Length == suppliedBytes.Length &&
-               CryptographicOperations.FixedTimeEquals(expectedBytes, suppliedBytes);
-    }
 }
