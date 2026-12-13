@@ -187,6 +187,7 @@ public sealed class DatabaseSeeder(
             await MigrateGranularGrantsAsync(GranularScopeGrantMigration.ExistingGrants, introduced, attemptUserIds, cancellationToken);
             await BackfillAdministratorWebhookGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillCrmCalendarRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
+            await BackfillPricingDashboardRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillConfigEndpointTeamGrantsAsync(introduced, attemptUserIds, cancellationToken);
             // Backfill only newly introduced authenticated baseline scopes. Never restore a revoked grant.
             var baselineIntroduced = NotificationInboxInitialGrants.Codes.Where(introduced.Contains).ToArray();
@@ -296,6 +297,25 @@ public sealed class DatabaseSeeder(
         var targets = await dbContext.Scopes.Where(s => s.IsActive && codes.Contains(s.Code)).Select(s => s.Id).ToListAsync(ct);
         var existing = (await dbContext.RoleScopes.Where(g => roles.Contains(g.RoleId) && targets.Contains(g.ScopeId)).ToListAsync(ct))
             .Select(g => (g.RoleId, g.ScopeId)).ToHashSet();
+        foreach (var role in roles)
+            foreach (var target in targets)
+                if (existing.Add((role, target))) dbContext.RoleScopes.Add(RoleScope.Create(role, target, assignedBy: null));
+        affectedUsers.UnionWith(await dbContext.UserRoles.Where(g => roles.Contains(g.RoleId)).Select(g => g.UserId).Distinct().ToListAsync(ct));
+    }
+
+    // The dashboards historically also accepted the exact SuperUsuario/SuperUser role aliases.
+    // Preserve those role grants only on first introduction; never regrant revoked permissions.
+    private async Task BackfillPricingDashboardRoleGrantsAsync(HashSet<string> introduced, HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        string[] dashboardCodes = ["dhole.pricing.seller-rates.view-dashboard", "dhole.pricing.rate-requests.view-dashboard"];
+        var codes = dashboardCodes.Where(introduced.Contains).ToArray();
+        if (codes.Length == 0) return;
+        var roleNames = new HashSet<string>(["SuperUsuario", "SuperUser"], StringComparer.OrdinalIgnoreCase);
+        var roles = (await dbContext.Roles.AsNoTracking().ToListAsync(ct)).Where(r => roleNames.Contains(r.Name)).Select(r => r.Id).ToArray();
+        var targets = await dbContext.Scopes.Where(s => s.IsActive && codes.Contains(s.Code)).Select(s => s.Id).ToListAsync(ct);
+        var existing = (await dbContext.RoleScopes.Where(g => roles.Contains(g.RoleId) && targets.Contains(g.ScopeId)).ToListAsync(ct))
+            .Select(g => (g.RoleId, g.ScopeId)).ToHashSet();
+        existing.UnionWith(dbContext.RoleScopes.Local.Select(g => (g.RoleId, g.ScopeId)));
         foreach (var role in roles)
             foreach (var target in targets)
                 if (existing.Add((role, target))) dbContext.RoleScopes.Add(RoleScope.Create(role, target, assignedBy: null));

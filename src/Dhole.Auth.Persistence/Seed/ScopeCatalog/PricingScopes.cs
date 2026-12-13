@@ -317,5 +317,12 @@ internal static class PricingScopes
             ScopeCatalog.Create("dhole.pricing.competitor-tariffs.review-observation", "Pricing · Competencia / competitor-tariffs / review-observation", "Autoriza exclusivamente la acción indicada."),
             ScopeCatalog.Create("dhole.pricing.competitor-tariffs.edit", "Pricing · Competencia / competitor-tariffs / edit", "Autoriza exclusivamente la acción indicada."),
             ScopeCatalog.Create("dhole.pricing.competitor-tariffs.delete", "Pricing · Competencia / competitor-tariffs / delete", "Autoriza exclusivamente la acción indicada."),
+            ScopeCatalog.Create("dhole.pricing.seller-rates.view-dashboard", "Pricing · Dashboard de cotizaciones comerciales", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-requests.view-dashboard", "Pricing · Dashboard de solicitudes comerciales", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
+            ScopeCatalog.Create("dhole.pricing.lcl.view-route-rules", "Pricing · Consultar reglas de rutas LCL", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
+            ScopeCatalog.Create("dhole.pricing.lcl.calculate-cargo", "Pricing · Calcular carga LCL", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
+            ScopeCatalog.Create("dhole.pricing.config.view-catalog", "Pricing · Consultar catálogo de Pricing", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
+            ScopeCatalog.Create("dhole.pricing.config.view-health", "Pricing · Consultar estado de configuración de Pricing", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
+            ScopeCatalog.Create("dhole.pricing.seller-visibility.view-rate-options", "Pricing · Consultar opciones de ejecutivos comerciales", "Autoriza exclusivamente la acción indicada; conserva los controles existentes."),
         ];
 }

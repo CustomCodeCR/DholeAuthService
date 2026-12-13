@@ -1,3 +1,7 @@
+## [3.44.0] - 2026-12-13 (candidate batch 88)
+
+- Add seven independent Pricing dashboard and auxiliary endpoint scopes. Preserve exact legacy dashboard role/direct grants and aliases at introduction; five previously authenticated-only read/calculation grants remain explicitly revocable. CI and staging pending.
+
 ## [3.43.0] - 2026-12-13 (candidate batch 87)
 
 - Add three independent operational quotation read scopes and migrate existing role/direct grants and authoritative team memberships. CI and staging pending.
