@@ -6,6 +6,8 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
+            ["analytics.datasource.query"] = ["dhole.analytics.datasets.view", "dhole.analytics.datasets.view-detail", "dhole.analytics.metrics.view"],
+            ["analytics.datasource.manage"] = ["dhole.analytics.catalog-drafts.view", "dhole.analytics.catalog-drafts.view-detail", "dhole.analytics.catalog-drafts.create"],
             ["notifications.messages.view"] = ["dhole.notifications.templates.view", "dhole.notifications.templates.view-detail", "dhole.notifications.messages.view", "dhole.notifications.messages.view-detail"],
             ["notifications.messages.create"] = ["dhole.notifications.messages.create", "dhole.notifications.messages.cancel"],
             ["notifications.history.view"] = ["dhole.notifications.history.entity.view", "dhole.notifications.history.recipient.view"],

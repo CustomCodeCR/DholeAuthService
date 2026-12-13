@@ -1,3 +1,7 @@
+## [3.9.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register six Analytics catalog scopes and migrate equivalent existing datasource query/manage role and direct grants once; retain legacy for unmigrated consumers.
+
 ## [3.8.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Require an exact Auth route inventory scope and the designated Gateway discovery machine identity; reject ordinary users, broad legacy management grants and wrong service markers. Keep the catalog metadata-only. Coordinate Gateway token issuance before promotion.
