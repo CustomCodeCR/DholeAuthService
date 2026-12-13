@@ -1,3 +1,7 @@
+## [3.36.0] - 2026-12-13 (candidate batch 80)
+
+- Register 17 imported-rate scopes and migrate only existing source permissions on introduction. Add catalog and migration-source regression tests; no expanded review grants. CI and staging pending.
+
 ## [3.35.0] - 2026-12-13 (candidate batch 79)
 
 - Register 28 Pricing catalog and FTL tariff scopes and migrate existing grants from the exact prior permission; add isolated-source catalog regression tests. No new workspace write grants; CI and staging pending.
