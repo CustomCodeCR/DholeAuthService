@@ -1,3 +1,7 @@
+## [3.10.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register ten granular Integrations staff scopes and migrate equivalent legacy grants once. Mutations preserve the corresponding read prerequisite; provider ingress remains separate.
+
 ## [3.9.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Register six Analytics catalog scopes and migrate equivalent existing datasource query/manage role and direct grants once; retain legacy for unmigrated consumers.

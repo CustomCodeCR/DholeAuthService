@@ -6,6 +6,8 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
+            ["integrations.webhooks.read"] = ["dhole.integrations.webhooks.status.view", "dhole.integrations.webhooks.subscriptions.view", "dhole.integrations.webhooks.receipts.view", "dhole.integrations.carriers.status.view"],
+            ["integrations.webhooks.manage"] = ["dhole.integrations.webhooks.subscriptions.create", "dhole.integrations.webhooks.subscriptions.edit", "dhole.integrations.webhooks.oauth.credentials.issue", "dhole.integrations.webhooks.subscriptions.set-enabled", "dhole.integrations.carriers.credentials.edit", "dhole.integrations.carriers.endpoints.test"],
             ["analytics.datasource.query"] = ["dhole.analytics.datasets.view", "dhole.analytics.datasets.view-detail", "dhole.analytics.metrics.view"],
             ["analytics.datasource.manage"] = ["dhole.analytics.catalog-drafts.view", "dhole.analytics.catalog-drafts.view-detail", "dhole.analytics.catalog-drafts.create"],
             ["notifications.messages.view"] = ["dhole.notifications.templates.view", "dhole.notifications.templates.view-detail", "dhole.notifications.messages.view", "dhole.notifications.messages.view-detail"],
