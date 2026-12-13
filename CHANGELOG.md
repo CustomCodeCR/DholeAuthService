@@ -1,3 +1,7 @@
+## [3.50.1] - 2026-12-13 (reconciliation candidate)
+
+- Reconcile master Auth deployment safeguards and health probes while preserving manual production approval for permission changes. Remove branch deletion; retain candidate environment preparation, permission migration, realtime user/security invalidation, and restore master version-notice Redis routing. CI and coordinated staging pending.
+
 ## [3.50.0] - 2026-12-13 (candidate batch 94)
 
 - Register independent tabular report generation permission with explicit assignment only; do not inherit grants from generic authentication. CI pending.
