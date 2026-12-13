@@ -78,7 +78,7 @@ public sealed class GranularScopeMigrationTests
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == userId select scope.Code).ToArrayAsync();
                 CollectionAssert.AreEquivalent(new[] { "ai.execution.cancel", "dhole.data-extraction.queue-jobs.retry",
-                    "notifications.history.view", "dhole.notifications.history.entity.view", "dhole.notifications.history.recipient.view" }, direct);
+                    "notifications.history.view", "dhole.notifications.history.entity.view", "dhole.notifications.history.recipient.view", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read" }, direct);
                 Assert.IsTrue(cache.Removed.Contains(userId));
                 Assert.IsTrue(await db.UserRoles.AnyAsync(x => x.UserId == userId && x.RoleId == roleId));
                 var target = await db.Scopes.SingleAsync(x => x.Code == "dhole.notifications.templates.delete");
@@ -90,7 +90,7 @@ public sealed class GranularScopeMigrationTests
                 var id = await db.Scopes.Where(x => x.Code == "dhole.notifications.templates.delete").Select(x => x.Id).SingleAsync();
                 Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == roleId && x.ScopeId == id));
                 Assert.AreEqual(9, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
-                Assert.AreEqual(5, await db.UserScopes.CountAsync(x => x.UserId == userId));
+                Assert.AreEqual(9, await db.UserScopes.CountAsync(x => x.UserId == userId));
             }
         }
         finally

@@ -66,7 +66,7 @@ public sealed class StorageScopeMigrationTests
                 CollectionAssert.AreEquivalent(new[] { "storage.files.version", "dhole.storage.versions.create", "dhole.storage.versions.set-current" }, seller);
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == userId select scope.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "storage.providers.view", "dhole.storage.providers.view", "dhole.storage.providers.view-detail" }, direct);
+                CollectionAssert.AreEquivalent(new[] { "storage.providers.view", "dhole.storage.providers.view", "dhole.storage.providers.view-detail", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read" }, direct);
                 Assert.IsTrue(cache.Removed.Contains(userId));
                 var target = await db.Scopes.SingleAsync(x => x.Code == "dhole.storage.versions.set-current");
                 await db.RoleScopes.Where(x => x.RoleId == pricingId && x.ScopeId == target.Id).ExecuteDeleteAsync();

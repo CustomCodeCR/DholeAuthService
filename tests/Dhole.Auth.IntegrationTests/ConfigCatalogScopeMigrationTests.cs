@@ -66,7 +66,7 @@ public sealed class ConfigCatalogScopeMigrationTests
                 CollectionAssert.AreEquivalent(new[] { "config.catalog-items.create", "dhole.config.catalog-items.create", "dhole.config.catalog-items.create-for-group" }, seller);
                 var direct = await (from grant in db.UserScopes join scope in db.Scopes on grant.ScopeId equals scope.Id
                     where grant.UserId == userId select scope.Code).ToArrayAsync();
-                CollectionAssert.AreEquivalent(new[] { "config.catalog-items.view", "dhole.config.catalog-items.view", "dhole.config.catalog-items.view-by-group", "dhole.config.catalog-items.view-detail" }, direct);
+                CollectionAssert.AreEquivalent(new[] { "config.catalog-items.view", "dhole.config.catalog-items.view", "dhole.config.catalog-items.view-by-group", "dhole.config.catalog-items.view-detail", "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read" }, direct);
                 Assert.IsTrue(cache.Removed.Contains(userId));
                 var target = await db.Scopes.SingleAsync(x => x.Code == "dhole.config.catalog-items.create-for-group");
                 await db.RoleScopes.Where(x => x.RoleId == pricingId && x.ScopeId == target.Id).ExecuteDeleteAsync();
