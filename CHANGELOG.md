@@ -1,3 +1,7 @@
+## [3.14.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 52: Register 18 independent Agent execution, schedule and browser profile scopes and migrate equivalent existing role/user grants; preserve legacy scopes for remaining consumers. Add catalog and grant mapping assertions.
+
 ## [3.13.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Register 24 extraction configuration endpoint permissions and migrate equivalent existing role/direct grants once; extend catalog regression coverage.

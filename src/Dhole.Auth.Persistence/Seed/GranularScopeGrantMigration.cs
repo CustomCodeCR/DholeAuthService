@@ -6,6 +6,15 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
+            ["agent.browser-profiles.view"] = ["dhole.agent.browser-profiles.view", "dhole.agent.browser-profiles.view-detail"],
+            ["agent.browser-profiles.authenticate"] = ["dhole.agent.browser-profiles.create", "dhole.agent.browser-profiles.authenticate", "dhole.agent.browser-profiles.repair-session"],
+            ["agent.schedules.view"] = ["dhole.agent.schedules.view", "dhole.agent.schedules.view-detail"],
+            ["agent.schedules.create"] = ["dhole.agent.schedules.create"],
+            ["agent.schedules.update"] = ["dhole.agent.schedules.edit", "dhole.agent.schedules.set-active"],
+            ["agent.schedules.execute"] = ["dhole.agent.schedules.execute"],
+            ["agent.executions.view"] = ["dhole.agent.executions.view", "dhole.agent.executions.view-detail", "dhole.agent.executions.view-prompt", "dhole.agent.executions.view-result"],
+            ["agent.executions.create"] = ["dhole.agent.executions.create"],
+            ["agent.executions.cancel"] = ["dhole.agent.executions.cancel", "dhole.agent.executions.cancel-queued"],
             ["agent.extraction-fields.manage"] = ["dhole.agent.extraction-fields.view", "dhole.agent.extraction-fields.create", "dhole.agent.extraction-fields.edit", "dhole.agent.extraction-fields.delete"],
             ["agent.capture-rules.manage"] = ["dhole.agent.capture-rules.view", "dhole.agent.capture-rules.create", "dhole.agent.capture-rules.edit", "dhole.agent.capture-rules.delete", "dhole.agent.capture-rules.test"],
             ["agent.equipment.manage"] = ["dhole.agent.equipment.view", "dhole.agent.equipment.create", "dhole.agent.equipment.edit", "dhole.agent.equipment.delete"],
