@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register four revocable personal inbox scopes, backfill existing non-deleted accounts only on introduction, and assign active defaults to new accounts in the persistence transaction.
+
 - Register six granular notification message/history grants; migrate equivalent role and direct grants on introduction, without changing inbox or credential delivery policy.
 
 - Register separate Gateway Operations realtime ticket and recovery scopes; migrate only equivalent prior case-read and realtime-read grants.

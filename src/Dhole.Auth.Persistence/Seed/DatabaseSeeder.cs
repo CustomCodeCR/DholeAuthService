@@ -185,6 +185,25 @@ public sealed class DatabaseSeeder(
             // A later seed must never restore an explicitly revoked permission.
             var introduced = definitions.Keys.Where(code => !existingCodes.Contains(code)).ToHashSet(StringComparer.OrdinalIgnoreCase);
             await MigrateGranularGrantsAsync(GranularScopeGrantMigration.ExistingGrants, introduced, attemptUserIds, cancellationToken);
+            // Backfill only newly introduced personal inbox scopes. Never restore a revoked grant.
+            var inboxIntroduced = NotificationInboxInitialGrants.Codes.Where(introduced.Contains).ToArray();
+            if (inboxIntroduced.Length > 0)
+            {
+                var targets = await dbContext.Scopes.AsNoTracking()
+                    .Where(x => x.IsActive && inboxIntroduced.Contains(x.Code)).Select(x => x.Id).ToListAsync(cancellationToken);
+                foreach (var target in targets)
+                {
+                    var users = await dbContext.Users.AsNoTracking()
+                        .Where(x => !x.IsDeleted && !dbContext.UserScopes.Any(g => g.UserId == x.Id && g.ScopeId == target))
+                        .Select(x => x.Id).ToListAsync(cancellationToken);
+                    foreach (var id in users)
+                    {
+                        dbContext.UserScopes.Add(UserScope.Create(id, target));
+                        attemptUserIds.Add(id);
+                    }
+                }
+            }
+
 
             var obsoleteScopeIds = existingScopes
                 .Where(x => !definitions.ContainsKey(x.Code))

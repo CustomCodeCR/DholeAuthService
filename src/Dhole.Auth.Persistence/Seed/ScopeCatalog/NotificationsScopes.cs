@@ -36,5 +36,9 @@ internal static class NotificationsScopes
             ScopeCatalog.Create("dhole.notifications.messages.cancel", "Notificaciones · Cancelar notificación", "Autoriza únicamente la operación indicada."),
             ScopeCatalog.Create("dhole.notifications.history.entity.view", "Notificaciones · Consultar historial por entidad", "Autoriza únicamente la operación indicada."),
             ScopeCatalog.Create("dhole.notifications.history.recipient.view", "Notificaciones · Consultar historial por destinatario", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.notifications.inbox.view", "Notificaciones · Consultar bandeja personal", "Permite exclusivamente la acción sobre notificaciones del usuario autenticado."),
+            ScopeCatalog.Create("dhole.notifications.inbox.unread-count.view", "Notificaciones · Consultar contador propio", "Permite exclusivamente la acción sobre notificaciones del usuario autenticado."),
+            ScopeCatalog.Create("dhole.notifications.inbox.mark-read", "Notificaciones · Marcar notificación propia como leída", "Permite exclusivamente la acción sobre notificaciones del usuario autenticado."),
+            ScopeCatalog.Create("dhole.notifications.inbox.mark-all-read", "Notificaciones · Marcar todas las notificaciones propias como leídas", "Permite exclusivamente la acción sobre notificaciones del usuario autenticado."),
         ];
 }

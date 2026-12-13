@@ -711,6 +711,30 @@
       "scope": "dhole.notifications.history.recipient.view",
       "action": "Consultar historial por destinatario",
       "previousScope": "notifications.history.view"
+    },
+    {
+      "scope": "dhole.notifications.inbox.view",
+      "action": "Consultar bandeja personal",
+      "previousScope": null,
+      "initialGrant": "explicit direct user grant; formerly authenticated only"
+    },
+    {
+      "scope": "dhole.notifications.inbox.unread-count.view",
+      "action": "Consultar contador propio",
+      "previousScope": null,
+      "initialGrant": "explicit direct user grant; formerly authenticated only"
+    },
+    {
+      "scope": "dhole.notifications.inbox.mark-read",
+      "action": "Marcar notificación propia como leída",
+      "previousScope": null,
+      "initialGrant": "explicit direct user grant; formerly authenticated only"
+    },
+    {
+      "scope": "dhole.notifications.inbox.mark-all-read",
+      "action": "Marcar todas las notificaciones propias como leídas",
+      "previousScope": null,
+      "initialGrant": "explicit direct user grant; formerly authenticated only"
     }
   ]
 }
