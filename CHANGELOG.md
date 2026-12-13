@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register separate Gateway Operations realtime ticket and recovery scopes; migrate only equivalent prior case-read and realtime-read grants.
+
 - Register 15 Gateway third-party administration scopes and copy equivalent existing role/direct grants once. Retain legacy discovery and webhook consumers until separately audited.
 
 - Register three independent Gateway monitoring scopes and migrate existing monitoring grants; verify historical role aliases before staging.

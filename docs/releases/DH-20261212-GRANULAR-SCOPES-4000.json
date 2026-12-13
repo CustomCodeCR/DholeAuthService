@@ -671,6 +671,16 @@
       "scope": "dhole.gateway.third-party.preview.execute",
       "action": "Previsualizar GET",
       "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.operations.realtime-ticket.create",
+      "action": "Emitir ticket de conexión Operations",
+      "previousScope": "operations.case.read"
+    },
+    {
+      "scope": "dhole.gateway.operations.realtime-events.view",
+      "action": "Consultar eventos de recuperación Operations",
+      "previousScope": "operations.realtime.read"
     }
   ]
 }

@@ -69,6 +69,8 @@ internal static class GranularScopeGrantMigration
             ["auth.users.impersonate"] = ["dhole.auth.users.impersonate"],
             ["auth.users.profile.view"] = ["dhole.auth.users.profile.view"],
             ["integrations.thirdparty.manage"] = ["dhole.gateway.third-party.status.view", "dhole.gateway.third-party.catalog.view", "dhole.gateway.third-party.services.view", "dhole.gateway.third-party.routes.discover", "dhole.gateway.third-party.routes.resolve", "dhole.gateway.third-party.endpoints.view", "dhole.gateway.third-party.endpoints.create", "dhole.gateway.third-party.endpoints.edit", "dhole.gateway.third-party.endpoint-keys.view", "dhole.gateway.third-party.endpoint-keys.create", "dhole.gateway.third-party.keys.view", "dhole.gateway.third-party.keys.create", "dhole.gateway.third-party.keys.assign-endpoints", "dhole.gateway.third-party.keys.revoke", "dhole.gateway.third-party.preview.execute"],
+            ["operations.case.read"] = ["dhole.gateway.operations.realtime-ticket.create"],
+            ["operations.realtime.read"] = ["dhole.gateway.operations.realtime-events.view"],
             ["monitoring.services.view"] = ["dhole.gateway.monitoring.status.view", "dhole.gateway.monitoring.subscriptions.view", "dhole.gateway.monitoring.subscriptions.edit"],
         };
 }
