@@ -8,7 +8,12 @@ internal static class GranularScopeGrantMigration
         {
             ["integrations.webhooks.read"] = ["dhole.integrations.webhooks.status.view", "dhole.integrations.webhooks.subscriptions.view", "dhole.integrations.webhooks.receipts.view", "dhole.integrations.carriers.status.view"],
             ["integrations.webhooks.manage"] = ["dhole.integrations.webhooks.subscriptions.create", "dhole.integrations.webhooks.subscriptions.edit", "dhole.integrations.webhooks.oauth.credentials.issue", "dhole.integrations.webhooks.subscriptions.set-enabled", "dhole.integrations.carriers.credentials.edit", "dhole.integrations.carriers.endpoints.test"],
-            ["analytics.datasource.query"] = ["dhole.analytics.datasets.view", "dhole.analytics.datasets.view-detail", "dhole.analytics.metrics.view"],
+            ["analytics.datasource.query"] = ["dhole.analytics.datasets.view", "dhole.analytics.datasets.view-detail", "dhole.analytics.metrics.view", "dhole.analytics.studio.datasets.view", "dhole.analytics.studio.query.execute"],
+            ["analytics.dashboard.view"] = ["dhole.analytics.status.view", "dhole.analytics.workspace.view"],
+            ["analytics.dashboard.create"] = ["dhole.analytics.workspace.save"],
+            ["analytics.dashboard.edit"] = ["dhole.analytics.workspace.save"],
+            ["analytics.dashboard.delete"] = ["dhole.analytics.workspace.save"],
+            ["analytics.formula.create"] = ["dhole.analytics.formulas.preview"],
             ["analytics.datasource.manage"] = ["dhole.analytics.catalog-drafts.view", "dhole.analytics.catalog-drafts.view-detail", "dhole.analytics.catalog-drafts.create"],
             ["notifications.messages.view"] = ["dhole.notifications.templates.view", "dhole.notifications.templates.view-detail", "dhole.notifications.messages.view", "dhole.notifications.messages.view-detail"],
             ["notifications.messages.create"] = ["dhole.notifications.messages.create", "dhole.notifications.messages.cancel"],

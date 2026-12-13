@@ -1,3 +1,7 @@
+## [3.11.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register six additional Analytics endpoint scopes and migrate equivalent existing role/direct grants once. Workspace save migrates only from existing dashboard mutation permissions; owner and per-action controls remain mandatory.
+
 ## [3.10.1] - 2026-12-12 (partial candidate; not deployable)
 
 - Seed equivalent granular webhook administrator defaults only at first scope introduction, including fresh databases where old grants do not yet exist. Do not restore revoked granular grants on subsequent seed runs.
