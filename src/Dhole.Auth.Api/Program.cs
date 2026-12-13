@@ -14,6 +14,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
+// Match Gateway's finite header budget for delegated user JWTs.
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestHeadersTotalSize = 128 * 1024;
+    options.Limits.Http2.MaxRequestHeaderFieldSize = 128 * 1024;
+});
 
 // Dhole server env files use flat aliases. Map them before Auth options are bound.
 builder.Configuration.AddInMemoryCollection(

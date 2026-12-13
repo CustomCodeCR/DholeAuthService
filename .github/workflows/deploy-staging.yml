@@ -110,7 +110,7 @@ jobs:
           [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
           set -euo pipefail
           rm -rf .dhole-system
-          git clone --depth 1 --branch master https://github.com/CustomCodeCR/DholeSystem.git .dhole-system
+          git clone --depth 1 --branch develop https://github.com/CustomCodeCR/DholeSystem.git .dhole-system
           test -r /opt/dhole/.env.staging
           echo "DHOLE_ENV_FILE=/opt/dhole/.env.staging" >> "$GITHUB_ENV"
       - name: Verify staging server
@@ -153,6 +153,34 @@ jobs:
           set -euo pipefail
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -f "$COMPOSE_OVERRIDE" -p "$COMPOSE_PROJECT" up -d --no-deps --force-recreate --pull never auth-api auth-workers
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -f "$COMPOSE_OVERRIDE" -p "$COMPOSE_PROJECT" ps auth-api auth-workers
+      - name: Verify Auth readiness and delegated header budget
+        run: |
+          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
+          set -euo pipefail
+          python3 - <<'PY'
+          import time, urllib.request, urllib.error
+          base = "http://127.0.0.1:18080"
+          def status(path, size=0):
+              headers = {"Authorization": "Bearer " + "x" * size} if size else {}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(base+path,headers=headers),timeout=10) as r:
+                      return r.status
+              except urllib.error.HTTPError as e:
+                  return e.code
+              except OSError:
+                  return 0
+          for attempt in range(20):
+              if status("/api/health/auth") == 200:
+                  break
+              time.sleep(3)
+          else:
+              raise SystemExit("Auth health unavailable")
+          for size in (1024, 48*1024, 96*1024):
+              code = status("/api/auth/system-access/erp", size)
+              print(f"Auth delegated header probe {size}: HTTP {code}")
+              if code not in (401, 403):
+                  raise SystemExit("Auth header/authentication regression")
+          PY
       - name: Record 300 second deployment SLO
         if: always()
         continue-on-error: true
