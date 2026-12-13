@@ -6,6 +6,18 @@ public static class OperationsTeamScopePolicy
 {
     public const string RoadSupplierCoverageScope = "dhole.config.srm.operations-road-supplier-coverage.view";
 
+    public const string DestinationProfilesResolveScope = "dhole.config.operations.destination-profiles.resolve";
+    public const string RouteLocationsResolveScope = "dhole.config.operations.route-locations.resolve";
+    public const string TransitionRulesViewScope = "dhole.config.operations.transition-rules.view";
+    // Keep these permissions in the authoritative team projection, never as direct grants.
+    internal static readonly (string Source, string Target)[] ConfigEndpointGrants =
+    [
+        ("operations.origin.read", RoadSupplierCoverageScope),
+        ("operations.destination.read", DestinationProfilesResolveScope),
+        ("operations.itinerary.configure", RouteLocationsResolveScope),
+        ("operations.origin.read", TransitionRulesViewScope)
+    ];
+
     public static bool Supports(string department) =>
         department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "DESTINO_CR" or "INVENTARIOS" or "FINANZAS";
 
@@ -20,6 +32,12 @@ public static class OperationsTeamScopePolicy
         });
 
     public static string[] Scopes(string department, bool supervisor, string? roleCode = null, string? teamName = null)
+    {
+        var original = BaseScopes(department, supervisor, roleCode, teamName);
+        return original.Concat(ConfigEndpointGrants.Where(g => original.Contains(g.Source, StringComparer.Ordinal)).Select(g => g.Target)).Distinct(StringComparer.Ordinal).ToArray();
+    }
+
+    private static string[] BaseScopes(string department, bool supervisor, string? roleCode, string? teamName)
     {
         if (!SupportsMembership(new(Guid.Empty, department, supervisor, roleCode))) return [];
         if(department=="INVENTARIOS")
@@ -44,12 +62,12 @@ public static class OperationsTeamScopePolicy
         if (roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD")
             return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read", .. (roleCode == "OPERATIONS_HEAD" ? new[] { OperationsScopes.ConsolidationItineraryManage, "operations.closure.operational.approve", "operations.itinerary.configure", "operations.transit.read" } : Array.Empty<string>())];
         if (roleCode == "ORIGIN_SUPERVISOR")
-            return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.origin.read", RoadSupplierCoverageScope, "operations.origin.read-all", "operations.realtime.read"];
+            return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read"];
         string[] scopes = department switch
         {
             "APERTURAS" => ["operations.case.read", "operations.case.create", "operations.case.update",
                 "operations.aperture.update", "operations.aperture.validation.review", "operations.realtime.read", "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read"],
-            "COORDINACION_ORIGEN" => ["operations.case.read", "operations.origin.read", RoadSupplierCoverageScope, "operations.origin.update",
+            "COORDINACION_ORIGEN" => ["operations.case.read", "operations.origin.read", "operations.origin.update",
                 "operations.origin.departure.confirm", "operations.internal-note.read",
                 "operations.internal-note.create", "operations.document.manage", "operations.realtime.read"],
             "DOCUMENTACION" => ["operations.case.read", "operations.document.manage", "operations.realtime.read"],

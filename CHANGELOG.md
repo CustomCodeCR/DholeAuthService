@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register three Operations Config endpoint scopes and migrate equivalent legacy role/direct grants once. Generalize existing team-projection backfill and authoritative membership policy for the three additional actions, preserving the original source responsibilities.
+
 - Register three cross-module supplier queries. Migrate prior Pricing and origin role/direct grants once; backfill the authoritative origin team projection under the same advisory lock, invalidate affected users and keep future membership reconciliation authoritative.
 
 - Register ten canonical supplier/finance/evaluation/contract scopes; migrate equivalent prior role and direct assignments once. Preserve read and replace as distinct bank permissions; no ordinary supplier role gains bank access.

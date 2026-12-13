@@ -4,6 +4,9 @@ internal static class ConfigScopes
 {
     public static IReadOnlyCollection<ScopeSeedDefinition> All =>
         [
+            ScopeCatalog.Create("dhole.config.operations.destination-profiles.resolve", "Config · Operations · Resolver perfiles de destino", "Acción específica; conserva las restricciones de acceso al expediente y destino."),
+            ScopeCatalog.Create("dhole.config.operations.route-locations.resolve", "Config · Operations · Resolver ubicaciones de ruta", "Acción específica; conserva las restricciones de acceso al expediente y destino."),
+            ScopeCatalog.Create("dhole.config.operations.transition-rules.view", "Config · Operations · Consultar reglas de transición", "Acción específica; conserva las restricciones de acceso al expediente y destino."),
             // Catalog groups
             ScopeCatalog.Create(
                 "config.catalog-groups.create",

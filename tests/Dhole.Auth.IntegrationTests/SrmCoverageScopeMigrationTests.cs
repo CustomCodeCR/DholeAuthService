@@ -76,7 +76,7 @@ public sealed class SrmCoverageScopeMigrationTests
                 var stored = await db.Database.SqlQuery<string>($"""
                     SELECT "ScopeCode" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "UserId" = {team}
                     """).ToListAsync();
-                CollectionAssert.AreEquivalent(new[] { "operations.origin.read", road }, stored);
+                CollectionAssert.AreEquivalent(new[] { "operations.origin.read", road, "dhole.config.operations.transition-rules.view" }, stored);
                 var other = await db.Database.SqlQuery<string>($"""
                     SELECT "ScopeCode" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "UserId" = {unrelated}
                     """).ToListAsync();
@@ -94,7 +94,7 @@ public sealed class SrmCoverageScopeMigrationTests
                 var stored = await db.Database.SqlQuery<string>($"""
                     SELECT "ScopeCode" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "UserId" = {team}
                     """).ToListAsync();
-                CollectionAssert.AreEquivalent(new[] { "operations.origin.read" }, stored);
+                CollectionAssert.AreEquivalent(new[] { "operations.origin.read", "dhole.config.operations.transition-rules.view" }, stored);
             }
         }
         finally

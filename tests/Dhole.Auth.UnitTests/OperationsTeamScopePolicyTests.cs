@@ -24,6 +24,28 @@ public sealed class OperationsTeamScopePolicyTests
     }
 
     [TestMethod]
+    public void ConfigEndpointGrantsFollowExactOperationalResponsibilities()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        var origin = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", false);
+        var destination = new OperationsTeamScopePolicy.Membership(user, "PANAMA", false);
+        var head = new OperationsTeamScopePolicy.Membership(user, "APERTURAS", true, "OPERATIONS_HEAD");
+        var docs = new OperationsTeamScopePolicy.Membership(user, "DOCUMENTACION", false);
+        var a = OperationsTeamScopePolicy.Resolve([origin], eligible);
+        Assert.IsTrue(a.Contains(new(user, OperationsTeamScopePolicy.TransitionRulesViewScope)));
+        Assert.IsFalse(a.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
+        var b = OperationsTeamScopePolicy.Resolve([destination], eligible);
+        Assert.IsTrue(b.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
+        Assert.IsFalse(b.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
+        var c = OperationsTeamScopePolicy.Resolve([head], eligible);
+        Assert.IsTrue(c.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
+        Assert.IsTrue(c.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([docs], eligible).Any(g => g.ScopeCode.StartsWith("dhole.config.operations.")));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([origin, destination, head], new HashSet<Guid>()));
+    }
+
+    [TestMethod]
     public void MembershipUnionAndRemovalDoNotConferAdministrativeScopes()
     {
         var user = Guid.NewGuid();
