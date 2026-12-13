@@ -1,3 +1,7 @@
+## [3.22.1] - 2026-12-13 (candidate batch 63)
+
+- Update four exact migration regression expectations for the 15 case.read scopes introduced in batch 62 and three rate.view request-read scopes from batch 63. Keep exact collection equality and unrelated-grant checks; no production authorization changes. Previous Auth CI 49120073995 compiled but failed these four assertions.
+
 ## [3.22.0] - 2026-12-13 (candidate batch 63)
 
 - Register 30 request, lease and seller endpoint scopes and compatibility grants from their original capabilities; retain existing seller visibility and state rules. CI/staging pending.
