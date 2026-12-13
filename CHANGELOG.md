@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register 15 Gateway third-party administration scopes and copy equivalent existing role/direct grants once. Retain legacy discovery and webhook consumers until separately audited.
+
 - Register three independent Gateway monitoring scopes and migrate existing monitoring grants; verify historical role aliases before staging.
 
 - Segregate four session endpoints, impersonation start and administrative profile read with six independent scopes; preserve dual profile policy and session-bound impersonation exit. Migrate equivalent existing grants only.

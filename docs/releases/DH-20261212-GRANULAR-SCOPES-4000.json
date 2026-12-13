@@ -596,6 +596,81 @@
       "scope": "dhole.gateway.monitoring.subscriptions.edit",
       "action": "Cambiar suscripción propia",
       "previousScope": "monitoring.services.view"
+    },
+    {
+      "scope": "dhole.gateway.third-party.status.view",
+      "action": "Consultar estado",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.catalog.view",
+      "action": "Consultar catálogo",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.services.view",
+      "action": "Consultar servicios",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.routes.discover",
+      "action": "Descubrir rutas",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.routes.resolve",
+      "action": "Resolver ruta",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.endpoints.view",
+      "action": "Listar APIs",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.endpoints.create",
+      "action": "Crear borrador",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.endpoints.edit",
+      "action": "Editar o publicar API",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.endpoint-keys.view",
+      "action": "Consultar claves de API",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.endpoint-keys.create",
+      "action": "Emitir clave vinculada",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.keys.view",
+      "action": "Listar claves",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.keys.create",
+      "action": "Emitir clave independiente",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.keys.assign-endpoints",
+      "action": "Asignar accesos",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.keys.revoke",
+      "action": "Revocar clave",
+      "previousScope": "integrations.thirdparty.manage"
+    },
+    {
+      "scope": "dhole.gateway.third-party.preview.execute",
+      "action": "Previsualizar GET",
+      "previousScope": "integrations.thirdparty.manage"
     }
   ]
 }
