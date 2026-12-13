@@ -1,3 +1,7 @@
+## [3.8.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Require an exact Auth route inventory scope and the designated Gateway discovery machine identity; reject ordinary users, broad legacy management grants and wrong service markers. Keep the catalog metadata-only. Coordinate Gateway token issuance before promotion.
+
 ## [3.7.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Scope system-access checks and ordinary own-password changes independently. Preserve the mandatory password recovery path only for a server-verified active account/session and prohibit password mutation during impersonation. Keep login, refresh and session-bound impersonation exit independent of revocable business grants. Backfill two revocable baseline grants once.

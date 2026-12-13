@@ -6,7 +6,7 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.7.0",
+      "version": "3.8.0",
       "status": "draft-pr-128"
     },
     {
@@ -76,7 +76,7 @@
     {
       "component": "DholeApiGateway",
       "previousVersion": "1.18.3",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "status": "draft-pr-100"
     }
   ],
@@ -125,7 +125,8 @@
     "Batch 29: three independent database maintenance scopes. Supersedes batch 24 audit; scope selector already granular. Preserve SuperUsuario restrictions. Validate denial cases and recovery only on disposable staging databases; no destructive production calls.",
     "Batch 30: one realtime-access endpoint plus a separate cross-user/impersonation ACL scope. Preserve dedicated security event delivery; verify permission refresh, reconnect and revocation across consumers in staging.",
     "Batch 31: five owner-profile endpoint scopes; validate existing and future user baseline grants, independent revocation, all clients and cross-session synchronization before promotion.",
-    "Batch 32: two account endpoint scopes. System access permission affects Gateway requests; seed Auth before enforcement and validate all systems. Mandatory password change is a server-verified recovery exception; login, refresh and session-bound impersonation exit remain security paths, not counted as granular RBAC. Verify revocation and session checks."
+    "Batch 32: two account endpoint scopes. System access permission affects Gateway requests; seed Auth before enforcement and validate all systems. Mandatory password change is a server-verified recovery exception; login, refresh and session-bound impersonation exit remain security paths, not counted as granular RBAC. Verify revocation and session checks.",
+    "Batch 33: route inventory accepts only designated signed Gateway identity and Auth-specific scope. No human grant migration; existing fifteen Gateway administrative scopes remain unchanged. Other service catalogs still use legacy technical token pending migration."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -836,6 +837,13 @@
       "previousScope": null,
       "initialGrant": "revocable direct baseline",
       "exception": "server-verified mandatory password change in active own session"
+    },
+    {
+      "scope": "dhole.auth.internal.third-party-route-catalog.view",
+      "endpoint": "GET /api/internal/third-party-route-catalog",
+      "action": "Read Auth route metadata",
+      "previousScope": "integrations.thirdparty.manage",
+      "initialGrant": "Gateway technical JWT only; not seeded to human roles"
     }
   ]
 }
