@@ -1,6 +1,7 @@
 using System.Text.Json;
 using CustomCodeFramework.Messaging.Outbox;
 using Dhole.Auth.Api.Extensions;
+using Dhole.Auth.Api.Authorization;
 using Dhole.Auth.Persistence.DbContexts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -41,7 +42,7 @@ public static class UserProfileEndpoints
             var user = await OwnerAsync(http, db, ct);
             if (user is null) return Results.Forbid();
             return await ReadProfileAsync(db, user.Value, ct);
-        });
+        }).RequireScope(GranularIdentityScopeNames.ProfileMeView);
 
         group.MapPut("/preferences/{section}", async (string section, JsonElement patch,
             HttpContext http, ServiceDbContext db, IConfiguration config, CancellationToken ct) =>
@@ -62,7 +63,7 @@ public static class UserProfileEndpoints
                         COALESCE(p."Preferences" -> CAST({1} AS text), '{{}}'::jsonb) || CAST({2} AS jsonb)
                     """, new object[] { user.Value, section, json }, ct), ct);
             return Results.NoContent();
-        }).WithMetadata(new RequestSizeLimitAttribute(128 * 1024));
+        }).RequireScope(GranularIdentityScopeNames.ProfilePreferencesEdit).WithMetadata(new RequestSizeLimitAttribute(128 * 1024));
 
         group.MapGet("/images/{kind}", async (string kind, HttpContext http,
             ServiceDbContext db, CancellationToken ct) =>
@@ -80,7 +81,7 @@ public static class UserProfileEndpoints
             if (data is null || type is null) return Results.NotFound();
             http.Response.Headers["X-Content-Type-Options"] = "nosniff";
             return Results.File(data, type);
-        });
+        }).RequireScope(GranularIdentityScopeNames.ProfileImagesView);
 
         group.MapPut("/images/{kind}", async (string kind, HttpContext http,
             ServiceDbContext db, IConfiguration config, CancellationToken ct) =>
@@ -111,7 +112,7 @@ public static class UserProfileEndpoints
                     ", " + versionColumn + " = p." + versionColumn + " + 1, \"Revision\" = p.\"Revision\" + 1, \"UpdatedAtUtc\" = now() WHERE p." + column +
                     " IS DISTINCT FROM EXCLUDED." + column, new object[] { user.Value, data }, ct), ct);
             return Results.NoContent();
-        }).WithMetadata(new RequestSizeLimitAttribute(BackgroundLimit));
+        }).RequireScope(GranularIdentityScopeNames.ProfileImagesEdit).WithMetadata(new RequestSizeLimitAttribute(BackgroundLimit));
 
         group.MapDelete("/images/{kind}", async (string kind, HttpContext http,
             ServiceDbContext db, IConfiguration config, CancellationToken ct) =>
@@ -127,7 +128,7 @@ public static class UserProfileEndpoints
                     "\"UpdatedAtUtc\" = now() WHERE \"UserId\" = {0} AND " + column + " IS NOT NULL",
                     new object[] { user.Value }, ct), ct);
             return Results.NoContent();
-        });
+        }).RequireScope(GranularIdentityScopeNames.ProfileImagesDelete);
         return app;
     }
 

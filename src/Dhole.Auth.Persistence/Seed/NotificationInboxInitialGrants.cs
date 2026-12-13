@@ -20,5 +20,10 @@ internal static class NotificationInboxInitialGrants
         "dhole.auth.version-update-notifications.me.view",
         "dhole.auth.version-update-notifications.me.edit",
         "dhole.auth.users.realtime-access",
+        "dhole.auth.profile.view",
+        "dhole.auth.profile.preferences.edit",
+        "dhole.auth.profile.images.view",
+        "dhole.auth.profile.images.edit",
+        "dhole.auth.profile.images.delete",
     ];
 }

@@ -2,6 +2,11 @@ namespace Dhole.Auth.Api.Authorization;
 
 internal static class GranularIdentityScopeNames
 {
+    public const string ProfileMeView = "dhole.auth.profile.view";
+    public const string ProfilePreferencesEdit = "dhole.auth.profile.preferences.edit";
+    public const string ProfileImagesView = "dhole.auth.profile.images.view";
+    public const string ProfileImagesEdit = "dhole.auth.profile.images.edit";
+    public const string ProfileImagesDelete = "dhole.auth.profile.images.delete";
     public const string UsersRealtimeAccess = "dhole.auth.users.realtime-access";
     public const string UsersRealtimeAccessOthers = "dhole.auth.users.realtime-access.others";
     public const string UsersView = "dhole.auth.users.view";

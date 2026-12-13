@@ -1,3 +1,7 @@
+## [3.6.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate five owner profile endpoints into independent read, preference edit, image read, image upload and image delete scopes. Preserve owner, active-account, impersonation, image validation and transactional outbox boundaries. Backfill revocable baseline grants once. Correct batch 30 test expectations for initial grants.
+
 ## [3.5.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Require an independent Auth user realtime-access endpoint scope and a separate cross-user/impersonation resource permission. Backfill revocable authenticated baseline grants and equivalent administrative role/direct grants only once. Keep targeted security-event delivery separate and retain existing record existence checks. Coordinated realtime staging validation pending.

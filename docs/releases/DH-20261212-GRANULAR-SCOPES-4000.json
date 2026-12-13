@@ -6,7 +6,7 @@
     {
       "component": "DholeAuthService",
       "previousVersion": "2.6.0",
-      "version": "3.5.0",
+      "version": "3.6.0",
       "status": "draft-pr-128"
     },
     {
@@ -123,7 +123,8 @@
     "Batch 27: five version-update notification scopes; two personal baseline grants and three restricted SuperUsuario operations. Validate existing/future users, revocation, frontend and realtime before promotion.",
     "Batch 28: three independent Operations directory endpoint scopes; audit actor grant follows existing team audit responsibility. Verify frontend callers, roles and team projection in staging.",
     "Batch 29: three independent database maintenance scopes. Supersedes batch 24 audit; scope selector already granular. Preserve SuperUsuario restrictions. Validate denial cases and recovery only on disposable staging databases; no destructive production calls.",
-    "Batch 30: one realtime-access endpoint plus a separate cross-user/impersonation ACL scope. Preserve dedicated security event delivery; verify permission refresh, reconnect and revocation across consumers in staging."
+    "Batch 30: one realtime-access endpoint plus a separate cross-user/impersonation ACL scope. Preserve dedicated security event delivery; verify permission refresh, reconnect and revocation across consumers in staging.",
+    "Batch 31: five owner-profile endpoint scopes; validate existing and future user baseline grants, independent revocation, all clients and cross-session synchronization before promotion."
   ],
   "productionDeploymentAuthorized": false,
   "additionalCandidateScopes": [
@@ -784,6 +785,41 @@
       "endpoint": "GET /api/auth/users/{userId}/realtime-access",
       "previousScope": "auth.users.view",
       "additionalResourceAcl": true
+    },
+    {
+      "scope": "dhole.auth.profile.view",
+      "action": "Consultar perfil propio",
+      "endpoint": "GET /api/auth/profile/me",
+      "previousScope": null,
+      "initialGrant": "revocable direct baseline; owner and impersonation ACL retained"
+    },
+    {
+      "scope": "dhole.auth.profile.preferences.edit",
+      "action": "Modificar preferencias propias",
+      "endpoint": "PUT /api/auth/profile/me/preferences/{section}",
+      "previousScope": null,
+      "initialGrant": "revocable direct baseline; owner and impersonation ACL retained"
+    },
+    {
+      "scope": "dhole.auth.profile.images.view",
+      "action": "Consultar imágenes propias",
+      "endpoint": "GET /api/auth/profile/me/images/{kind}",
+      "previousScope": null,
+      "initialGrant": "revocable direct baseline; owner and impersonation ACL retained"
+    },
+    {
+      "scope": "dhole.auth.profile.images.edit",
+      "action": "Actualizar imágenes propias",
+      "endpoint": "PUT /api/auth/profile/me/images/{kind}",
+      "previousScope": null,
+      "initialGrant": "revocable direct baseline; owner and impersonation ACL retained"
+    },
+    {
+      "scope": "dhole.auth.profile.images.delete",
+      "action": "Eliminar imágenes propias",
+      "endpoint": "DELETE /api/auth/profile/me/images/{kind}",
+      "previousScope": null,
+      "initialGrant": "revocable direct baseline; owner and impersonation ACL retained"
     }
   ]
 }
