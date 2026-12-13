@@ -91,6 +91,7 @@ internal static class GranularScopeGrantMigration
             ["notifications.messages.create"] = ["dhole.notifications.messages.create", "dhole.notifications.messages.cancel"],
             ["notifications.history.view"] = ["dhole.notifications.history.entity.view", "dhole.notifications.history.recipient.view"],
             ["notifications.templates.manage"] = ["dhole.notifications.templates.create", "dhole.notifications.templates.edit", "dhole.notifications.templates.set-active", "dhole.notifications.templates.delete"],
+            ["data-extraction.email-extractions.view"] = ["dhole.data-extraction.realtime-access.execution.view", "dhole.data-extraction.realtime-access.emailjob.view", "dhole.data-extraction.realtime-access.airequest.view"],
             ["ai.execution.view"] = ["dhole.data-extraction.queue.view-overview", "dhole.data-extraction.queue-jobs.view"],
             ["ai.execution.cancel"] = ["dhole.data-extraction.queue-jobs.retry"],
             ["reports.templates.view"] = ["dhole.reports.templates.view", "dhole.reports.templates.view-by-code", "dhole.reports.templates.view-detail", "dhole.reports.templates.download-preview", "dhole.reports.templates.render-preview"],

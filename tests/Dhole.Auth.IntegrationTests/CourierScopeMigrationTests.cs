@@ -88,7 +88,7 @@ public sealed class CourierScopeMigrationTests
                 var pdfId = await db.Scopes.Where(x => x.Code == "galago.courier.lockers.download-pdf").Select(x => x.Id).SingleAsync();
                 Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == roleId && x.ScopeId == pdfId));
                 Assert.AreEqual(7, await db.RoleScopes.CountAsync(x => x.RoleId == roleId));
-                Assert.AreEqual(23, await db.UserScopes.CountAsync(x => x.UserId == userId));
+                Assert.AreEqual(29, await db.UserScopes.CountAsync(x => x.UserId == userId));
             }
         }
         finally

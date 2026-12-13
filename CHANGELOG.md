@@ -1,3 +1,7 @@
+## [3.47.0] - 2026-12-13 (candidate batch 91)
+
+- Register three independent DataExtraction realtime recovery capabilities and migrate existing extraction-view grants once; retain legacy grant for existing subscription checks. Correct four stale Pricing and baseline grant-count test expectations without weakening revocation checks. CI and staging pending.
+
 ## [3.46.0] - 2026-12-13 (candidate batch 90)
 
 - Register fourteen independent DataExtraction email/document permissions without automatic baseline or unrelated legacy grants. Explicit assignment and staging review required.

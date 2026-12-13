@@ -21,5 +21,8 @@ internal static class DataExtractionGranularScopes
             ScopeCatalog.Create("dhole.data-extraction.email-extractions.view", "DataExtraction · Consultar trabajos de extracción", "Autoriza únicamente la operación indicada; asignación explícita."),
             ScopeCatalog.Create("dhole.data-extraction.tabular.extract", "DataExtraction · Extraer archivo tabular", "Autoriza únicamente la operación indicada; asignación explícita."),
             ScopeCatalog.Create("dhole.data-extraction.documents.analyze", "DataExtraction · Analizar documento logístico", "Autoriza únicamente la operación indicada; asignación explícita."),
+            ScopeCatalog.Create("dhole.data-extraction.realtime-access.execution.view", "DataExtraction · Realtime · Consultar ejecución", "Autoriza la recuperación realtime del recurso indicado."),
+            ScopeCatalog.Create("dhole.data-extraction.realtime-access.emailjob.view", "DataExtraction · Realtime · Consultar trabajo de correo", "Autoriza la recuperación realtime del recurso indicado."),
+            ScopeCatalog.Create("dhole.data-extraction.realtime-access.airequest.view", "DataExtraction · Realtime · Consultar solicitud AI", "Autoriza la recuperación realtime del recurso indicado."),
     ];
 }
