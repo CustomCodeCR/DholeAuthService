@@ -148,5 +148,17 @@ internal static class PricingScopes
             ScopeCatalog.Create("dhole.pricing.seller-rates.edit-status", "Pricing · Cambiar estado comercial", "Autoriza únicamente esta acción; conserva las restricciones de acceso comercial y estado."),
             ScopeCatalog.Create("dhole.pricing.seller-rates.view-options", "Pricing · Consultar opciones de grupo", "Autoriza únicamente esta acción; conserva las restricciones de acceso comercial y estado."),
             ScopeCatalog.Create("dhole.pricing.seller-rates.select-group", "Pricing · Seleccionar opción comercial", "Autoriza únicamente esta acción; conserva las restricciones de acceso comercial y estado."),
+            ScopeCatalog.Create("dhole.pricing.seller-visibility.view-mine", "Pricing · Consultar visibilidad propia", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.seller-visibility.view-mine-options", "Pricing · Consultar vendedores visibles", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.seller-visibility.view-assignment-options", "Pricing · Consultar vendedores asignables", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.seller-visibility.view-assignments", "Pricing · Consultar asignaciones comerciales", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.seller-visibility.edit-assignments", "Pricing · Editar asignaciones comerciales", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-requests.view-report", "Pricing · Consultar reporte de solicitudes", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-requests.export-report", "Pricing · Exportar reporte de solicitudes", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-requests.view-operational-report", "Pricing · Consultar dashboard operativo", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.quotation-reports.view-basic", "Pricing · Consultar reporte básico", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.quotation-reports.export-basic", "Pricing · Exportar reporte básico", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.quotation-reports.view-commercial", "Pricing · Consultar reporte comercial", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
+            ScopeCatalog.Create("dhole.pricing.quotation-reports.export-commercial", "Pricing · Exportar reporte comercial", "Autoriza la acción indicada; conserva la visibilidad comercial y las restricciones de datos existentes."),
         ];
 }

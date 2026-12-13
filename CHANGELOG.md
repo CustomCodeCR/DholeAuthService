@@ -1,3 +1,7 @@
+## [3.27.0] - 2026-12-13 (candidate batch 68)
+
+- Register twelve Pricing visibility and reporting scopes, with one-time migration from existing commercial, seller assignment and reporting grants. Preserve selected/own/all data access and category-only report restrictions; no global visibility added by a new endpoint scope. CI and staging pending.
+
 ## [3.26.0] - 2026-12-13 (candidate batch 67)
 
 - Register five granular protected document scopes in Storage and Operations. Preserve existing case-reader capabilities (including supervisor-owned notes and assigned stage/inventory ACLs) and derive only the two read capabilities from financial approval for the restricted receipt exception. Preserve role/direct and team-grant migration and existing per-resource controls. CI and staging pending.
