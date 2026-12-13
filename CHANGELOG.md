@@ -1,3 +1,7 @@
+## [3.16.0] - 2026-12-12 (candidate batch 54)
+
+- Register 25 Dynamics admin scopes and migrate existing role/direct grants; 13 normal operations, 12 previously security-admin-only operations. Retain legacy grants for other consumers.
+
 ## [3.15.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Batch 53: register 22 Agent runtime scopes and migrate equivalent existing grants once. Secondary legacy policies preserve prior conjunctions without expanding effective endpoint access.
