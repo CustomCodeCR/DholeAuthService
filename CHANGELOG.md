@@ -1,3 +1,7 @@
+## [3.37.0] - 2026-12-13 (candidate batch 81)
+
+- Register 20 granular LCL endpoint scopes; preserve all original alternative grant sources without broadening write grants. Add exact source regression tests; CI and staging pending.
+
 ## [3.36.0] - 2026-12-13 (candidate batch 80)
 
 - Register 17 imported-rate scopes and migrate only existing source permissions on introduction. Add catalog and migration-source regression tests; no expanded review grants. CI and staging pending.
