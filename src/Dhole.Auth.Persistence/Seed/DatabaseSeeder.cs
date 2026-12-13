@@ -288,7 +288,7 @@ public sealed class DatabaseSeeder(
     // No calendar mutation permissions are derived from a role name.
     private async Task BackfillCrmCalendarRoleGrantsAsync(HashSet<string> introduced, HashSet<Guid> affectedUsers, CancellationToken ct)
     {
-        string[] calendarCodes = ["dhole.crm.activities.view", "dhole.crm.activities.view-bitacora", "dhole.crm.activities.view-detail", "dhole.crm.activities.view-notes", "dhole.crm.activities.view-commitments", "dhole.crm.activities.view-participants", "dhole.crm.activities.view-report", "dhole.crm.calendar.view-labels", "dhole.crm.calendar.view-users"];
+        string[] calendarCodes = ["dhole.crm.activities.view", "dhole.crm.activities.view-bitacora", "dhole.crm.activities.view-detail", "dhole.crm.activities.view-notes", "dhole.crm.activities.view-commitments", "dhole.crm.activities.view-participants", "dhole.crm.activities.view-report", "dhole.crm.calendar.view-labels", "dhole.crm.calendar.view-users", "dhole.crm.followup-policies.view", "dhole.crm.followups.view", "dhole.crm.followups.view-detail", "dhole.crm.followups.view-origin", "dhole.crm.followups.view-invitees", "dhole.crm.followups.view-history", "dhole.crm.followups.view-parent-activity"];
         var codes = calendarCodes.Where(introduced.Contains).ToArray();
         if (codes.Length == 0) return;
         var roleNames = new HashSet<string>(["Administrador","Administrator","Admin","SuperUsuario","SuperUser","SuperAdmin","SuperAdministrador"], StringComparer.OrdinalIgnoreCase);

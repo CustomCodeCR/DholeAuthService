@@ -1,3 +1,7 @@
+## [3.24.0] - 2026-12-13 (candidate batch 65)
+
+- Register 19 CRM followup and reminder scopes. Migrate equivalent existing role/direct grants and calendar read-only role grants at introduction; preserve conditional activity permissions. Outbox and replay derive only from an existing active crm.reminder.replay grant, if present. CI/staging pending.
+
 ## [3.23.0] - 2026-12-13 (candidate batch 64)
 
 - Register 39 Dynamics scopes, preserving previous administrator/security-administrator grant boundaries (23 ordinary and 16 security-only). Update exact cumulative grant tests. Correct batch 63 audit migration reseed expectation from 8 to 11 retained pricing role grants after revocation; no change to production grant logic. CI/staging pending.
