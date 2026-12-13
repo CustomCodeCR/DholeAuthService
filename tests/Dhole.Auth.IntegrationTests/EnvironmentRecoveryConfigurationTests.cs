@@ -2,7 +2,7 @@ using Dhole.Auth.Api.Endpoints;
 using Microsoft.Extensions.Configuration;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Dhole.Auth.UnitTests;
+namespace Dhole.Auth.IntegrationTests;
 
 [TestClass]
 public sealed class EnvironmentRecoveryConfigurationTests

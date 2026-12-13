@@ -1,3 +1,7 @@
+## [3.32.1] - 2026-12-13 (batch 74 test correction)
+
+- Align recovery authorization tests with the existing integration test project and framework. No runtime contract change.
+
 ## [3.32.0] - 2026-12-13 (candidate batch 74)
 
 - Coordinate independent Storage and DataExtraction reseed credentials, validate both local configurations before seeding Auth and disable automatic redirects. Existing superuser confirmation retained; provision matching secrets before coordinated staging.
