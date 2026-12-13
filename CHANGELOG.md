@@ -1,3 +1,7 @@
+## [3.10.1] - 2026-12-12 (partial candidate; not deployable)
+
+- Seed equivalent granular webhook administrator defaults only at first scope introduction, including fresh databases where old grants do not yet exist. Do not restore revoked granular grants on subsequent seed runs.
+
 ## [3.10.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Register ten granular Integrations staff scopes and migrate equivalent legacy grants once. Mutations preserve the corresponding read prerequisite; provider ingress remains separate.

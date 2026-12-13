@@ -185,6 +185,7 @@ public sealed class DatabaseSeeder(
             // A later seed must never restore an explicitly revoked permission.
             var introduced = definitions.Keys.Where(code => !existingCodes.Contains(code)).ToHashSet(StringComparer.OrdinalIgnoreCase);
             await MigrateGranularGrantsAsync(GranularScopeGrantMigration.ExistingGrants, introduced, attemptUserIds, cancellationToken);
+            await BackfillAdministratorWebhookGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillConfigEndpointTeamGrantsAsync(introduced, attemptUserIds, cancellationToken);
             // Backfill only newly introduced authenticated baseline scopes. Never restore a revoked grant.
             var baselineIntroduced = NotificationInboxInitialGrants.Codes.Where(introduced.Contains).ToArray();
@@ -258,6 +259,28 @@ public sealed class DatabaseSeeder(
         {
             await permissionCache.RemoveAsync(userId, cancellationToken);
         }
+    }
+
+    // The administrator historically receives both legacy webhook grants after scope seeding.
+    // A fresh database has no legacy assignments to copy. Seed equivalent new defaults only
+    // at first introduction; never restore a granular grant explicitly revoked later.
+    private async Task BackfillAdministratorWebhookGrantsAsync(HashSet<string> introduced, HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        var codes = GranularScopeGrantMigration.ExistingGrants[WebhookScopes.Read]
+            .Concat(GranularScopeGrantMigration.ExistingGrants[WebhookScopes.Manage])
+            .Where(introduced.Contains).ToArray();
+        if (codes.Length == 0) return;
+        var admin = await dbContext.Roles.SingleOrDefaultAsync(r => r.Name == AuthConstants.SystemRoles.Administrator, ct);
+        if (admin is null) return;
+        var granted = await dbContext.RoleScopes.Where(g => g.RoleId == admin.Id)
+            .Select(g => g.ScopeId).ToListAsync(ct);
+        var targets = await dbContext.Scopes.Where(s => s.IsActive && codes.Contains(s.Code))
+            .Select(s => s.Id).ToListAsync(ct);
+        var existing = granted.ToHashSet();
+        foreach (var target in targets)
+            if (existing.Add(target)) dbContext.RoleScopes.Add(RoleScope.Create(admin.Id, target, assignedBy: null));
+        affectedUsers.UnionWith(await dbContext.UserRoles.Where(g => g.RoleId == admin.Id)
+            .Select(g => g.UserId).Distinct().ToListAsync(ct));
     }
 
     // Preserve existing team-derived grants as team grants, never direct user grants.
