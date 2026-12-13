@@ -1,3 +1,7 @@
+## [3.17.0] - 2026-12-13 (candidate batch 55)
+
+- Register 14 new Pricing scopes and migrate previous grants, including retention of the audit-history grant.
+
 ## [3.16.1] - 2026-12-12 (candidate batch 54)
 
 - Correct visibility in Dynamics scope catalog test using the existing reflection pattern; verify catalog and equivalent role mappings.
