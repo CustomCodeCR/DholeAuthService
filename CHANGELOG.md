@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register six supplier followup/route scopes; copy equivalent prior read/update role and direct grants once, retaining old grants for untouched consumers. Keep append-only history and no unrelated grants.
+
 - Register four specialized SRM Config scopes and migrate equivalent prior supplier read/create role and direct grants once; no bank, route, or unrelated administration grants.
 
 - Register two independent shared Config item selector/realtime ACL scopes; preserve previously authenticated access for existing and future users via revocable baseline grants, without Config administration rights.
