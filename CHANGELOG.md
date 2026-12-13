@@ -1,3 +1,7 @@
+## [3.18.1] - 2026-12-13 (candidate batch 56)
+
+- Reconcile exact migration expectations with the new Pricing and Operations grants while preserving revocation and grant-source checks.
+
 ## [3.18.0] - 2026-12-13 (candidate batch 56)
 
 - Register 20 Operations endpoint scopes; migrate explicit grants and independently backfill team-projected grants.

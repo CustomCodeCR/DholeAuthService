@@ -76,11 +76,11 @@ public sealed class SrmCoverageScopeMigrationTests
                 var stored = await db.Database.SqlQuery<string>($"""
                     SELECT "ScopeCode" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "UserId" = {team}
                     """).ToListAsync();
-                CollectionAssert.AreEquivalent(new[] { "operations.origin.read", road, "dhole.config.operations.transition-rules.view" }, stored);
+                CollectionAssert.AreEquivalent(new[] { "operations.origin.read", road, "dhole.config.operations.transition-rules.view", "dhole.operations.origin.view-profile", "dhole.operations.origin.view-transition-checklist" }, stored);
                 var other = await db.Database.SqlQuery<string>($"""
                     SELECT "ScopeCode" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "UserId" = {unrelated}
                     """).ToListAsync();
-                CollectionAssert.AreEquivalent(new[] { "operations.case.read" }, other);
+                CollectionAssert.AreEquivalent(new[] { "operations.case.read", "dhole.operations.cases.view-contacts", "dhole.operations.cases.view-detail", "dhole.operations.cases.view-extraction-jobs", "dhole.operations.dashboard.view", "dhole.operations.cases.view-tabs", "dhole.operations.cases.view-tabs-v2", "dhole.operations.cases.view-workspace", "dhole.operations.apertures.view-completeness", "dhole.operations.apertures.view-draft" }, other);
                 Assert.IsTrue(cache.Removed.Contains(team));
                 Assert.IsTrue(cache.Removed.Contains(originUser));
                 Assert.IsFalse(await db.UserScopes.AnyAsync(g => g.UserId == team));
@@ -94,7 +94,7 @@ public sealed class SrmCoverageScopeMigrationTests
                 var stored = await db.Database.SqlQuery<string>($"""
                     SELECT "ScopeCode" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "UserId" = {team}
                     """).ToListAsync();
-                CollectionAssert.AreEquivalent(new[] { "operations.origin.read", "dhole.config.operations.transition-rules.view" }, stored);
+                CollectionAssert.AreEquivalent(new[] { "operations.origin.read", "dhole.config.operations.transition-rules.view", "dhole.operations.origin.view-profile", "dhole.operations.origin.view-transition-checklist" }, stored);
             }
         }
         finally
