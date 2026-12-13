@@ -35,7 +35,7 @@ public sealed class NotificationInboxGrantMigrationTests
         var connection = new NpgsqlConnectionStringBuilder(connectionString!) { Database = "auth_inbox_test_" + Guid.NewGuid().ToString("N"), Pooling = false };
         var options = new DbContextOptionsBuilder<ServiceDbContext>().UseNpgsql(connection.ConnectionString, x => x.EnableRetryOnFailure()).Options;
         var cache = new RecordingCache();
-        var expected = new[] { "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read" };
+        var expected = new[] { "dhole.notifications.inbox.view", "dhole.notifications.inbox.unread-count.view", "dhole.notifications.inbox.mark-read", "dhole.notifications.inbox.mark-all-read", "dhole.notifications.hub.ticket.create", "dhole.notifications.hub.negotiate", "dhole.notifications.hub.connect", "dhole.notifications.hub.subscribe-resource", "dhole.notifications.hub.unsubscribe-resource" };
         try
         {
             Guid oldId, newId;

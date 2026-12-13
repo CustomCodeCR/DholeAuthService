@@ -1,5 +1,7 @@
 ## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
 
+- Register five independently revocable SignalR scopes; extend initial personal grants for existing and future users while retaining resource-owner authorization.
+
 - Register four revocable personal inbox scopes, backfill existing non-deleted accounts only on introduction, and assign active defaults to new accounts in the persistence transaction.
 
 - Register six granular notification message/history grants; migrate equivalent role and direct grants on introduction, without changing inbox or credential delivery policy.

@@ -1,7 +1,7 @@
 namespace Dhole.Auth.Persistence.Seed;
 
-// Explicit, editable direct grants for the four formerly authenticated-only inbox actions.
-// No administrator, history, message creation or realtime resource grants are implied.
+// Explicit, editable direct grants for formerly authenticated-only inbox and hub actions.
+// Hub subscriptions still require the original resource-owner ACL; no administrative grants.
 internal static class NotificationInboxInitialGrants
 {
     public static readonly string[] Codes =
@@ -10,5 +10,10 @@ internal static class NotificationInboxInitialGrants
         "dhole.notifications.inbox.unread-count.view",
         "dhole.notifications.inbox.mark-read",
         "dhole.notifications.inbox.mark-all-read",
+        "dhole.notifications.hub.ticket.create",
+        "dhole.notifications.hub.negotiate",
+        "dhole.notifications.hub.connect",
+        "dhole.notifications.hub.subscribe-resource",
+        "dhole.notifications.hub.unsubscribe-resource",
     ];
 }

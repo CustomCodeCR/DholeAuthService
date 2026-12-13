@@ -735,6 +735,36 @@
       "action": "Marcar todas las notificaciones propias como leídas",
       "previousScope": null,
       "initialGrant": "explicit direct user grant; formerly authenticated only"
+    },
+    {
+      "scope": "dhole.notifications.hub.ticket.create",
+      "action": "Generar ticket SignalR",
+      "previousScope": null,
+      "initialGrant": "explicit direct grant; previously authenticated only, owner ACL retained"
+    },
+    {
+      "scope": "dhole.notifications.hub.negotiate",
+      "action": "Negociar conexión SignalR",
+      "previousScope": null,
+      "initialGrant": "explicit direct grant; previously authenticated only, owner ACL retained"
+    },
+    {
+      "scope": "dhole.notifications.hub.connect",
+      "action": "Conectar al transporte SignalR",
+      "previousScope": null,
+      "initialGrant": "explicit direct grant; previously authenticated only, owner ACL retained"
+    },
+    {
+      "scope": "dhole.notifications.hub.subscribe-resource",
+      "action": "Suscribirse a recurso autorizado",
+      "previousScope": null,
+      "initialGrant": "explicit direct grant; previously authenticated only, owner ACL retained"
+    },
+    {
+      "scope": "dhole.notifications.hub.unsubscribe-resource",
+      "action": "Cancelar suscripción a recurso",
+      "previousScope": null,
+      "initialGrant": "explicit direct grant; previously authenticated only, owner ACL retained"
     }
   ]
 }

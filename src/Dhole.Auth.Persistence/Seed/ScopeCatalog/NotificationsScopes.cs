@@ -40,5 +40,10 @@ internal static class NotificationsScopes
             ScopeCatalog.Create("dhole.notifications.inbox.unread-count.view", "Notificaciones · Consultar contador propio", "Permite exclusivamente la acción sobre notificaciones del usuario autenticado."),
             ScopeCatalog.Create("dhole.notifications.inbox.mark-read", "Notificaciones · Marcar notificación propia como leída", "Permite exclusivamente la acción sobre notificaciones del usuario autenticado."),
             ScopeCatalog.Create("dhole.notifications.inbox.mark-all-read", "Notificaciones · Marcar todas las notificaciones propias como leídas", "Permite exclusivamente la acción sobre notificaciones del usuario autenticado."),
+            ScopeCatalog.Create("dhole.notifications.hub.ticket.create", "Notificaciones · Generar ticket SignalR", "Permite exclusivamente la acción indicada; no reemplaza la autorización por recurso."),
+            ScopeCatalog.Create("dhole.notifications.hub.negotiate", "Notificaciones · Negociar conexión SignalR", "Permite exclusivamente la acción indicada; no reemplaza la autorización por recurso."),
+            ScopeCatalog.Create("dhole.notifications.hub.connect", "Notificaciones · Conectar al transporte SignalR", "Permite exclusivamente la acción indicada; no reemplaza la autorización por recurso."),
+            ScopeCatalog.Create("dhole.notifications.hub.subscribe-resource", "Notificaciones · Suscribirse a recurso autorizado", "Permite exclusivamente la acción indicada; no reemplaza la autorización por recurso."),
+            ScopeCatalog.Create("dhole.notifications.hub.unsubscribe-resource", "Notificaciones · Cancelar suscripción a recurso", "Permite exclusivamente la acción indicada; no reemplaza la autorización por recurso."),
         ];
 }
