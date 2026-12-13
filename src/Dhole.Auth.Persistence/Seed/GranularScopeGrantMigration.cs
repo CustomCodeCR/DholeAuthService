@@ -6,6 +6,9 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
+            ["pricing.rate.approve-low-margin"] = ["dhole.pricing.rates.reject-margin"],
+            ["pricing.rate.update"] = ["dhole.pricing.rates.select-group", "dhole.pricing.rates.resend-revision", "dhole.pricing.rates.retry-acceptance-email", "dhole.pricing.rates.resend-acceptance-email"],
+            ["pricing.rate.create"] = ["dhole.pricing.rates.create-group", "dhole.pricing.rates.duplicate"],
             ["dynamics.admin"] = ["dhole.dynamics.connections.view", "dhole.dynamics.connections.upsert", "dhole.dynamics.connections.rotate-secret", "dhole.dynamics.connections.test", "dhole.dynamics.legacy-connections.view", "dhole.dynamics.legacy-connections.upsert", "dhole.dynamics.legacy-connections.rotate-secret", "dhole.dynamics.console.view-overview", "dhole.dynamics.console.view-jobs", "dhole.dynamics.console.view-audit", "dhole.dynamics.console.view-observations", "dhole.dynamics.console.view-schedules", "dhole.dynamics.console.view-diagnostics"],
             ["dynamics.security.admin"] = ["dhole.dynamics.connections.view", "dhole.dynamics.connections.upsert", "dhole.dynamics.connections.rotate-secret", "dhole.dynamics.connections.test", "dhole.dynamics.legacy-connections.view", "dhole.dynamics.legacy-connections.upsert", "dhole.dynamics.legacy-connections.rotate-secret", "dhole.dynamics.console.view-overview", "dhole.dynamics.console.view-jobs", "dhole.dynamics.console.view-audit", "dhole.dynamics.console.view-observations", "dhole.dynamics.console.view-schedules", "dhole.dynamics.console.view-diagnostics", "dhole.dynamics.clients.view", "dhole.dynamics.clients.register", "dhole.dynamics.grants.view", "dhole.dynamics.grants.upsert", "dhole.dynamics.records.search", "dhole.dynamics.records.view-detail", "dhole.dynamics.records.create", "dhole.dynamics.records.edit", "dhole.dynamics.records.delete", "dhole.dynamics.event-automations.view", "dhole.dynamics.event-automations.upsert", "dhole.dynamics.event-automations.view-pricing-fields"],
             ["agent.browser-profiles.view"] = ["dhole.agent.browser-profiles.view", "dhole.agent.browser-profiles.view-detail", "dhole.agent.maersk-circuit.view", "dhole.agent.maersk-profiles.view-health", "dhole.agent.standby-authentication.view"],
@@ -56,7 +59,7 @@ internal static class GranularScopeGrantMigration
             ["auditlogs.events.view"] = ["dhole.auditlogs.events.view", "dhole.auditlogs.events.view-summary", "dhole.auditlogs.events.view-detail", "dhole.auditlogs.correlation-history.view"],
             ["auditlogs.entity-history.view"] = ["dhole.auditlogs.entity-history.view"],
             ["auditlogs.user-history.view"] = ["dhole.auditlogs.user-history.view"],
-            ["pricing.rate.view"] = ["dhole.auditlogs.pricing-rate-history.view"],
+            ["pricing.rate.view"] = ["dhole.auditlogs.pricing-rate-history.view", "dhole.pricing.rates.view-dashboard", "dhole.pricing.rates.view-detail", "dhole.pricing.rates.view-revisions", "dhole.pricing.rates.view-report-template", "dhole.pricing.rates.view-usd-crc", "dhole.pricing.rates.view-eur-usd", "dhole.pricing.rates.view-group"],
             ["pricing.cost.view"] = ["dhole.config.srm.pricing-suppliers.view", "dhole.config.srm.pricing-supplier-coverage.view"],
             ["operations.team.read"] = ["dhole.auth.operations-directory.view"],
             ["operations.team.member.assign"] = ["dhole.auth.operations-directory.view", "dhole.auth.operations-eligibility.view"],
