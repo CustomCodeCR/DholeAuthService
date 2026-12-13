@@ -1,3 +1,7 @@
+## [3.46.0] - 2026-12-13 (candidate batch 90)
+
+- Register fourteen independent DataExtraction email/document permissions without automatic baseline or unrelated legacy grants. Explicit assignment and staging review required.
+
 ## [3.45.0] - 2026-12-13 (candidate batch 89)
 
 - Register eight independent Pricing scopes. Migrate conditional status and LCL read/create grants from explicit legacy sources; preserve revocable authenticated approval-history access and require explicit sensitive approval assignments. CI and staging pending.
