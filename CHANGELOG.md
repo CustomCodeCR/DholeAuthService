@@ -1,3 +1,7 @@
+## [3.41.0] - 2026-12-13 (candidate batch 85)
+
+- Register 16 granular core quotation scopes from exact legacy permissions. Preserve privileged server-side role restrictions; update cumulative tests and add exact source tests. CI and staging pending.
+
 ## [3.40.0] - 2026-12-13 (candidate batch 84)
 
 - Register 17 Pricing–Dynamics synchronization scopes with exact persisted legacy grant sources. Keep administrative recovery restricted to the existing elevated security capability. Update cumulative migration tests and add exact source tests. CI and staging pending.
