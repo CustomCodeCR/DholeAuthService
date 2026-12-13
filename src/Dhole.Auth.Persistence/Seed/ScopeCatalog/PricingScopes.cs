@@ -248,5 +248,18 @@ internal static class PricingScopes
             ScopeCatalog.Create("dhole.pricing.own-lcl-schedules.edit", "Pricing · LCL / own-lcl-schedules.edit", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
             ScopeCatalog.Create("dhole.pricing.own-lcl-consolidations.calculate", "Pricing · LCL / own-lcl-consolidations.calculate", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
             ScopeCatalog.Create("dhole.pricing.own-lcl-route-matrix.calculate", "Pricing · LCL / own-lcl-route-matrix.calculate", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-term-items.view", "Pricing · rate-term-items.view", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-term-items.select", "Pricing · rate-term-items.select", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-term-items.create", "Pricing · rate-term-items.create", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-term-items.edit", "Pricing · rate-term-items.edit", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-term-items.set-active", "Pricing · rate-term-items.set-active", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rate-term-items.delete", "Pricing · rate-term-items.delete", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.lcl-rate-sources.view-coloaders", "Pricing · lcl-rate-sources.view-coloaders", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rates.view-comments", "Pricing · rates.view-comments", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.rates.view-update-eligibility", "Pricing · rates.view-update-eligibility", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.import-rates.view-panama-continuation", "Pricing · import-rates.view-panama-continuation", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.cabys.search", "Pricing · cabys.search", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.panama-continuation.view-land", "Pricing · panama-continuation.view-land", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.import-rates.create-manual-ocean-freight", "Pricing · import-rates.create-manual-ocean-freight", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
         ];
 }

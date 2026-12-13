@@ -1,3 +1,7 @@
+## [3.38.0] - 2026-12-13 (candidate batch 82)
+
+- Register 13 specialized Pricing scopes, preserving prior alternative grants for CABYS. Extend exact cumulative migration assertions for eight batch 81 and three batch 82 read scopes, retaining revocation and unrelated-role checks. CI and staging pending.
+
 ## [3.37.0] - 2026-12-13 (candidate batch 81)
 
 - Register 20 granular LCL endpoint scopes; preserve all original alternative grant sources without broadening write grants. Add exact source regression tests; CI and staging pending.
