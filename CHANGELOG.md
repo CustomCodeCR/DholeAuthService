@@ -1,3 +1,7 @@
+## [3.23.0] - 2026-12-13 (candidate batch 64)
+
+- Register 39 Dynamics scopes, preserving previous administrator/security-administrator grant boundaries (23 ordinary and 16 security-only). Update exact cumulative grant tests. Correct batch 63 audit migration reseed expectation from 8 to 11 retained pricing role grants after revocation; no change to production grant logic. CI/staging pending.
+
 ## [3.22.1] - 2026-12-13 (candidate batch 63)
 
 - Update four exact migration regression expectations for the 15 case.read scopes introduced in batch 62 and three rate.view request-read scopes from batch 63. Keep exact collection equality and unrelated-grant checks; no production authorization changes. Previous Auth CI 49120073995 compiled but failed these four assertions.

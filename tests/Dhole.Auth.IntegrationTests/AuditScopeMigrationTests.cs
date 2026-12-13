@@ -77,7 +77,7 @@ public sealed class AuditScopeMigrationTests
             {
                 var target = await db.Scopes.SingleAsync(x => x.Code == "dhole.auditlogs.pricing-rate-history.view");
                 Assert.IsFalse(await db.RoleScopes.AnyAsync(x => x.RoleId == pricingId && x.ScopeId == target.Id));
-                Assert.AreEqual(8, await db.RoleScopes.CountAsync(x => x.RoleId == pricingId));
+                Assert.AreEqual(11, await db.RoleScopes.CountAsync(x => x.RoleId == pricingId));
             }
         }
         finally
