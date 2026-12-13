@@ -1,3 +1,7 @@
+## [3.19.0] - 2026-12-13 (candidate batch 57)
+
+- Register 28 CRM endpoint scopes and migrate exact read/read-all and write capabilities without broadening portfolio visibility.
+
 ## [3.18.1] - 2026-12-13 (candidate batch 56)
 
 - Reconcile exact migration expectations with the new Pricing and Operations grants while preserving revocation and grant-source checks.

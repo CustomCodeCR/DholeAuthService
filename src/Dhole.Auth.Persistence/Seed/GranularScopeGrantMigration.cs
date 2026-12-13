@@ -6,6 +6,14 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
+            ["crm.opportunity.update"] = ["dhole.crm.opportunities.move-stage", "dhole.crm.opportunities.add-contact", "dhole.crm.opportunities.create-negotiation"],
+            ["crm.opportunity.read-all"] = ["dhole.crm.opportunities.view-detail", "dhole.crm.opportunities.view-stage-history", "dhole.crm.opportunities.view-contacts", "dhole.crm.opportunities.view-negotiations"],
+            ["crm.opportunity.read"] = ["dhole.crm.opportunities.view-detail", "dhole.crm.opportunities.view-stage-history", "dhole.crm.opportunities.view-contacts", "dhole.crm.opportunities.view-negotiations"],
+            ["crm.contact.update"] = ["dhole.crm.contacts.edit-role-flags", "dhole.crm.contacts.link-account", "dhole.crm.contacts.edit-preferences"],
+            ["crm.contact.read"] = ["dhole.crm.contacts.view-by-account", "dhole.crm.contacts.view-operations", "dhole.crm.contacts.view-detail", "dhole.crm.contacts.view-linked-accounts", "dhole.crm.contacts.view-preferences", "dhole.crm.contacts.view-consents"],
+            ["crm.account.update"] = ["dhole.crm.accounts.edit-logo", "dhole.crm.accounts.edit-quote-delivery-preference", "dhole.crm.accounts.create-business-activity"],
+            ["crm.account.read-all"] = ["dhole.crm.accounts.view-filter-options", "dhole.crm.accounts.view-labels", "dhole.crm.accounts.view-detail", "dhole.crm.accounts.view-change-history", "dhole.crm.accounts.view-assignments", "dhole.crm.accounts.view-assigned-executive", "dhole.crm.accounts.view-assigned-executives", "dhole.crm.accounts.view-quote-delivery-preference", "dhole.crm.accounts.view-business-activities"],
+            ["crm.account.read"] = ["dhole.crm.accounts.view-filter-options", "dhole.crm.accounts.view-labels", "dhole.crm.accounts.view-detail", "dhole.crm.accounts.view-change-history", "dhole.crm.accounts.view-assignments", "dhole.crm.accounts.view-assigned-executive", "dhole.crm.accounts.view-assigned-executives", "dhole.crm.accounts.view-quote-delivery-preference", "dhole.crm.accounts.view-business-activities"],
             ["operations.origin.update"] = ["dhole.operations.origin.confirm-weight", "dhole.operations.origin.edit-planning", "dhole.operations.origin.edit-progress"],
             ["operations.cost.read"] = ["dhole.operations.costs.view", "dhole.operations.costs.view-origin"],
             ["operations.case.create"] = ["dhole.operations.apertures.view-create-context", "dhole.operations.aperture-drafts.view", "dhole.operations.aperture-drafts.save", "dhole.operations.aperture-drafts.delete"],
