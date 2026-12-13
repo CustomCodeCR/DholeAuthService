@@ -143,5 +143,8 @@ internal static class AuthScopes
             ScopeCatalog.Create("dhole.auth.version-update-notifications.users.view", "Auth · Versiones · Consultar preferencias de otro usuario", "Autoriza exclusivamente la operación indicada; conserva las restricciones de propietario o SuperUsuario."),
             ScopeCatalog.Create("dhole.auth.version-update-notifications.users.edit", "Auth · Versiones · Modificar preferencias de otro usuario", "Autoriza exclusivamente la operación indicada; conserva las restricciones de propietario o SuperUsuario."),
             ScopeCatalog.Create("dhole.auth.version-update-notifications.global.edit", "Auth · Versiones · Modificar configuración global", "Autoriza exclusivamente la operación indicada; conserva las restricciones de propietario o SuperUsuario."),
+            ScopeCatalog.Create("dhole.auth.operations-directory.view", "Auth · Operations · Consultar directorio operativo", "Autoriza exclusivamente la consulta indicada; conserva filtros de elegibilidad y visibilidad de datos."),
+            ScopeCatalog.Create("dhole.auth.operations-audit-actors.view", "Auth · Operations · Consultar actores de auditoría", "Autoriza exclusivamente la consulta indicada; conserva filtros de elegibilidad y visibilidad de datos."),
+            ScopeCatalog.Create("dhole.auth.operations-eligibility.view", "Auth · Operations · Consultar elegibilidad de usuario", "Autoriza exclusivamente la consulta indicada; conserva filtros de elegibilidad y visibilidad de datos."),
         ];
 }

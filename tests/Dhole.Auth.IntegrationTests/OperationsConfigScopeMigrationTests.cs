@@ -37,7 +37,8 @@ public sealed class OperationsConfigScopeMigrationTests
         var mappings = new[] {
             ("operations.destination.read", "dhole.config.operations.destination-profiles.resolve"),
             ("operations.itinerary.configure", "dhole.config.operations.route-locations.resolve"),
-            ("operations.origin.read", "dhole.config.operations.transition-rules.view")
+            ("operations.origin.read", "dhole.config.operations.transition-rules.view"),
+            ("operations.audit.read", "dhole.auth.operations-audit-actors.view")
         };
         var rows = new List<(Guid Role, Guid User, Guid TeamUser, string Source, string Target)>();
         try
@@ -75,10 +76,10 @@ public sealed class OperationsConfigScopeMigrationTests
             {
                 foreach (var row in rows)
                 {
-                    var role = await (from g in db.RoleScopes join s in db.Scopes on g.ScopeId equals s.Id where g.RoleId == row.Role && s.Code.StartsWith("dhole.config.operations.") select s.Code).ToArrayAsync();
-                    var direct = await (from g in db.UserScopes join s in db.Scopes on g.ScopeId equals s.Id where g.UserId == row.User && s.Code.StartsWith("dhole.config.operations.") select s.Code).ToArrayAsync();
+                    var role = await (from g in db.RoleScopes join s in db.Scopes on g.ScopeId equals s.Id where g.RoleId == row.Role && s.Code == row.Target select s.Code).ToArrayAsync();
+                    var direct = await (from g in db.UserScopes join s in db.Scopes on g.ScopeId equals s.Id where g.UserId == row.User && s.Code == row.Target select s.Code).ToArrayAsync();
                     var team = await db.Database.SqlQuery<string>($"""
-                        SELECT "ScopeCode" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "UserId" = {row.TeamUser} AND "ScopeCode" LIKE 'dhole.config.operations.%'
+                        SELECT "ScopeCode" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "UserId" = {row.TeamUser} AND "ScopeCode" = {row.Target}
                         """).ToListAsync();
                     CollectionAssert.AreEquivalent(new[] { row.Target }, role);
                     CollectionAssert.AreEquivalent(new[] { row.Target }, direct);

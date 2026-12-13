@@ -46,6 +46,21 @@ public sealed class OperationsTeamScopePolicyTests
     }
 
     [TestMethod]
+    public void AuditActorLookupFollowsAuditResponsibilityWithoutTeamAdministration()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        var supervisor = new OperationsTeamScopePolicy.Membership(user, "APERTURAS", true);
+        var operatorOnly = new OperationsTeamScopePolicy.Membership(user, "APERTURAS", false);
+        var grants = OperationsTeamScopePolicy.Resolve([supervisor], eligible);
+        Assert.IsTrue(grants.Contains(new(user, "dhole.auth.operations-audit-actors.view")));
+        Assert.IsFalse(grants.Contains(new(user, "dhole.auth.operations-directory.view")));
+        Assert.IsFalse(grants.Contains(new(user, "dhole.auth.operations-eligibility.view")));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([operatorOnly], eligible).Contains(new(user, "dhole.auth.operations-audit-actors.view")));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
+    }
+
+    [TestMethod]
     public void MembershipUnionAndRemovalDoNotConferAdministrativeScopes()
     {
         var user = Guid.NewGuid();

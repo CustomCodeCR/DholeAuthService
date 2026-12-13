@@ -1,3 +1,7 @@
+## [3.3.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate three Operations directory, audit-actor and eligibility endpoints. Migrate equivalent role and direct grants once; preserve audit-derived team grants in the authoritative team projection, never as direct grants. Keep internal technical eligibility and all response filters unchanged.
+
 ## [3.2.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Separate five version-update notification endpoints into individual scopes. Introduce revocable personal grants through the existing one-time baseline migration; retain SuperUsuario checks for administrative operations and keep the existing transactional outbox unchanged.

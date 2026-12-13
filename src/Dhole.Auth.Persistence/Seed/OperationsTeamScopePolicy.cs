@@ -15,7 +15,8 @@ public static class OperationsTeamScopePolicy
         ("operations.origin.read", RoadSupplierCoverageScope),
         ("operations.destination.read", DestinationProfilesResolveScope),
         ("operations.itinerary.configure", RouteLocationsResolveScope),
-        ("operations.origin.read", TransitionRulesViewScope)
+        ("operations.origin.read", TransitionRulesViewScope),
+        ("operations.audit.read", "dhole.auth.operations-audit-actors.view")
     ];
 
     public static bool Supports(string department) =>
