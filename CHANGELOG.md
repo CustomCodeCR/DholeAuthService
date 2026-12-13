@@ -1,3 +1,7 @@
+## [3.20.0] - 2026-12-13 (candidate batch 61)
+
+- Register 32 CRM endpoint scopes; migrate existing direct and role grants only on introduction. Preserve role-only calendar reads and legacy conjunctive checks. No new role-only writes.
+
 ## [3.19.0] - 2026-12-13 (candidate batch 57)
 
 - Register 28 CRM endpoint scopes and migrate exact read/read-all and write capabilities without broadening portfolio visibility.

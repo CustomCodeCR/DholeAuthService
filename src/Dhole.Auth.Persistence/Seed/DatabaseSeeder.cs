@@ -186,6 +186,7 @@ public sealed class DatabaseSeeder(
             var introduced = definitions.Keys.Where(code => !existingCodes.Contains(code)).ToHashSet(StringComparer.OrdinalIgnoreCase);
             await MigrateGranularGrantsAsync(GranularScopeGrantMigration.ExistingGrants, introduced, attemptUserIds, cancellationToken);
             await BackfillAdministratorWebhookGrantsAsync(introduced, attemptUserIds, cancellationToken);
+            await BackfillCrmCalendarRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillConfigEndpointTeamGrantsAsync(introduced, attemptUserIds, cancellationToken);
             // Backfill only newly introduced authenticated baseline scopes. Never restore a revoked grant.
             var baselineIntroduced = NotificationInboxInitialGrants.Codes.Where(introduced.Contains).ToArray();
@@ -281,6 +282,24 @@ public sealed class DatabaseSeeder(
             if (existing.Add(target)) dbContext.RoleScopes.Add(RoleScope.Create(admin.Id, target, assignedBy: null));
         affectedUsers.UnionWith(await dbContext.UserRoles.Where(g => g.RoleId == admin.Id)
             .Select(g => g.UserId).Distinct().ToListAsync(ct));
+    }
+
+    // Preserve the existing CRM calendar role-only read path at introduction.
+    // No calendar mutation permissions are derived from a role name.
+    private async Task BackfillCrmCalendarRoleGrantsAsync(HashSet<string> introduced, HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        string[] calendarCodes = ["dhole.crm.activities.view", "dhole.crm.activities.view-bitacora", "dhole.crm.activities.view-detail", "dhole.crm.activities.view-notes", "dhole.crm.activities.view-commitments", "dhole.crm.activities.view-participants", "dhole.crm.activities.view-report", "dhole.crm.calendar.view-labels", "dhole.crm.calendar.view-users"];
+        var codes = calendarCodes.Where(introduced.Contains).ToArray();
+        if (codes.Length == 0) return;
+        var roleNames = new HashSet<string>(["Administrador","Administrator","Admin","SuperUsuario","SuperUser","SuperAdmin","SuperAdministrador"], StringComparer.OrdinalIgnoreCase);
+        var roles = (await dbContext.Roles.AsNoTracking().ToListAsync(ct)).Where(r => roleNames.Contains(r.Name)).Select(r => r.Id).ToArray();
+        var targets = await dbContext.Scopes.Where(s => s.IsActive && codes.Contains(s.Code)).Select(s => s.Id).ToListAsync(ct);
+        var existing = (await dbContext.RoleScopes.Where(g => roles.Contains(g.RoleId) && targets.Contains(g.ScopeId)).ToListAsync(ct))
+            .Select(g => (g.RoleId, g.ScopeId)).ToHashSet();
+        foreach (var role in roles)
+            foreach (var target in targets)
+                if (existing.Add((role, target))) dbContext.RoleScopes.Add(RoleScope.Create(role, target, assignedBy: null));
+        affectedUsers.UnionWith(await dbContext.UserRoles.Where(g => roles.Contains(g.RoleId)).Select(g => g.UserId).Distinct().ToListAsync(ct));
     }
 
     // Preserve existing team-derived grants as team grants, never direct user grants.
