@@ -1,3 +1,7 @@
+## [3.28.0] - 2026-12-13 (candidate batch 69)
+
+- Register fifteen Dynamics administrative scopes. Backfill six standard and nine security-only permissions from the previous role/direct grants only at first introduction. Extend exact cumulative catalog and grant-boundary regression checks. CI and staging pending.
+
 ## [3.27.0] - 2026-12-13 (candidate batch 68)
 
 - Register twelve Pricing visibility and reporting scopes, with one-time migration from existing commercial, seller assignment and reporting grants. Preserve selected/own/all data access and category-only report restrictions; no global visibility added by a new endpoint scope. CI and staging pending.
