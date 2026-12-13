@@ -160,5 +160,14 @@ internal static class AiScopes
             ScopeCatalog.Create("dhole.ai.ollama.unload-model", "AI · Descargar modelo de memoria Ollama", "Autoriza únicamente la operación indicada."),
             ScopeCatalog.Create("dhole.ai.logistics.nearest-ports", "AI · Recomendar puertos cercanos", "Autoriza únicamente la operación indicada."),
             ScopeCatalog.Create("dhole.ai.logistics.analyze-news", "AI · Analizar noticia logística", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.connections.view", "AI · Consultar conexiones", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.connections.view-detail", "AI · Consultar detalle de conexión", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.models.view", "AI · Consultar modelos", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.models.view-detail", "AI · Consultar detalle de modelo", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.profiles.view", "AI · Consultar perfiles", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.profiles.view-detail", "AI · Consultar detalle de perfil", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.profiles.view-by-key", "AI · Consultar perfil por clave", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.prompt-templates.view", "AI · Consultar plantillas de prompts", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.ai.prompt-templates.view-detail", "AI · Consultar detalle de plantilla", "Autoriza únicamente la operación indicada."),
         ];
 }

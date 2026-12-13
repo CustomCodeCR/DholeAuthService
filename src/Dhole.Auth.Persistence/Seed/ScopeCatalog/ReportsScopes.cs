@@ -39,5 +39,10 @@ internal static class ReportsScopes
             ScopeCatalog.Create("dhole.reports.templates.delete", "Reportes · Eliminar plantilla", "Autoriza únicamente la operación indicada."),
             ScopeCatalog.Create("dhole.reports.reports.generate", "Reportes · Generar reporte por ID", "Autoriza únicamente la operación indicada."),
             ScopeCatalog.Create("dhole.reports.reports.generate-by-code", "Reportes · Generar reporte por código", "Autoriza únicamente la operación indicada."),
+            ScopeCatalog.Create("dhole.reports.content-analytics.summary.view", "Reportes · Analítica de contenido · resumen", "Autoriza únicamente la lectura indicada; asignación explícita."),
+            ScopeCatalog.Create("dhole.reports.content-analytics.pages.view", "Reportes · Analítica de contenido · páginas", "Autoriza únicamente la lectura indicada; asignación explícita."),
+            ScopeCatalog.Create("dhole.reports.content-analytics.campaigns.view", "Reportes · Analítica de contenido · campañas", "Autoriza únicamente la lectura indicada; asignación explícita."),
+            ScopeCatalog.Create("dhole.reports.content-analytics.forms.view", "Reportes · Analítica de contenido · formularios", "Autoriza únicamente la lectura indicada; asignación explícita."),
+            ScopeCatalog.Create("dhole.reports.content-analytics.interactions.view", "Reportes · Analítica de contenido · interacciones", "Autoriza únicamente la lectura indicada; asignación explícita."),
         ];
 }

@@ -1,3 +1,7 @@
+## [3.49.0] - 2026-12-13 (candidate batch 93)
+
+- Register nine independent AI catalog read scopes and migrate equivalent legacy grants once. Register five content analytics report scopes requiring explicit assignment; no automatic baseline grants. CI/staging pending.
+
 ## [3.48.0] - 2026-12-13 (candidate batch 92)
 
 - Register 17 independent AI REST scopes with equivalent one-time legacy grant migration. Keep legacy scopes registered for older consumers and UI navigation; no new grants from unrelated capabilities. Extend migration assertions and verify no grant resurrection.
