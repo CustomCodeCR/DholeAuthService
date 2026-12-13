@@ -1,3 +1,7 @@
+## [3.25.1] - 2026-12-13 (candidate batch 66)
+
+- Update exact cumulative SRM migration test expectations for the new origin tracking and case itinerary grants, including reseed after revocation. No grant logic changes.
+
 ## [3.25.0] - 2026-12-13 (candidate batch 66)
 
 - Register 19 Operations transit, itinerary and transition scopes. Derive role/direct and team grants from prior operational capabilities, retaining backend conditional ACLs. Test exact scope mappings and team boundary preservation. CI/staging pending.
