@@ -1,3 +1,7 @@
+## [3.13.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register 24 extraction configuration endpoint permissions and migrate equivalent existing role/direct grants once; extend catalog regression coverage.
+
 ## [3.12.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Register sixteen Agent endpoint scopes and migrate equivalent role/direct grants once. Retain legacy scopes for extraction profile and other unmigrated consumers.

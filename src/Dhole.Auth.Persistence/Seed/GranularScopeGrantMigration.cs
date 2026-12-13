@@ -6,8 +6,13 @@ internal static class GranularScopeGrantMigration
     public static IReadOnlyDictionary<string, string[]> ExistingGrants { get; } =
         new Dictionary<string, string[]>
         {
-            ["agent.providers.view"] = ["dhole.agent.providers.view", "dhole.agent.providers.view-detail"],
-            ["agent.providers.manage"] = ["dhole.agent.providers.create", "dhole.agent.providers.edit", "dhole.agent.providers.set-active"],
+            ["agent.extraction-fields.manage"] = ["dhole.agent.extraction-fields.view", "dhole.agent.extraction-fields.create", "dhole.agent.extraction-fields.edit", "dhole.agent.extraction-fields.delete"],
+            ["agent.capture-rules.manage"] = ["dhole.agent.capture-rules.view", "dhole.agent.capture-rules.create", "dhole.agent.capture-rules.edit", "dhole.agent.capture-rules.delete", "dhole.agent.capture-rules.test"],
+            ["agent.equipment.manage"] = ["dhole.agent.equipment.view", "dhole.agent.equipment.create", "dhole.agent.equipment.edit", "dhole.agent.equipment.delete"],
+            ["agent.routes.manage"] = ["dhole.agent.routes.view", "dhole.agent.routes.create", "dhole.agent.routes.edit", "dhole.agent.routes.delete"],
+            ["agent.prompts.manage"] = ["dhole.agent.extraction-profiles.prompt-preview"],
+            ["agent.providers.view"] = ["dhole.agent.providers.view", "dhole.agent.providers.view-detail", "dhole.agent.extraction-profiles.view", "dhole.agent.extraction-profiles.view-detail"],
+            ["agent.providers.manage"] = ["dhole.agent.providers.create", "dhole.agent.providers.edit", "dhole.agent.providers.set-active", "dhole.agent.extraction-profiles.create", "dhole.agent.extraction-profiles.edit", "dhole.agent.extraction-profiles.set-active", "dhole.agent.extraction-profiles.delete"],
             ["agent.definitions.view"] = ["dhole.agent.definitions.view", "dhole.agent.definitions.view-detail"],
             ["agent.definitions.manage"] = ["dhole.agent.definitions.create", "dhole.agent.definitions.edit", "dhole.agent.definitions.set-active"],
             ["agent.credentials.view"] = ["dhole.agent.credentials.view", "dhole.agent.credentials.view-detail"],
