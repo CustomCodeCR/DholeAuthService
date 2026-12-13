@@ -1,5 +1,4 @@
-using System.Security.Cryptography;
-using System.Text;
+using Dhole.Auth.Api.Authorization;
 using Dhole.Auth.Persistence.DbContexts;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,8 +42,8 @@ public static class InternalPricingRecipientEndpoints
         ServiceDbContext db,
         CancellationToken cancellationToken)
     {
-        if (!HasValidServiceKey(request, configuration))
-            return Results.Unauthorized();
+        if (InternalServiceAuthorization.Reject(request, configuration, InternalServiceAuthorization.PricingRecipientsView) is { } denied)
+            return denied;
 
         var requiredScope = request.Query["requiredScope"].FirstOrDefault()?.Trim();
         if (!string.IsNullOrWhiteSpace(requiredScope)
@@ -76,8 +75,8 @@ public static class InternalPricingRecipientEndpoints
         ServiceDbContext db,
         CancellationToken cancellationToken)
     {
-        if (!HasValidServiceKey(request, configuration))
-            return Results.Unauthorized();
+        if (InternalServiceAuthorization.Reject(request, configuration, InternalServiceAuthorization.PricingSellersView) is { } denied)
+            return denied;
 
         var sellers = await GetActiveUsersWithAnyScopeAsync(
             db,
@@ -94,8 +93,8 @@ public static class InternalPricingRecipientEndpoints
         ServiceDbContext db,
         CancellationToken cancellationToken)
     {
-        if (!HasValidServiceKey(request, configuration))
-            return Results.Unauthorized();
+        if (InternalServiceAuthorization.Reject(request, configuration, InternalServiceAuthorization.PricingExecutivesView) is { } denied)
+            return denied;
 
         var executives = await GetActiveUsersWithRoleAsync(
             db,
@@ -112,8 +111,8 @@ public static class InternalPricingRecipientEndpoints
         ServiceDbContext db,
         CancellationToken cancellationToken)
     {
-        if (!HasValidServiceKey(request, configuration))
-            return Results.Unauthorized();
+        if (InternalServiceAuthorization.Reject(request, configuration, InternalServiceAuthorization.PricingUsersView) is { } denied)
+            return denied;
 
         var users = await db.Users
             .AsNoTracking()
@@ -204,23 +203,6 @@ public static class InternalPricingRecipientEndpoints
                 x.UserName
             ))
             .ToListAsync(cancellationToken);
-    }
-
-    private static bool HasValidServiceKey(HttpRequest request, IConfiguration configuration)
-    {
-        var headerName = configuration["InternalServices:HeaderName"]?.Trim();
-        if (string.IsNullOrWhiteSpace(headerName)) headerName = "X-Dhole-Service-Key";
-
-        var expected = configuration["InternalServices:ServiceKey"]?.Trim();
-        if (string.IsNullOrWhiteSpace(expected)) return false;
-
-        var supplied = request.Headers[headerName].FirstOrDefault()?.Trim();
-        if (string.IsNullOrWhiteSpace(supplied)) return false;
-
-        var expectedBytes = Encoding.UTF8.GetBytes(expected);
-        var suppliedBytes = Encoding.UTF8.GetBytes(supplied);
-        return expectedBytes.Length == suppliedBytes.Length
-            && CryptographicOperations.FixedTimeEquals(expectedBytes, suppliedBytes);
     }
 
     private sealed record InternalPricingUser(

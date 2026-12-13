@@ -9,14 +9,15 @@ namespace Dhole.Auth.Api.Endpoints;
 public static class EnvironmentRecoveryEndpoints
 {
     private const string ExpectedConfirmation = "REGENERAR DATOS ENV";
-    private const string ServiceKeyHeader = "X-Internal-Service-Key";
+    private const string StorageKeyHeader = "X-Storage-Environment-Reseed-Key";
+    private const string ExtractionKeyHeader = "X-DataExtraction-Environment-Reseed-Key";
 
     public static IEndpointRouteBuilder MapEnvironmentRecoveryEndpoints(this IEndpointRouteBuilder app)
     {
         app.MapPost("/api/auth/database-maintenance/reseed-environment", ReseedEnvironmentAsync)
             .WithTags("Database maintenance")
             .RequireAuthorization()
-            .RequireScope(AuthConstants.Scopes.DatabaseMaintenanceManage);
+            .RequireScope("dhole.auth.database-maintenance.reseed-environment");
 
         return app;
     }
@@ -63,6 +64,14 @@ public static class EnvironmentRecoveryEndpoints
             );
         }
 
+        // Validate both local credentials and destinations before changing Auth data.
+        var storageKey = configuration["Storage:Internal:EnvironmentReseedKey"];
+        var extractionKey = configuration["DataExtraction:Internal:EnvironmentReseedKey"];
+        var sharedKey = configuration["INTERNAL_SERVICE_KEY"];
+        var alternateSharedKey = configuration["InternalServices:ServiceKey"];
+        if (!ValidRecoveryConfiguration(configuration, storageKey, extractionKey, sharedKey, alternateSharedKey))
+            return Results.Problem(statusCode: 503, title: "Configuración de recuperación interna incompleta o insegura.");
+
         await databaseSeeder.SeedAsync(cancellationToken);
 
         var restored = new List<string>
@@ -79,6 +88,8 @@ public static class EnvironmentRecoveryEndpoints
             "DataExtraction:HttpUrl",
             "/api/internal/data-extraction/environment-reseed",
             "DataExtraction",
+            ExtractionKeyHeader,
+            extractionKey!,
             cancellationToken
         );
         if (!dataExtractionResult.Success)
@@ -98,6 +109,8 @@ public static class EnvironmentRecoveryEndpoints
             "Storage:HttpUrl",
             "/api/internal/storage/environment-reseed",
             "Storage",
+            StorageKeyHeader,
+            storageKey!,
             cancellationToken
         );
         if (!storageResult.Success)
@@ -137,12 +150,12 @@ public static class EnvironmentRecoveryEndpoints
         string fallbackUrlKey,
         string endpointPath,
         string serviceName,
+        string serviceKeyHeader,
+        string serviceKey,
         CancellationToken cancellationToken
     )
     {
         var baseUrl = configuration[primaryUrlKey] ?? configuration[fallbackUrlKey];
-        var serviceKey = configuration["INTERNAL_SERVICE_KEY"]
-            ?? configuration["InternalServices:ServiceKey"];
 
         if (string.IsNullOrWhiteSpace(baseUrl))
         {
@@ -156,7 +169,7 @@ public static class EnvironmentRecoveryEndpoints
         {
             return new InternalServiceReseedResult(
                 false,
-                "Falta INTERNAL_SERVICE_KEY en el ambiente actual."
+                "Falta la credencial dedicada de recuperación en el ambiente actual."
             );
         }
 
@@ -164,9 +177,9 @@ public static class EnvironmentRecoveryEndpoints
 
         try
         {
-            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+            using var client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(30) };
             using var message = new HttpRequestMessage(HttpMethod.Post, endpoint);
-            message.Headers.TryAddWithoutValidation(ServiceKeyHeader, serviceKey);
+            message.Headers.Add(serviceKeyHeader, serviceKey);
             using var response = await client.SendAsync(message, cancellationToken);
 
             if (!response.IsSuccessStatusCode)
@@ -187,6 +200,29 @@ public static class EnvironmentRecoveryEndpoints
             );
         }
     }
+
+    public static bool ValidRecoveryConfiguration(IConfiguration config, string? storageKey, string? extractionKey,
+        string? sharedKey, string? alternateSharedKey)
+    {
+        if (!ValidKey(storageKey) || !ValidKey(extractionKey) ||
+            string.Equals(storageKey, extractionKey, StringComparison.Ordinal) ||
+            new[] { sharedKey, alternateSharedKey }.Any(key =>
+                string.Equals(storageKey, key, StringComparison.Ordinal) ||
+                string.Equals(extractionKey, key, StringComparison.Ordinal)))
+            return false;
+
+        return ValidBase(config["STORAGE_HTTP_URL"] ?? config["Storage:HttpUrl"]) &&
+            ValidBase(config["DATAEXTRACTION_HTTP_URL"] ?? config["DataExtraction:HttpUrl"]);
+    }
+
+    private static bool ValidKey(string? value) =>
+        !string.IsNullOrWhiteSpace(value) && value.Length >= 32 &&
+        value.All(c => c >= 33 && c <= 126);
+
+    private static bool ValidBase(string? value) =>
+        Uri.TryCreate(value, UriKind.Absolute, out var uri) &&
+        uri.Scheme is "http" or "https" && string.IsNullOrEmpty(uri.UserInfo) &&
+        string.IsNullOrEmpty(uri.Query) && string.IsNullOrEmpty(uri.Fragment);
 
     private static bool IsSystemSuperUser(ClaimsPrincipal user)
     {

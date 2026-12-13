@@ -17,12 +17,12 @@ public static class DatabaseMaintenanceEndpoints
         app.MapGet("/api/auth/database-maintenance/catalog", GetCatalogAsync)
             .WithTags("Database maintenance")
             .RequireAuthorization()
-            .RequireScope(AuthConstants.Scopes.DatabaseMaintenanceManage);
+            .RequireScope("dhole.auth.database-maintenance.catalog.view");
 
         app.MapPost("/api/auth/database-maintenance/truncate", TruncateAsync)
             .WithTags("Database maintenance")
             .RequireAuthorization()
-            .RequireScope(AuthConstants.Scopes.DatabaseMaintenanceManage);
+            .RequireScope("dhole.auth.database-maintenance.truncate");
 
         return app;
     }

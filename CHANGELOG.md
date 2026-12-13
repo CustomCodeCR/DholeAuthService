@@ -1,3 +1,287 @@
+## [3.50.1] - 2026-12-13 (reconciliation candidate)
+
+- Reconcile master Auth deployment safeguards and health probes while preserving manual production approval for permission changes. Remove branch deletion; retain candidate environment preparation, permission migration, realtime user/security invalidation, and restore master version-notice Redis routing. CI and coordinated staging pending.
+
+## [3.50.0] - 2026-12-13 (candidate batch 94)
+
+- Register independent tabular report generation permission with explicit assignment only; do not inherit grants from generic authentication. CI pending.
+
+## [3.49.0] - 2026-12-13 (candidate batch 93)
+
+- Register nine independent AI catalog read scopes and migrate equivalent legacy grants once. Register five content analytics report scopes requiring explicit assignment; no automatic baseline grants. CI/staging pending.
+
+## [3.48.0] - 2026-12-13 (candidate batch 92)
+
+- Register 17 independent AI REST scopes with equivalent one-time legacy grant migration. Keep legacy scopes registered for older consumers and UI navigation; no new grants from unrelated capabilities. Extend migration assertions and verify no grant resurrection.
+
+## [3.47.0] - 2026-12-13 (candidate batch 91)
+
+- Register three independent DataExtraction realtime recovery capabilities and migrate existing extraction-view grants once; retain legacy grant for existing subscription checks. Correct four stale Pricing and baseline grant-count test expectations without weakening revocation checks. CI and staging pending.
+
+## [3.46.0] - 2026-12-13 (candidate batch 90)
+
+- Register fourteen independent DataExtraction email/document permissions without automatic baseline or unrelated legacy grants. Explicit assignment and staging review required.
+
+## [3.45.0] - 2026-12-13 (candidate batch 89)
+
+- Register eight independent Pricing scopes. Migrate conditional status and LCL read/create grants from explicit legacy sources; preserve revocable authenticated approval-history access and require explicit sensitive approval assignments. CI and staging pending.
+
+## [3.44.0] - 2026-12-13 (candidate batch 88)
+
+- Add seven independent Pricing dashboard and auxiliary endpoint scopes. Preserve exact legacy dashboard role/direct grants and aliases at introduction; five previously authenticated-only read/calculation grants remain explicitly revocable. CI and staging pending.
+
+## [3.43.0] - 2026-12-13 (candidate batch 87)
+
+- Add three independent operational quotation read scopes and migrate existing role/direct grants and authoritative team memberships. CI and staging pending.
+
+## [3.42.0] - 2026-12-13 (candidate batch 86)
+
+- Register 15 competitor tariff and analysis scopes from exact persisted legacy grants. Update cumulative migration expectations and add exact grant-source tests. CI and staging pending.
+
+## [3.41.0] - 2026-12-13 (candidate batch 85)
+
+- Register 16 granular core quotation scopes from exact legacy permissions. Preserve privileged server-side role restrictions; update cumulative tests and add exact source tests. CI and staging pending.
+
+## [3.40.0] - 2026-12-13 (candidate batch 84)
+
+- Register 17 Pricing–Dynamics synchronization scopes with exact persisted legacy grant sources. Keep administrative recovery restricted to the existing elevated security capability. Update cumulative migration tests and add exact source tests. CI and staging pending.
+
+## [3.39.0] - 2026-12-13 (candidate batch 83)
+
+- Register eight Pricing action scopes and derive grants only from existing capabilities. Correct exact rate-grant regression expectations from batch 82 and add source tests. CI and coordinated staging pending.
+
+## [3.38.0] - 2026-12-13 (candidate batch 82)
+
+- Register 13 specialized Pricing scopes, preserving prior alternative grants for CABYS. Extend exact cumulative migration assertions for eight batch 81 and three batch 82 read scopes, retaining revocation and unrelated-role checks. CI and staging pending.
+
+## [3.37.0] - 2026-12-13 (candidate batch 81)
+
+- Register 20 granular LCL endpoint scopes; preserve all original alternative grant sources without broadening write grants. Add exact source regression tests; CI and staging pending.
+
+## [3.36.0] - 2026-12-13 (candidate batch 80)
+
+- Register 17 imported-rate scopes and migrate only existing source permissions on introduction. Add catalog and migration-source regression tests; no expanded review grants. CI and staging pending.
+
+## [3.35.0] - 2026-12-13 (candidate batch 79)
+
+- Register 28 Pricing catalog and FTL tariff scopes and migrate existing grants from the exact prior permission; add isolated-source catalog regression tests. No new workspace write grants; CI and staging pending.
+
+## [3.34.0] - 2026-12-13 (candidate batch 78)
+
+- Register ten specialized Pricing cost and logistics-news scopes, backfill only their prior role/direct grants on introduction, and test source isolation. No workspace grant expansion; CI and staging pending.
+
+## [3.33.1] - 2026-12-13 (batch 77 CI correction)
+
+- Correct two cumulative migration integration test expectations to include exactly the two read-only Pricing comparison scopes introduced in batch 72 from pricing.rate.view. Preserve exact set checks, role separation, and revocation/idempotence assertions; no runtime grant changes.
+
+## [3.33.0] - 2026-12-13 (candidate batch 76)
+
+- Register eight independent Dynamics administrative scopes; migrate only existing dynamics.security.admin grants using the existing introduction-only mechanism. No new grant for normal Dynamics administrators. CI and staging pending.
+
+## [3.32.1] - 2026-12-13 (batch 74 test correction)
+
+- Align recovery authorization tests with the existing integration test project and framework. No runtime contract change.
+
+## [3.32.0] - 2026-12-13 (candidate batch 74)
+
+- Coordinate independent Storage and DataExtraction reseed credentials, validate both local configurations before seeding Auth and disable automatic redirects. Existing superuser confirmation retained; provision matching secrets before coordinated staging.
+
+## [3.31.0] - 2026-12-13 (candidate batch 72)
+
+- Register four exact rate comparison scopes, with introduction-only migration from rate view/create/update. Creation retains independent FCL import conversion authorization in Pricing. CI and staging pending.
+
+## [3.30.0] - 2026-12-13 (candidate batch 71)
+
+- Register nine exact Market Benchmark and Auto Pricing scopes and introduce grants from existing roles and direct assignments. CI and staging pending.
+
+## [3.29.0] - 2026-12-13 (candidate batch 70)
+
+- Register three independent general file and marketing upload scopes, migrate old create/download grants on introduction only. Technical DataExtraction credentials are intentionally not human scopes. CI and staging pending.
+
+## [3.28.0] - 2026-12-13 (candidate batch 69)
+
+- Register fifteen Dynamics administrative scopes. Backfill six standard and nine security-only permissions from the previous role/direct grants only at first introduction. Extend exact cumulative catalog and grant-boundary regression checks. CI and staging pending.
+
+## [3.27.0] - 2026-12-13 (candidate batch 68)
+
+- Register twelve Pricing visibility and reporting scopes, with one-time migration from existing commercial, seller assignment and reporting grants. Preserve selected/own/all data access and category-only report restrictions; no global visibility added by a new endpoint scope. CI and staging pending.
+
+## [3.26.0] - 2026-12-13 (candidate batch 67)
+
+- Register five granular protected document scopes in Storage and Operations. Preserve existing case-reader capabilities (including supervisor-owned notes and assigned stage/inventory ACLs) and derive only the two read capabilities from financial approval for the restricted receipt exception. Preserve role/direct and team-grant migration and existing per-resource controls. CI and staging pending.
+
+## [3.25.1] - 2026-12-13 (candidate batch 66)
+
+- Update exact cumulative SRM migration test expectations for the new origin tracking and case itinerary grants, including reseed after revocation. No grant logic changes.
+
+## [3.25.0] - 2026-12-13 (candidate batch 66)
+
+- Register 19 Operations transit, itinerary and transition scopes. Derive role/direct and team grants from prior operational capabilities, retaining backend conditional ACLs. Test exact scope mappings and team boundary preservation. CI/staging pending.
+
+## [3.24.0] - 2026-12-13 (candidate batch 65)
+
+- Register 19 CRM followup and reminder scopes. Migrate equivalent existing role/direct grants and calendar read-only role grants at introduction; preserve conditional activity permissions. Outbox and replay derive only from an existing active crm.reminder.replay grant, if present. CI/staging pending.
+
+## [3.23.0] - 2026-12-13 (candidate batch 64)
+
+- Register 39 Dynamics scopes, preserving previous administrator/security-administrator grant boundaries (23 ordinary and 16 security-only). Update exact cumulative grant tests. Correct batch 63 audit migration reseed expectation from 8 to 11 retained pricing role grants after revocation; no change to production grant logic. CI/staging pending.
+
+## [3.22.1] - 2026-12-13 (candidate batch 63)
+
+- Update four exact migration regression expectations for the 15 case.read scopes introduced in batch 62 and three rate.view request-read scopes from batch 63. Keep exact collection equality and unrelated-grant checks; no production authorization changes. Previous Auth CI 49120073995 compiled but failed these four assertions.
+
+## [3.22.0] - 2026-12-13 (candidate batch 63)
+
+- Register 30 request, lease and seller endpoint scopes and compatibility grants from their original capabilities; retain existing seller visibility and state rules. CI/staging pending.
+
+## [3.21.2] - 2026-12-13 (candidate batch 62)
+
+- Read the internal team grant mapping by reflection in the unit test without exposing implementation internals.
+
+## [3.21.1] - 2026-12-13 (candidate batch 62)
+
+- Fix catalog separator reported by Auth CI; retain all 22 grant mappings.
+
+## [3.21.0] - 2026-12-13 (candidate batch 62)
+
+- Register 22 Operations collaboration and document scopes. Migrate existing role/direct grants on introduction and extend team-derived projections with existing source scopes; retain resource ACL and original action predicates. No document review grant from upload alone.
+
+## [3.20.0] - 2026-12-13 (candidate batch 61)
+
+- Register 32 CRM endpoint scopes; migrate existing direct and role grants only on introduction. Preserve role-only calendar reads and legacy conjunctive checks. No new role-only writes.
+
+## [3.19.0] - 2026-12-13 (candidate batch 57)
+
+- Register 28 CRM endpoint scopes and migrate exact read/read-all and write capabilities without broadening portfolio visibility.
+
+## [3.18.1] - 2026-12-13 (candidate batch 56)
+
+- Reconcile exact migration expectations with the new Pricing and Operations grants while preserving revocation and grant-source checks.
+
+## [3.18.0] - 2026-12-13 (candidate batch 56)
+
+- Register 20 Operations endpoint scopes; migrate explicit grants and independently backfill team-projected grants.
+
+## [3.17.0] - 2026-12-13 (candidate batch 55)
+
+- Register 14 new Pricing scopes and migrate previous grants, including retention of the audit-history grant.
+
+## [3.16.1] - 2026-12-12 (candidate batch 54)
+
+- Correct visibility in Dynamics scope catalog test using the existing reflection pattern; verify catalog and equivalent role mappings.
+
+## [3.16.0] - 2026-12-12 (candidate batch 54)
+
+- Register 25 Dynamics admin scopes and migrate existing role/direct grants; 13 normal operations, 12 previously security-admin-only operations. Retain legacy grants for other consumers.
+
+## [3.15.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 53: register 22 Agent runtime scopes and migrate equivalent existing grants once. Secondary legacy policies preserve prior conjunctions without expanding effective endpoint access.
+
+## [3.14.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Batch 52: Register 18 independent Agent execution, schedule and browser profile scopes and migrate equivalent existing role/user grants; preserve legacy scopes for remaining consumers. Add catalog and grant mapping assertions.
+
+## [3.13.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register 24 extraction configuration endpoint permissions and migrate equivalent existing role/direct grants once; extend catalog regression coverage.
+
+## [3.12.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register sixteen Agent endpoint scopes and migrate equivalent role/direct grants once. Retain legacy scopes for extraction profile and other unmigrated consumers.
+
+## [3.11.1] - 2026-12-12 (partial candidate; not deployable)
+
+- Make converging granular role/direct grant migrations duplicate-safe inside the existing transaction; add PostgreSQL regression for dashboard CRUD grants and revocation persistence.
+
+## [3.11.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register six additional Analytics endpoint scopes and migrate equivalent existing role/direct grants once. Workspace save migrates only from existing dashboard mutation permissions; owner and per-action controls remain mandatory.
+
+## [3.10.1] - 2026-12-12 (partial candidate; not deployable)
+
+- Seed equivalent granular webhook administrator defaults only at first scope introduction, including fresh databases where old grants do not yet exist. Do not restore revoked granular grants on subsequent seed runs.
+
+## [3.10.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register ten granular Integrations staff scopes and migrate equivalent legacy grants once. Mutations preserve the corresponding read prerequisite; provider ingress remains separate.
+
+## [3.9.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register six Analytics catalog scopes and migrate equivalent existing datasource query/manage role and direct grants once; retain legacy for unmigrated consumers.
+
+## [3.8.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Require an exact Auth route inventory scope and the designated Gateway discovery machine identity; reject ordinary users, broad legacy management grants and wrong service markers. Keep the catalog metadata-only. Coordinate Gateway token issuance before promotion.
+
+## [3.7.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Scope system-access checks and ordinary own-password changes independently. Preserve the mandatory password recovery path only for a server-verified active account/session and prohibit password mutation during impersonation. Keep login, refresh and session-bound impersonation exit independent of revocable business grants. Backfill two revocable baseline grants once.
+
+## [3.6.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate five owner profile endpoints into independent read, preference edit, image read, image upload and image delete scopes. Preserve owner, active-account, impersonation, image validation and transactional outbox boundaries. Backfill revocable baseline grants once. Correct batch 30 test expectations for initial grants.
+
+## [3.5.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Require an independent Auth user realtime-access endpoint scope and a separate cross-user/impersonation resource permission. Backfill revocable authenticated baseline grants and equivalent administrative role/direct grants only once. Keep targeted security-event delivery separate and retain existing record existence checks. Coordinated realtime staging validation pending.
+
+## [3.4.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate database catalog, truncate and environment reseed authorization into three scopes. Migrate equivalent legacy role/direct grants once and preserve the system SuperUsuario checks, confirmation and existing maintenance safeguards. No maintenance operation is executed by this change.
+
+## [3.3.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate three Operations directory, audit-actor and eligibility endpoints. Migrate equivalent role and direct grants once; preserve audit-derived team grants in the authoritative team projection, never as direct grants. Keep internal technical eligibility and all response filters unchanged.
+
+## [3.2.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Separate five version-update notification endpoints into individual scopes. Introduce revocable personal grants through the existing one-time baseline migration; retain SuperUsuario checks for administrative operations and keep the existing transactional outbox unchanged.
+
+## [3.1.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Add nine independent technical endpoint permissions through scoped service credentials. Preserve the shared-key compatibility mode until callers migrate; strict Scoped mode rejects legacy credentials. Do not add technical grants to human roles. Add policy contract tests and migration instructions. Owner realtime and security-event delivery remain unchanged pending end-to-end validation.
+
+## [3.0.0] - 2026-12-12 (partial candidate; not deployable)
+
+- Register three Operations Config endpoint scopes and migrate equivalent legacy role/direct grants once. Generalize existing team-projection backfill and authoritative membership policy for the three additional actions, preserving the original source responsibilities.
+
+- Register three cross-module supplier queries. Migrate prior Pricing and origin role/direct grants once; backfill the authoritative origin team projection under the same advisory lock, invalidate affected users and keep future membership reconciliation authoritative.
+
+- Register ten canonical supplier/finance/evaluation/contract scopes; migrate equivalent prior role and direct assignments once. Preserve read and replace as distinct bank permissions; no ordinary supplier role gains bank access.
+
+- Register six supplier followup/route scopes; copy equivalent prior read/update role and direct grants once, retaining old grants for untouched consumers. Keep append-only history and no unrelated grants.
+
+- Register four specialized SRM Config scopes and migrate equivalent prior supplier read/create role and direct grants once; no bank, route, or unrelated administration grants.
+
+- Register two independent shared Config item selector/realtime ACL scopes; preserve previously authenticated access for existing and future users via revocable baseline grants, without Config administration rights.
+
+- Register five independently revocable SignalR scopes; extend initial personal grants for existing and future users while retaining resource-owner authorization.
+
+- Register four revocable personal inbox scopes, backfill existing non-deleted accounts only on introduction, and assign active defaults to new accounts in the persistence transaction.
+
+- Register six granular notification message/history grants; migrate equivalent role and direct grants on introduction, without changing inbox or credential delivery policy.
+
+- Register separate Gateway Operations realtime ticket and recovery scopes; migrate only equivalent prior case-read and realtime-read grants.
+
+- Register 15 Gateway third-party administration scopes and copy equivalent existing role/direct grants once. Retain legacy discovery and webhook consumers until separately audited.
+
+- Register three independent Gateway monitoring scopes and migrate existing monitoring grants; verify historical role aliases before staging.
+
+- Segregate four session endpoints, impersonation start and administrative profile read with six independent scopes; preserve dual profile policy and session-bound impersonation exit. Migrate equivalent existing grants only.
+
+- Segregate 25 administrative user, role and scope routes; migrate only equivalent existing grants. Retain dual-policy profile read, owner realtime and impersonation contracts pending separate review.
+
+- Register 12 granular Storage endpoint scopes and migrate equivalent existing role/direct grants; preserve protected document ACL and existing anonymous-capable routes pending service identity review.
+
+- Add 17 granular Config catalog permissions and one-time equivalent grants for existing roles and direct users. Shared authenticated selects/realtime migration remains pending.
+
+- Register seven granular audit read scopes; migrate existing roles and direct grants without giving Pricing readers global audit access. Retain source grants pending consumer audit.
+- Register six granular signature scopes; migrate existing role/direct grants once, including previously retired CMS equivalents; preserve revoked permissions and existing read prerequisites.
+- Add ten report template and generation scopes; migrate existing grants on introduction and preserve still-used source scopes.
+- Add six notification-template and three DataExtraction queue scopes. Copy corresponding existing role/direct grants only on first target introduction; retain old shared scopes pending consumer audit.
+- Breaking candidate: split Courier into 13 endpoint scopes, migrate existing role and direct user grants transactionally, preserve custom role membership and queue permission refresh. Test notification requires explicit review. Do not merge before coordinated API/frontend/realtime changes and staging tests.
+
 ## [2.6.0] - 2026-12-12 (staging candidate)
 
 - Define explicit regional inventory read, write and independent reconciliation scopes. Inventory membership grants inventory-only scopes; supervisors may reconcile. Add explicit Regional Costa Rica partial scope without full Costa Rica or Panama access.

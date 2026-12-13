@@ -21,5 +21,17 @@ internal static class AnalyticsScopes
         ScopeCatalog.Create("analytics.alert.manage", "Analytics · Administrar alertas", "Administrar reglas y destinatarios autorizados."),
         ScopeCatalog.Create("analytics.goal.manage", "Analytics · Administrar metas", "Administrar metas autorizadas."),
         ScopeCatalog.Create("analytics.ai.use", "Analytics · Usar Analytics con IA", "Construir consultas validadas sin ampliar permisos."),
+        ScopeCatalog.Create("dhole.analytics.datasets.view", "Analytics · Consultar datasets", "Acción específica del catálogo; no concede acceso a registros de fuentes."),
+        ScopeCatalog.Create("dhole.analytics.datasets.view-detail", "Analytics · Consultar detalle de dataset", "Acción específica del catálogo; no concede acceso a registros de fuentes."),
+        ScopeCatalog.Create("dhole.analytics.metrics.view", "Analytics · Consultar métricas", "Acción específica del catálogo; no concede acceso a registros de fuentes."),
+        ScopeCatalog.Create("dhole.analytics.catalog-drafts.view", "Analytics · Consultar borrador actual", "Acción específica del catálogo; no concede acceso a registros de fuentes."),
+        ScopeCatalog.Create("dhole.analytics.catalog-drafts.view-detail", "Analytics · Consultar revisión de borrador", "Acción específica del catálogo; no concede acceso a registros de fuentes."),
+        ScopeCatalog.Create("dhole.analytics.catalog-drafts.create", "Analytics · Crear revisión de borrador", "Acción específica del catálogo; no concede acceso a registros de fuentes."),
+        ScopeCatalog.Create("dhole.analytics.status.view", "Analytics · Consultar estado", "Acción específica; mantiene autorización de propietario, fuentes y campos cuando corresponda."),
+        ScopeCatalog.Create("dhole.analytics.workspace.view", "Analytics · Consultar espacio de dashboards", "Acción específica; mantiene autorización de propietario, fuentes y campos cuando corresponda."),
+        ScopeCatalog.Create("dhole.analytics.workspace.save", "Analytics · Guardar espacio de dashboards", "Acción específica; mantiene autorización de propietario, fuentes y campos cuando corresponda."),
+        ScopeCatalog.Create("dhole.analytics.formulas.preview", "Analytics · Previsualizar fórmula", "Acción específica; mantiene autorización de propietario, fuentes y campos cuando corresponda."),
+        ScopeCatalog.Create("dhole.analytics.studio.datasets.view", "Analytics · Consultar datasets de Studio", "Acción específica; mantiene autorización de propietario, fuentes y campos cuando corresponda."),
+        ScopeCatalog.Create("dhole.analytics.studio.query.execute", "Analytics · Ejecutar consultas de Studio", "Acción específica; mantiene autorización de propietario, fuentes y campos cuando corresponda."),
     ];
 }

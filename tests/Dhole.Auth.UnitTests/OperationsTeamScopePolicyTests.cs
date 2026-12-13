@@ -8,6 +8,59 @@ namespace Dhole.Auth.UnitTests;
 public sealed class OperationsTeamScopePolicyTests
 {
     [TestMethod]
+    public void RoadSupplierCoverageFollowsOriginMembershipOnly()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        var origin = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", false);
+        var supervisor = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", true, "ORIGIN_SUPERVISOR");
+        var docs = new OperationsTeamScopePolicy.Membership(user, "DOCUMENTACION", false);
+        var target = OperationsTeamScopePolicy.RoadSupplierCoverageScope;
+        Assert.IsTrue(OperationsTeamScopePolicy.Resolve([origin, docs], eligible).Contains(new(user, target)));
+        Assert.IsTrue(OperationsTeamScopePolicy.Resolve([supervisor], eligible).Contains(new(user, target)));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([docs], eligible).Contains(new(user, target)));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([origin], new HashSet<Guid>()));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([origin], eligible).Any(g => g.ScopeCode.StartsWith("dhole.config.srm.") && g.ScopeCode != target));
+    }
+
+    [TestMethod]
+    public void ConfigEndpointGrantsFollowExactOperationalResponsibilities()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        var origin = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", false);
+        var destination = new OperationsTeamScopePolicy.Membership(user, "PANAMA", false);
+        var head = new OperationsTeamScopePolicy.Membership(user, "APERTURAS", true, "OPERATIONS_HEAD");
+        var docs = new OperationsTeamScopePolicy.Membership(user, "DOCUMENTACION", false);
+        var a = OperationsTeamScopePolicy.Resolve([origin], eligible);
+        Assert.IsTrue(a.Contains(new(user, OperationsTeamScopePolicy.TransitionRulesViewScope)));
+        Assert.IsFalse(a.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
+        var b = OperationsTeamScopePolicy.Resolve([destination], eligible);
+        Assert.IsTrue(b.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
+        Assert.IsFalse(b.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
+        var c = OperationsTeamScopePolicy.Resolve([head], eligible);
+        Assert.IsTrue(c.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
+        Assert.IsTrue(c.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([docs], eligible).Any(g => g.ScopeCode.StartsWith("dhole.config.operations.")));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([origin, destination, head], new HashSet<Guid>()));
+    }
+
+    [TestMethod]
+    public void AuditActorLookupFollowsAuditResponsibilityWithoutTeamAdministration()
+    {
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        var supervisor = new OperationsTeamScopePolicy.Membership(user, "APERTURAS", true);
+        var operatorOnly = new OperationsTeamScopePolicy.Membership(user, "APERTURAS", false);
+        var grants = OperationsTeamScopePolicy.Resolve([supervisor], eligible);
+        Assert.IsTrue(grants.Contains(new(user, "dhole.auth.operations-audit-actors.view")));
+        Assert.IsFalse(grants.Contains(new(user, "dhole.auth.operations-directory.view")));
+        Assert.IsFalse(grants.Contains(new(user, "dhole.auth.operations-eligibility.view")));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([operatorOnly], eligible).Contains(new(user, "dhole.auth.operations-audit-actors.view")));
+        Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
+    }
+
+    [TestMethod]
     public void MembershipUnionAndRemovalDoNotConferAdministrativeScopes()
     {
         var user = Guid.NewGuid();
@@ -215,6 +268,19 @@ public sealed class OperationsTeamScopePolicyTests
         Assert.IsFalse(inventory.Any(s=>s.StartsWith("operations.destination.")));
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("INVENTARIOS",true),"operations.inventory.reconcile");
         Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("INVENTARIOS",true,"OPERATIONS_HEAD"));
+    }
+
+    [TestMethod]
+    public void OperationalQuoteScopesFollowOpeningAndLeadershipOnly()
+    {
+        foreach (var scope in new[] { "dhole.pricing.operations-quotes.search", "dhole.pricing.operations-quotes.view-consolidations", "dhole.pricing.operations-quotes.view-detail" })
+        {
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", false), scope);
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), scope);
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", true, "LOGISTICS_MANAGER"), scope);
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false), scope);
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", false), scope);
+        }
     }
 
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository

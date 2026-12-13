@@ -4,6 +4,96 @@ namespace Dhole.Auth.Persistence.Seed;
 /// are validated independently of the caller's supplied scope claims.</summary>
 public static class OperationsTeamScopePolicy
 {
+    public const string RoadSupplierCoverageScope = "dhole.config.srm.operations-road-supplier-coverage.view";
+
+    public const string DestinationProfilesResolveScope = "dhole.config.operations.destination-profiles.resolve";
+    public const string RouteLocationsResolveScope = "dhole.config.operations.route-locations.resolve";
+    public const string TransitionRulesViewScope = "dhole.config.operations.transition-rules.view";
+    // Keep these permissions in the authoritative team projection, never as direct grants.
+    internal static readonly (string Source, string Target)[] ConfigEndpointGrants =
+    [
+        ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.search"),
+        ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.view-consolidations"),
+        ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.view-detail"),
+        ("operations.origin.read", RoadSupplierCoverageScope),
+        ("operations.destination.read", DestinationProfilesResolveScope),
+        ("operations.itinerary.configure", RouteLocationsResolveScope),
+        ("operations.origin.read", TransitionRulesViewScope),
+        ("operations.audit.read", "dhole.auth.operations-audit-actors.view"),
+        ("operations.case.read", "dhole.operations.cases.view-contacts"),
+        ("operations.case.read", "dhole.operations.cases.view-detail"),
+        ("operations.case.read", "dhole.operations.cases.view-extraction-jobs"),
+        ("operations.case.read", "dhole.operations.dashboard.view"),
+        ("operations.case.read", "dhole.operations.cases.view-tabs"),
+        ("operations.case.read", "dhole.operations.cases.view-tabs-v2"),
+        ("operations.case.read", "dhole.operations.cases.view-workspace"),
+        ("operations.case.read", "dhole.operations.apertures.view-completeness"),
+        ("operations.case.read", "dhole.operations.apertures.view-draft"),
+        ("operations.case.create", "dhole.operations.apertures.view-create-context"),
+        ("operations.case.create", "dhole.operations.aperture-drafts.view"),
+        ("operations.case.create", "dhole.operations.aperture-drafts.save"),
+        ("operations.case.create", "dhole.operations.aperture-drafts.delete"),
+        ("operations.cost.read", "dhole.operations.costs.view"),
+        ("operations.cost.read", "dhole.operations.costs.view-origin"),
+        ("operations.origin.update", "dhole.operations.origin.confirm-weight"),
+        ("operations.origin.update", "dhole.operations.origin.edit-planning"),
+        ("operations.origin.update", "dhole.operations.origin.edit-progress"),
+        ("operations.origin.read", "dhole.operations.origin.view-profile"),
+        ("operations.origin.read", "dhole.operations.origin.view-transition-checklist"),
+        ("operations.case.read", "dhole.operations.collaboration.view"),
+        ("operations.case.read", "dhole.operations.collaboration.create-note"),
+        ("operations.case.read", "dhole.operations.collaboration.create-attachment"),
+        ("operations.case.read", "dhole.operations.collaboration.create-instruction"),
+        ("operations.case.read", "dhole.operations.collaboration.create-followup"),
+        ("operations.case.read", "dhole.operations.collaboration.create-task"),
+        ("operations.case.read", "dhole.operations.collaboration.edit-task"),
+        ("operations.case.read", "dhole.operations.collaboration.delete-task"),
+        ("operations.case.read", "dhole.operations.collaboration.complete-task"),
+        ("operations.case.read", "dhole.operations.documents.view"),
+        ("operations.document.upload", "dhole.operations.documents.create"),
+        ("operations.document.validate", "dhole.operations.documents.review"),
+        ("operations.case.read", "dhole.operations.road-documents.view-reference"),
+        ("operations.case.read", "dhole.operations.road-documents.view-draft"),
+        ("operations.case.read", "dhole.operations.road-documents.view-preview"),
+        ("operations.document.upload", "dhole.operations.road-documents.edit-draft"),
+        ("operations.document.upload", "dhole.operations.road-documents.analyze"),
+        ("operations.consolidation-itinerary.read", "dhole.operations.road-documents.view-manifest"),
+        ("operations.document.manage", "dhole.operations.documents.create-legacy"),
+        ("operations.document.manage", "dhole.operations.documents.create-extraction"),
+        ("operations.case.read", "dhole.operations.customer-notifications.view"),
+        ("operations.case.read", "dhole.operations.customer-notifications.send"),
+        ("operations.origin.read", "dhole.operations.transit.view-tracking"),
+        ("operations.transit.read", "dhole.operations.transit.view-tracking"),
+        ("operations.transit.manage", "dhole.operations.transit.view-tracking"),
+        ("operations.origin.update", "dhole.operations.transit.create-observation"),
+        ("operations.origin.update", "dhole.operations.transit.confirm-arrival"),
+        ("operations.transit.update", "dhole.operations.transit.create-observation"),
+        ("operations.transit.update", "dhole.operations.transit.review-origin"),
+        ("operations.transit.update", "dhole.operations.transit.confirm-arrival"),
+        ("operations.transit.update", "dhole.operations.transit.handoff"),
+        ("operations.transit.update", "dhole.operations.itinerary.edit-estimates"),
+        ("operations.transit.update", "dhole.operations.itinerary.confirm-actuals"),
+        ("operations.case.read", "dhole.operations.itinerary.view"),
+        ("operations.case.read", "dhole.storage.operations-documents.create"),
+        ("operations.case.read", "dhole.storage.operations-documents.view-registration"),
+        ("operations.case.read", "dhole.storage.operations-documents.download"),
+        ("operations.case.read", "dhole.operations.document-access.check-upload"),
+        ("operations.case.read", "dhole.operations.document-access.check-read"),
+        ("operations.closure.financial.approve", "dhole.storage.operations-documents.download"),
+        ("operations.closure.financial.approve", "dhole.operations.document-access.check-read"),
+        ("operations.itinerary.configure", "dhole.operations.itinerary.save-draft"),
+        ("operations.itinerary.configure", "dhole.operations.workflow.prepare"),
+        ("operations.consolidation-itinerary.read", "dhole.operations.consolidation-itineraries.view"),
+        ("operations.consolidation-itinerary.read", "dhole.operations.consolidation-itineraries.view-cases"),
+        ("operations.consolidation-itinerary.manage", "dhole.operations.consolidation-itineraries.create"),
+        ("operations.consolidation-itinerary.manage", "dhole.operations.consolidation-itineraries.edit"),
+        ("operations.consolidation-itinerary.manage", "dhole.operations.consolidation-itineraries.link-case"),
+        ("operations.workflow.transfer", "dhole.operations.origin.transfer"),
+        ("operations.destination.update", "dhole.operations.itinerary.save-destination-draft"),
+        ("operations.destination.update", "dhole.operations.itinerary.complete-destination"),
+        ("operations.document.manage", "dhole.operations.workflow.complete-documentation")
+    ];
+
     public static bool Supports(string department) =>
         department is "APERTURAS" or "COORDINACION_ORIGEN" or "DOCUMENTACION" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "DESTINO_CR" or "INVENTARIOS" or "FINANZAS";
 
@@ -18,6 +108,12 @@ public static class OperationsTeamScopePolicy
         });
 
     public static string[] Scopes(string department, bool supervisor, string? roleCode = null, string? teamName = null)
+    {
+        var original = BaseScopes(department, supervisor, roleCode, teamName);
+        return original.Concat(ConfigEndpointGrants.Where(g => original.Contains(g.Source, StringComparer.Ordinal)).Select(g => g.Target)).Distinct(StringComparer.Ordinal).ToArray();
+    }
+
+    private static string[] BaseScopes(string department, bool supervisor, string? roleCode, string? teamName)
     {
         if (!SupportsMembership(new(Guid.Empty, department, supervisor, roleCode))) return [];
         if(department=="INVENTARIOS")

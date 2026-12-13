@@ -2,14 +2,17 @@ name: Deploy Dhole Auth - Production
 
 on:
   # Any change to authorization scopes requires an explicitly approved deployment.
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  actions: read
+  contents: read
   packages: read
 
 concurrency:
-  group: dhole-auth-production
+  group: dhole-auth-production-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
   cancel-in-progress: false
 
 env:
@@ -19,7 +22,37 @@ env:
   COMPOSE_PROJECT: dhole
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build images
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          SHA_TAG="${GITHUB_SHA::12}"
+          docker build --pull --build-arg GITHUB_ACTOR="$GITHUB_ACTOR" --secret id=github_token,env=GITHUB_TOKEN -f src/Dhole.Auth.Api/Dockerfile -t dhole/auth-api:latest -t "dhole/auth-api:$SHA_TAG" .
+          docker build --pull --build-arg GITHUB_ACTOR="$GITHUB_ACTOR" --secret id=github_token,env=GITHUB_TOKEN -f src/Dhole.Auth.Workers/Dockerfile -t dhole/auth-workers:latest -t "dhole/auth-workers:$SHA_TAG" .
+      - name: Export exact production images
+        run: |
+          set -euo pipefail
+          mkdir -p image-bundle
+          docker save "dhole/auth-api:${GITHUB_SHA::12}" "dhole/auth-workers:${GITHUB_SHA::12}" | gzip -1 > image-bundle/images.tar.gz
+          (cd image-bundle && sha256sum images.tar.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auth-production-images-${{ github.sha }}-${{ github.run_id }}
+          path: image-bundle/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+          overwrite: true
   deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    needs: build
     runs-on: dhole-production
     steps:
       - name: Acquire host deployment lease (shared)
@@ -60,6 +93,10 @@ jobs:
           echo "::error::Host deployment lease unavailable; no deployment performed"
           kill "$keeper" 2>/dev/null || true
           exit 1
+      - name: Record deploy start
+        run: |
+          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
+          echo "DHOLE_DEPLOY_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Checkout service
         uses: actions/checkout@v4
       - name: Load Dhole deployment infrastructure
@@ -68,7 +105,21 @@ jobs:
           [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
           set -euo pipefail
           rm -rf .dhole-system
-          git clone --depth 1 --branch master https://github.com/CustomCodeCR/DholeSystem.git .dhole-system
+          cloned=0
+          for attempt in 1 2 3 4 5; do
+            if git clone --depth 1 --branch master https://github.com/CustomCodeCR/DholeSystem.git .dhole-system; then
+              cloned=1
+              break
+            fi
+            rm -rf .dhole-system
+            echo "::warning::DholeSystem clone failed ($attempt/5); retrying after transient DNS failure"
+            if [ "$attempt" -lt 5 ]; then sleep $((attempt * 5)); fi
+          done
+          if [ "$cloned" -ne 1 ]; then
+            echo "::error::Could not reach GitHub for DholeSystem production deployment"
+            exit 1
+          fi
+          test -r /opt/dhole/.env
           mkdir -p "$RUNNER_TEMP/dhole-env"
           bash .dhole-system/deploy/prepare-environments.sh /opt/dhole/.env "$RUNNER_TEMP/dhole-env"
           echo "DHOLE_ENV_FILE=$RUNNER_TEMP/dhole-env/.env.production" >> "$GITHUB_ENV"
@@ -81,16 +132,39 @@ jobs:
           docker compose version
           docker network inspect "$DHOLE_NETWORK" >/dev/null
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" config -q
-      - name: Build images
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download exact production images
+        id: artifact_download
+        uses: actions/download-artifact@v4
+        timeout-minutes: 1
+        continue-on-error: true
+        with:
+          name: auth-production-images-${{ github.sha }}-${{ github.run_id }}
+          path: image-bundle
+      - name: Clear partial artifact before retry
+        if: ${{ !cancelled() && steps.artifact_download.outcome != 'success' }}
+        run: |
+          [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
+          rm -rf image-bundle
+      - name: Retry exact production image download
+        if: ${{ !cancelled() && steps.artifact_download.outcome != 'success' }}
+        uses: actions/download-artifact@v4
+        timeout-minutes: 1
+        with:
+          name: auth-production-images-${{ github.sha }}-${{ github.run_id }}
+          path: image-bundle
+      - name: Load verified production images
         run: |
           [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
           set -euo pipefail
-          SHA_TAG="${GITHUB_SHA::12}"
-          docker build --pull --build-arg GITHUB_ACTOR="$GITHUB_ACTOR" --secret id=github_token,env=GITHUB_TOKEN -f src/Dhole.Auth.Api/Dockerfile -t dhole/auth-api:latest -t "dhole/auth-api:$SHA_TAG" .
-          docker build --pull --build-arg GITHUB_ACTOR="$GITHUB_ACTOR" --secret id=github_token,env=GITHUB_TOKEN -f src/Dhole.Auth.Workers/Dockerfile -t dhole/auth-workers:latest -t "dhole/auth-workers:$SHA_TAG" .
+          (cd image-bundle && sha256sum -c SHA256SUMS)
+          docker load -i image-bundle/images.tar.gz
+          for image in dhole/auth-api dhole/auth-workers; do
+            exact="$image:${GITHUB_SHA::12}"
+            docker image inspect "$exact" >/dev/null
+            docker tag "$exact" "$image:latest"
+            test "$(docker image inspect -f '{{.Id}}' "$image:latest")" = "$(docker image inspect -f '{{.Id}}' "$exact")"
+          done
+          rm -rf image-bundle
       - name: Deploy Auth
         shell: bash
         run: |
@@ -98,13 +172,51 @@ jobs:
           set -euo pipefail
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" up -d --no-deps --force-recreate --pull never auth-api auth-workers
           docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" ps auth-api auth-workers
-      - name: Keep only master and develop branches
+      - name: Verify Auth health after startup
         shell: bash
         run: |
           [[ -n "${DHOLE_DEPLOY_LEASE_PID:-}" && -f "${DHOLE_DEPLOY_LEASE_READY:-/nonexistent}" ]] && kill -0 "$DHOLE_DEPLOY_LEASE_PID" 2>/dev/null && [[ "$(awk '{print $22}' "/proc/$DHOLE_DEPLOY_LEASE_PID/stat" 2>/dev/null)" == "$DHOLE_DEPLOY_LEASE_START" ]] || { echo "::error::Deployment lease lost; refusing host changes"; exit 1; }
           set -euo pipefail
-          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
-          while IFS= read -r branch; do
-            case "$branch" in master|develop) continue ;; esac
-            git push origin --delete "$branch"
-          done < <(git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin | grep -v '^HEAD$' || true)
+          CONTAINER_ID="$(docker compose --env-file "$DHOLE_ENV_FILE" -f "$COMPOSE_FILE" -p "$COMPOSE_PROJECT" ps -q auth-api)"
+          test -n "$CONTAINER_ID"
+
+          for attempt in $(seq 1 30); do
+            state="$(docker inspect --format '{{.State.Status}}' "$CONTAINER_ID")"
+            if [[ "$state" != "running" ]]; then
+              echo "auth-api stopped while starting (state=$state)"
+              docker logs --tail 250 "$CONTAINER_ID" || true
+              exit 1
+            fi
+
+            container_ip="$(docker inspect --format '{{range .NetworkSettings.Networks}}{{println .IPAddress}}{{end}}' "$CONTAINER_ID" | head -n1 | tr -d '[:space:]')"
+            if [[ -n "$container_ip" ]] && curl --fail --silent --show-error --max-time 3 "http://$container_ip:8080/health" >/dev/null; then
+              echo "auth-api is healthy at $container_ip:8080"
+              exit 0
+            fi
+
+            sleep 2
+          done
+
+          echo "auth-api did not become healthy in time"
+          docker logs --tail 250 "$CONTAINER_ID" || true
+          exit 1
+      - name: Record 300 second deployment SLO
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        shell: bash
+        run: |
+          set -eu
+          now=$(date +%s)
+          created=$(curl -fsS --max-time 5 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["created_at"])' 2>/dev/null || true)
+          if [[ -n "$created" ]]; then
+            elapsed=$((now - $(date -d "$created" +%s)))
+            scope="workflow (includes queue)"
+          else
+            elapsed=$((now - ${DHOLE_DEPLOY_STARTED:-$now}))
+            scope="job only (workflow timestamp unavailable)"
+          fi
+          printf '### Deployment SLO\n- Result: %s\n- Elapsed: %ss (%s)\n- Target: <300s\n' "$JOB_RESULT" "$elapsed" "$scope" >> "$GITHUB_STEP_SUMMARY"
+          if (( elapsed >= 300 )); then echo "::warning::Deployment SLO exceeded: ${elapsed}s"; fi

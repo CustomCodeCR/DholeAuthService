@@ -24,5 +24,12 @@ internal static class AuditLogsScopes
                 "Ver historial de usuario",
                 "Permite consultar el historial de auditoría de un usuario específico."
             ),
+            ScopeCatalog.Create("dhole.auditlogs.events.view", "Auditoría · Consultar listado", "Autoriza exclusivamente la consulta indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.auditlogs.events.view-summary", "Auditoría · Consultar resumen", "Autoriza exclusivamente la consulta indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.auditlogs.events.view-detail", "Auditoría · Consultar detalle", "Autoriza exclusivamente la consulta indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.auditlogs.entity-history.view", "Auditoría · Consultar historial de entidad", "Autoriza exclusivamente la consulta indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.auditlogs.user-history.view", "Auditoría · Consultar historial de usuario", "Autoriza exclusivamente la consulta indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.auditlogs.correlation-history.view", "Auditoría · Consultar historial de correlación", "Autoriza exclusivamente la consulta indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.auditlogs.pricing-rate-history.view", "Auditoría · Consultar historial de cotización", "Autoriza exclusivamente la consulta indicada; conserva las restricciones existentes."),
         ];
 }

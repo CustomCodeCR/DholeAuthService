@@ -1,3 +1,4 @@
+using Dhole.Auth.Persistence.Seed;
 using System.Text.Json;
 using CustomCodeFramework.Core.Domain.Entities;
 using CustomCodeFramework.Messaging.Inbox;
@@ -36,16 +37,32 @@ public sealed class ServiceDbContext(
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<InboxMessage> InboxMessages => Set<InboxMessage>();
 
-    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
+        var users = ChangeTracker.Entries<User>().Where(e => e.State == EntityState.Added).Select(e => e.Entity).ToArray();
+        if (users.Length > 0)
+        {
+            var scopeIds = await Scopes.AsNoTracking().Where(s => s.IsActive && NotificationInboxInitialGrants.Codes.Contains(s.Code))
+                .Select(s => s.Id).ToListAsync(cancellationToken);
+            foreach (var user in users)
+                foreach (var id in scopeIds) user.AssignScope(id);
+        }
         AppendRealtimeUserInvalidations();
         AppendRealtimeSecurityInvalidations();
         AddDomainEventsToOutbox();
-        return base.SaveChangesAsync(cancellationToken);
+        return await base.SaveChangesAsync(cancellationToken);
     }
 
     public override int SaveChanges()
     {
+        var users = ChangeTracker.Entries<User>().Where(e => e.State == EntityState.Added).Select(e => e.Entity).ToArray();
+        if (users.Length > 0)
+        {
+            var scopeIds = Scopes.AsNoTracking().Where(s => s.IsActive && NotificationInboxInitialGrants.Codes.Contains(s.Code))
+                .Select(s => s.Id).ToList();
+            foreach (var user in users)
+                foreach (var id in scopeIds) user.AssignScope(id);
+        }
         AppendRealtimeUserInvalidations();
         AppendRealtimeSecurityInvalidations();
         AddDomainEventsToOutbox();

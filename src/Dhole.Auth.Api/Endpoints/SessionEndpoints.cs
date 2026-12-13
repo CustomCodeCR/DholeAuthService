@@ -32,7 +32,7 @@ public static class SessionEndpoints
 
                 return Results.Ok(result);
             }
-        ).RequireScope(AuthScopeNames.SessionsView);
+        ).RequireScope(GranularIdentityScopeNames.SessionsView);
 
         group.MapGet(
             "/users/{userId:guid}/active",
@@ -45,7 +45,7 @@ public static class SessionEndpoints
 
                 return Results.Ok(result);
             }
-        ).RequireScope(AuthScopeNames.SessionsView);
+        ).RequireScope(GranularIdentityScopeNames.SessionsViewActive);
 
         group.MapPatch(
             "/{sessionId:guid}/revoke",
@@ -64,7 +64,7 @@ public static class SessionEndpoints
 
                 return result.IsSuccess ? Results.NoContent() : Results.BadRequest(result.Error);
             }
-        ).RequireScope(AuthScopeNames.SessionsRevoke);
+        ).RequireScope(GranularIdentityScopeNames.SessionsRevoke);
 
         group.MapPatch(
             "/users/{userId:guid}/revoke",
@@ -83,7 +83,7 @@ public static class SessionEndpoints
 
                 return result.IsSuccess ? Results.NoContent() : Results.BadRequest(result.Error);
             }
-        ).RequireScope(AuthScopeNames.SessionsRevokeAll);
+        ).RequireScope(GranularIdentityScopeNames.SessionsRevokeAll);
 
         return app;
     }

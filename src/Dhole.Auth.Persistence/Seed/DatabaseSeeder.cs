@@ -177,6 +177,38 @@ public sealed class DatabaseSeeder(
                 );
             }
 
+            // Persist new catalog rows first, then migrate grants in the same transaction.
+            // Old grants are retired below only after the replacement grants are staged.
+            await dbContext.SaveChangesAsync(cancellationToken);
+            await MigrateGranularGrantsAsync(CourierScopes.RetiredGrants, null, attemptUserIds, cancellationToken);
+            // Only copy retained legacy grants when a target scope is introduced.
+            // A later seed must never restore an explicitly revoked permission.
+            var introduced = definitions.Keys.Where(code => !existingCodes.Contains(code)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            await MigrateGranularGrantsAsync(GranularScopeGrantMigration.ExistingGrants, introduced, attemptUserIds, cancellationToken);
+            await BackfillAdministratorWebhookGrantsAsync(introduced, attemptUserIds, cancellationToken);
+            await BackfillCrmCalendarRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
+            await BackfillPricingDashboardRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
+            await BackfillConfigEndpointTeamGrantsAsync(introduced, attemptUserIds, cancellationToken);
+            // Backfill only newly introduced authenticated baseline scopes. Never restore a revoked grant.
+            var baselineIntroduced = NotificationInboxInitialGrants.Codes.Where(introduced.Contains).ToArray();
+            if (baselineIntroduced.Length > 0)
+            {
+                var targets = await dbContext.Scopes.AsNoTracking()
+                    .Where(x => x.IsActive && baselineIntroduced.Contains(x.Code)).Select(x => x.Id).ToListAsync(cancellationToken);
+                foreach (var target in targets)
+                {
+                    var users = await dbContext.Users.AsNoTracking()
+                        .Where(x => !x.IsDeleted && !dbContext.UserScopes.Any(g => g.UserId == x.Id && g.ScopeId == target))
+                        .Select(x => x.Id).ToListAsync(cancellationToken);
+                    foreach (var id in users)
+                    {
+                        dbContext.UserScopes.Add(UserScope.Create(id, target));
+                        attemptUserIds.Add(id);
+                    }
+                }
+            }
+
+
             var obsoleteScopeIds = existingScopes
                 .Where(x => !definitions.ContainsKey(x.Code))
                 .Select(x => x.Id)
@@ -228,6 +260,132 @@ public sealed class DatabaseSeeder(
         foreach (var userId in affectedUserIds)
         {
             await permissionCache.RemoveAsync(userId, cancellationToken);
+        }
+    }
+
+    // The administrator historically receives both legacy webhook grants after scope seeding.
+    // A fresh database has no legacy assignments to copy. Seed equivalent new defaults only
+    // at first introduction; never restore a granular grant explicitly revoked later.
+    private async Task BackfillAdministratorWebhookGrantsAsync(HashSet<string> introduced, HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        var codes = GranularScopeGrantMigration.ExistingGrants[WebhookScopes.Read]
+            .Concat(GranularScopeGrantMigration.ExistingGrants[WebhookScopes.Manage])
+            .Where(introduced.Contains).ToArray();
+        if (codes.Length == 0) return;
+        var admin = await dbContext.Roles.SingleOrDefaultAsync(r => r.Name == AuthConstants.SystemRoles.Administrator, ct);
+        if (admin is null) return;
+        var granted = await dbContext.RoleScopes.Where(g => g.RoleId == admin.Id)
+            .Select(g => g.ScopeId).ToListAsync(ct);
+        var targets = await dbContext.Scopes.Where(s => s.IsActive && codes.Contains(s.Code))
+            .Select(s => s.Id).ToListAsync(ct);
+        var existing = granted.ToHashSet();
+        foreach (var target in targets)
+            if (existing.Add(target)) dbContext.RoleScopes.Add(RoleScope.Create(admin.Id, target, assignedBy: null));
+        affectedUsers.UnionWith(await dbContext.UserRoles.Where(g => g.RoleId == admin.Id)
+            .Select(g => g.UserId).Distinct().ToListAsync(ct));
+    }
+
+    // Preserve the existing CRM calendar role-only read path at introduction.
+    // No calendar mutation permissions are derived from a role name.
+    private async Task BackfillCrmCalendarRoleGrantsAsync(HashSet<string> introduced, HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        string[] calendarCodes = ["dhole.crm.activities.view", "dhole.crm.activities.view-bitacora", "dhole.crm.activities.view-detail", "dhole.crm.activities.view-notes", "dhole.crm.activities.view-commitments", "dhole.crm.activities.view-participants", "dhole.crm.activities.view-report", "dhole.crm.calendar.view-labels", "dhole.crm.calendar.view-users", "dhole.crm.followup-policies.view", "dhole.crm.followups.view", "dhole.crm.followups.view-detail", "dhole.crm.followups.view-origin", "dhole.crm.followups.view-invitees", "dhole.crm.followups.view-history", "dhole.crm.followups.view-parent-activity"];
+        var codes = calendarCodes.Where(introduced.Contains).ToArray();
+        if (codes.Length == 0) return;
+        var roleNames = new HashSet<string>(["Administrador","Administrator","Admin","SuperUsuario","SuperUser","SuperAdmin","SuperAdministrador"], StringComparer.OrdinalIgnoreCase);
+        var roles = (await dbContext.Roles.AsNoTracking().ToListAsync(ct)).Where(r => roleNames.Contains(r.Name)).Select(r => r.Id).ToArray();
+        var targets = await dbContext.Scopes.Where(s => s.IsActive && codes.Contains(s.Code)).Select(s => s.Id).ToListAsync(ct);
+        var existing = (await dbContext.RoleScopes.Where(g => roles.Contains(g.RoleId) && targets.Contains(g.ScopeId)).ToListAsync(ct))
+            .Select(g => (g.RoleId, g.ScopeId)).ToHashSet();
+        foreach (var role in roles)
+            foreach (var target in targets)
+                if (existing.Add((role, target))) dbContext.RoleScopes.Add(RoleScope.Create(role, target, assignedBy: null));
+        affectedUsers.UnionWith(await dbContext.UserRoles.Where(g => roles.Contains(g.RoleId)).Select(g => g.UserId).Distinct().ToListAsync(ct));
+    }
+
+    // The dashboards historically also accepted the exact SuperUsuario/SuperUser role aliases.
+    // Preserve those role grants only on first introduction; never regrant revoked permissions.
+    private async Task BackfillPricingDashboardRoleGrantsAsync(HashSet<string> introduced, HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        string[] dashboardCodes = ["dhole.pricing.seller-rates.view-dashboard", "dhole.pricing.rate-requests.view-dashboard"];
+        var codes = dashboardCodes.Where(introduced.Contains).ToArray();
+        if (codes.Length == 0) return;
+        var roleNames = new HashSet<string>(["SuperUsuario", "SuperUser"], StringComparer.OrdinalIgnoreCase);
+        var roles = (await dbContext.Roles.AsNoTracking().ToListAsync(ct)).Where(r => roleNames.Contains(r.Name)).Select(r => r.Id).ToArray();
+        var targets = await dbContext.Scopes.Where(s => s.IsActive && codes.Contains(s.Code)).Select(s => s.Id).ToListAsync(ct);
+        var existing = (await dbContext.RoleScopes.Where(g => roles.Contains(g.RoleId) && targets.Contains(g.ScopeId)).ToListAsync(ct))
+            .Select(g => (g.RoleId, g.ScopeId)).ToHashSet();
+        existing.UnionWith(dbContext.RoleScopes.Local.Select(g => (g.RoleId, g.ScopeId)));
+        foreach (var role in roles)
+            foreach (var target in targets)
+                if (existing.Add((role, target))) dbContext.RoleScopes.Add(RoleScope.Create(role, target, assignedBy: null));
+        affectedUsers.UnionWith(await dbContext.UserRoles.Where(g => roles.Contains(g.RoleId)).Select(g => g.UserId).Distinct().ToListAsync(ct));
+    }
+
+    // Preserve existing team-derived grants as team grants, never direct user grants.
+    // EnsureCreated test databases omit the SQL-only projection table; migrated DBs have it.
+    private async Task BackfillConfigEndpointTeamGrantsAsync(HashSet<string> introduced, HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        var mappings = OperationsTeamScopePolicy.ConfigEndpointGrants.Where(g => introduced.Contains(g.Target)).ToArray();
+        if (mappings.Length == 0) return;
+        var exists = await dbContext.Database.SqlQueryRaw<bool>(
+            """SELECT to_regclass('auth."OperationsTeamScopeGrants"') IS NOT NULL AS "Value" """).SingleAsync(ct);
+        if (!exists) return;
+        await dbContext.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(839162097425);", ct);
+        foreach (var (source, target) in mappings)
+        {
+            var users = await dbContext.Database.SqlQuery<Guid>($"""
+                SELECT "UserId" AS "Value" FROM auth."OperationsTeamScopeGrants" WHERE "ScopeCode" = {source}
+                """).ToListAsync(ct);
+            foreach (var userId in users)
+            {
+                await dbContext.Database.ExecuteSqlInterpolatedAsync($"""
+                    INSERT INTO auth."OperationsTeamScopeGrants" ("UserId", "ScopeCode")
+                    VALUES ({userId}, {target}) ON CONFLICT DO NOTHING
+                    """, ct);
+                affectedUsers.Add(userId);
+            }
+        }
+    }
+
+    // One-time migration: after the legacy rows are retired, subsequent seed runs
+    // do not recreate grants that an administrator has explicitly revoked.
+    private async Task MigrateGranularGrantsAsync(
+        IReadOnlyDictionary<string, string[]> mapping, HashSet<string>? introduced,
+        HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        foreach (var (oldCode, candidates) in mapping)
+        {
+            var newCodes = candidates.Where(code => introduced is null || introduced.Contains(code)).ToArray();
+            if (newCodes.Length == 0) continue;
+            var old = await dbContext.Scopes.AsNoTracking().SingleOrDefaultAsync(x => x.Code == oldCode, ct);
+            if (old is null || !old.IsActive) continue;
+
+            var users = await dbContext.UserScopes.AsNoTracking().Where(x => x.ScopeId == old.Id).ToListAsync(ct);
+            var roles = await dbContext.RoleScopes.AsNoTracking().Where(x => x.ScopeId == old.Id).ToListAsync(ct);
+            var roleIds = roles.Select(x => x.RoleId).Distinct().ToArray();
+            affectedUsers.UnionWith(users.Select(x => x.UserId));
+            affectedUsers.UnionWith(await dbContext.UserRoles.Where(x => roleIds.Contains(x.RoleId))
+                .Select(x => x.UserId).Distinct().ToListAsync(ct));
+
+            foreach (var newCode in newCodes)
+            {
+                var target = await dbContext.Scopes.AsNoTracking().SingleAsync(x => x.Code == newCode, ct);
+                if (!target.IsActive) throw new InvalidOperationException("Inactive replacement permission: " + newCode);
+                var targetUsers = (await dbContext.UserScopes.Where(x => x.ScopeId == target.Id)
+                    .Select(x => x.UserId).ToListAsync(ct)).ToHashSet();
+                var targetRoles = (await dbContext.RoleScopes.Where(x => x.ScopeId == target.Id)
+                    .Select(x => x.RoleId).ToListAsync(ct)).ToHashSet();
+                foreach (var user in users)
+                    if (targetUsers.Add(user.UserId))
+                        dbContext.UserScopes.Add(UserScope.Create(user.UserId, target.Id, user.AssignedBy));
+                foreach (var role in roles)
+                    if (targetRoles.Add(role.RoleId))
+                        dbContext.RoleScopes.Add(RoleScope.Create(role.RoleId, target.Id, role.AssignedBy));
+            }
+            // Flush each source within the surrounding transaction so later sources
+            // targeting the same scope see prior grants and cannot insert duplicates.
+            await dbContext.SaveChangesAsync(ct);
         }
     }
 

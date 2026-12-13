@@ -1,3 +1,4 @@
+using Dhole.Auth.Api.Authorization;
 using Dhole.Auth.Domain.Users.Enums;
 using Dhole.Auth.Persistence.DbContexts;
 using Dhole.Auth.Persistence.Seed;
@@ -21,7 +22,7 @@ public static class OperationsTeamPermissionEndpoints
         app.MapPut("/api/internal/auth/operations-team-permissions", async (
             Snapshot input, HttpRequest request, IConfiguration config, ServiceDbContext db, CancellationToken ct) =>
         {
-            if (!InternalCrmUserEndpoints.Authorized(request, config)) return Results.Unauthorized();
+            if (InternalServiceAuthorization.Reject(request, config, InternalServiceAuthorization.OperationsTeamPermissionsEdit) is { } denied) return denied;
             if (input.Revision <= 0 || input.Members is null || input.Members.Length > 50000 ||
                 input.Members.Any(m => m is null || m.UserId == Guid.Empty ||
                     !OperationsTeamScopePolicy.SupportsMembership(m)))
