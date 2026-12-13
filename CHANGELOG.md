@@ -1,3 +1,7 @@
+## [3.16.1] - 2026-12-12 (candidate batch 54)
+
+- Correct visibility in Dynamics scope catalog test using the existing reflection pattern; verify catalog and equivalent role mappings.
+
 ## [3.16.0] - 2026-12-12 (candidate batch 54)
 
 - Register 25 Dynamics admin scopes and migrate existing role/direct grants; 13 normal operations, 12 previously security-admin-only operations. Retain legacy grants for other consumers.
