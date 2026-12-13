@@ -99,4 +99,61 @@ public sealed class GranularScopeMigrationTests
             await db.Database.EnsureDeletedAsync();
         }
     }
+
+    [TestMethod]
+    public async Task MultipleDashboardMutationGrantsConvergeWithoutDuplicatesOrRevocationResurrection()
+    {
+        var connectionString = Environment.GetEnvironmentVariable("AUTH_IDENTITY_TEST_POSTGRES");
+        if (string.IsNullOrWhiteSpace(connectionString)) Assert.Inconclusive("Requires isolated PostgreSQL CI database.");
+        var connection = new NpgsqlConnectionStringBuilder(connectionString!) { Database = "auth_analytics_test_" + Guid.NewGuid().ToString("N"), Pooling = false };
+        var options = new DbContextOptionsBuilder<ServiceDbContext>().UseNpgsql(connection.ConnectionString, x => x.EnableRetryOnFailure()).Options;
+        var cache = new RecordingCache();
+        Guid roleId, readRoleId, userId;
+        try
+        {
+            await using (var db = new ServiceDbContext(options))
+            {
+                await db.Database.EnsureCreatedAsync();
+                var read = Scope.Create("analytics.dashboard.view", "Read", null);
+                var create = Scope.Create("analytics.dashboard.create", "Create", null);
+                var edit = Scope.Create("analytics.dashboard.edit", "Edit", null);
+                var delete = Scope.Create("analytics.dashboard.delete", "Delete", null);
+                var role = Role.Create("Dashboard writer", null);
+                var readRole = Role.Create("Dashboard reader", null);
+                foreach (var scope in new[] { read, create, edit, delete }) role.AssignScope(scope.Id);
+                readRole.AssignScope(read.Id);
+                var user = User.Create("analytics-migration", "analytics-migration@example.test", "Analytics", UserType.Internal, "unused-test-hash", null);
+                user.AssignRole(role.Id);
+                user.AssignScope(create.Id); user.AssignScope(edit.Id); user.AssignScope(delete.Id);
+                db.Scopes.AddRange(read, create, edit, delete);
+                db.Roles.AddRange(role, readRole);
+                db.Users.Add(user);
+                await db.SaveChangesAsync();
+                roleId = role.Id; readRoleId = readRole.Id; userId = user.Id;
+            }
+            await using (var db = new ServiceDbContext(options)) await Seed(db, cache);
+            await using (var db = new ServiceDbContext(options))
+            {
+                var id = await db.Scopes.Where(x => x.Code == "dhole.analytics.workspace.save").Select(x => x.Id).SingleAsync();
+                Assert.AreEqual(1, await db.RoleScopes.CountAsync(x => x.RoleId == roleId && x.ScopeId == id));
+                Assert.AreEqual(1, await db.UserScopes.CountAsync(x => x.UserId == userId && x.ScopeId == id));
+                Assert.AreEqual(0, await db.RoleScopes.CountAsync(x => x.RoleId == readRoleId && x.ScopeId == id));
+                Assert.IsTrue(cache.Removed.Contains(userId));
+                await db.RoleScopes.Where(x => x.RoleId == roleId && x.ScopeId == id).ExecuteDeleteAsync();
+                await db.UserScopes.Where(x => x.UserId == userId && x.ScopeId == id).ExecuteDeleteAsync();
+            }
+            await using (var db = new ServiceDbContext(options)) await Seed(db, cache);
+            await using (var db = new ServiceDbContext(options))
+            {
+                var id = await db.Scopes.Where(x => x.Code == "dhole.analytics.workspace.save").Select(x => x.Id).SingleAsync();
+                Assert.AreEqual(0, await db.RoleScopes.CountAsync(x => x.RoleId == roleId && x.ScopeId == id));
+                Assert.AreEqual(0, await db.UserScopes.CountAsync(x => x.UserId == userId && x.ScopeId == id));
+            }
+        }
+        finally
+        {
+            await using var db = new ServiceDbContext(options);
+            await db.Database.EnsureDeletedAsync();
+        }
+    }
 }

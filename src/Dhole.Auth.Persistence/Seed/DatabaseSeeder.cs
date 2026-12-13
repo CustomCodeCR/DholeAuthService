@@ -344,8 +344,10 @@ public sealed class DatabaseSeeder(
                     if (targetRoles.Add(role.RoleId))
                         dbContext.RoleScopes.Add(RoleScope.Create(role.RoleId, target.Id, role.AssignedBy));
             }
+            // Flush each source within the surrounding transaction so later sources
+            // targeting the same scope see prior grants and cannot insert duplicates.
+            await dbContext.SaveChangesAsync(ct);
         }
-        await dbContext.SaveChangesAsync(ct);
     }
 
     // Keep the original authorization boundary: only the four equivalent CRUD grants migrate.

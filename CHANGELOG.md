@@ -1,3 +1,7 @@
+## [3.11.1] - 2026-12-12 (partial candidate; not deployable)
+
+- Make converging granular role/direct grant migrations duplicate-safe inside the existing transaction; add PostgreSQL regression for dashboard CRUD grants and revocation persistence.
+
 ## [3.11.0] - 2026-12-12 (partial candidate; not deployable)
 
 - Register six additional Analytics endpoint scopes and migrate equivalent existing role/direct grants once. Workspace save migrates only from existing dashboard mutation permissions; owner and per-action controls remain mandatory.
