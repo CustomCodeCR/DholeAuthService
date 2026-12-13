@@ -1,3 +1,7 @@
+## [3.25.0] - 2026-12-13 (candidate batch 66)
+
+- Register 19 Operations transit, itinerary and transition scopes. Derive role/direct and team grants from prior operational capabilities, retaining backend conditional ACLs. Test exact scope mappings and team boundary preservation. CI/staging pending.
+
 ## [3.24.0] - 2026-12-13 (candidate batch 65)
 
 - Register 19 CRM followup and reminder scopes. Migrate equivalent existing role/direct grants and calendar read-only role grants at introduction; preserve conditional activity permissions. Outbox and replay derive only from an existing active crm.reminder.replay grant, if present. CI/staging pending.

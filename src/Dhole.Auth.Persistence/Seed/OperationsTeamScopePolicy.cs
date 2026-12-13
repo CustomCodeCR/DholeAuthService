@@ -58,7 +58,30 @@ public static class OperationsTeamScopePolicy
         ("operations.document.manage", "dhole.operations.documents.create-legacy"),
         ("operations.document.manage", "dhole.operations.documents.create-extraction"),
         ("operations.case.read", "dhole.operations.customer-notifications.view"),
-        ("operations.case.read", "dhole.operations.customer-notifications.send")
+        ("operations.case.read", "dhole.operations.customer-notifications.send"),
+        ("operations.origin.read", "dhole.operations.transit.view-tracking"),
+        ("operations.transit.read", "dhole.operations.transit.view-tracking"),
+        ("operations.transit.manage", "dhole.operations.transit.view-tracking"),
+        ("operations.origin.update", "dhole.operations.transit.create-observation"),
+        ("operations.origin.update", "dhole.operations.transit.confirm-arrival"),
+        ("operations.transit.update", "dhole.operations.transit.create-observation"),
+        ("operations.transit.update", "dhole.operations.transit.review-origin"),
+        ("operations.transit.update", "dhole.operations.transit.confirm-arrival"),
+        ("operations.transit.update", "dhole.operations.transit.handoff"),
+        ("operations.transit.update", "dhole.operations.itinerary.edit-estimates"),
+        ("operations.transit.update", "dhole.operations.itinerary.confirm-actuals"),
+        ("operations.case.read", "dhole.operations.itinerary.view"),
+        ("operations.itinerary.configure", "dhole.operations.itinerary.save-draft"),
+        ("operations.itinerary.configure", "dhole.operations.workflow.prepare"),
+        ("operations.consolidation-itinerary.read", "dhole.operations.consolidation-itineraries.view"),
+        ("operations.consolidation-itinerary.read", "dhole.operations.consolidation-itineraries.view-cases"),
+        ("operations.consolidation-itinerary.manage", "dhole.operations.consolidation-itineraries.create"),
+        ("operations.consolidation-itinerary.manage", "dhole.operations.consolidation-itineraries.edit"),
+        ("operations.consolidation-itinerary.manage", "dhole.operations.consolidation-itineraries.link-case"),
+        ("operations.workflow.transfer", "dhole.operations.origin.transfer"),
+        ("operations.destination.update", "dhole.operations.itinerary.save-destination-draft"),
+        ("operations.destination.update", "dhole.operations.itinerary.complete-destination"),
+        ("operations.document.manage", "dhole.operations.workflow.complete-documentation")
     ];
 
     public static bool Supports(string department) =>
