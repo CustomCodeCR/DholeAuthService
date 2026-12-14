@@ -33,6 +33,7 @@ public static class OperationsTeamScopePolicy
         ("operations.case.create", "dhole.operations.aperture-drafts.view"),
         ("operations.case.create", "dhole.operations.aperture-drafts.save"),
         ("operations.case.create", "dhole.operations.aperture-drafts.delete"),
+        ("operations.cost.validate", "dhole.pricing.costs.select-operational"),
         ("operations.cost.read", "dhole.operations.costs.view"),
         ("operations.cost.read", "dhole.operations.costs.view-origin"),
         ("operations.origin.update", "dhole.operations.origin.confirm-weight"),

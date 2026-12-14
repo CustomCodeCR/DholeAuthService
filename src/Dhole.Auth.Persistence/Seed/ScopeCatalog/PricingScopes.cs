@@ -185,6 +185,7 @@ internal static class PricingScopes
             ScopeCatalog.Create("dhole.pricing.logistics-news.set-active", "Pricing · Cambiar estado de noticia logística", "Autoriza exclusivamente la acción indicada."),
             ScopeCatalog.Create("dhole.pricing.costs.realtime-access", "Pricing · costs / realtime-access", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
             ScopeCatalog.Create("dhole.pricing.costs.select", "Pricing · costs / select", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
+            ScopeCatalog.Create("dhole.pricing.costs.select-operational", "Pricing · Seleccionar rubros operativos", "Consulta únicamente metadatos de costos aplicables al trámite; no concede montos de costo, venta, utilidad ni administración del catálogo."),
             ScopeCatalog.Create("dhole.pricing.costs.view-wizard-bundle", "Pricing · costs / view-wizard-bundle", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
             ScopeCatalog.Create("dhole.pricing.logistics-news.view", "Pricing · logistics-news / view", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
             ScopeCatalog.Create("dhole.pricing.logistics-news.view-impacts", "Pricing · logistics-news / view-impacts", "Autoriza exclusivamente la acción indicada; conserva las restricciones existentes."),
