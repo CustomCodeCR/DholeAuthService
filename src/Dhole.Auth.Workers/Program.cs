@@ -64,6 +64,9 @@ builder.Services.AddScoped<IAuthUserSecuritySnapshotWriter, AuthUserSecuritySnap
 
 builder.Services.AddAuthWorker(builder.Configuration);
 
+Dhole.WorkerHealth.WorkerReadiness.Install(builder.Services, "auth-workers");
+Dhole.WorkerHealth.OutboxReadiness.Install(builder.Services, builder.Configuration);
+Dhole.WorkerHealth.StreamReadiness.Install(builder.Services, builder.Configuration);
 var host = builder.Build();
 
 await host.RunAsync();

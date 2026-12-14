@@ -1,3 +1,7 @@
+## [3.50.3] - 2026-12-14
+
+- Add functional worker readiness from real outbox and Redis consumer processing cycles and existing native health checks; publish a bounded local snapshot without exposing network ports. CI and staging pending.
+
 ## [3.50.2] - 2026-12-13
 
 - Accept bounded granular-scope JWT headers on Auth API, including system-access delegation. Staging uses develop infrastructure; validate oversized invalid bearer rejection without bypassing session or scope authorization. CI and staging pending.
