@@ -50,6 +50,17 @@ public sealed class OperationsGranularItineraryScopeTests
         Assert.IsTrue(origin.Contains(new(user, "dhole.operations.transit.create-observation")));
         Assert.IsFalse(origin.Contains(new(user, "dhole.operations.transit.handoff")));
         Assert.IsFalse(transit.Contains(new(user, "dhole.operations.itinerary.complete-destination")));
+        var panama = OperationsTeamScopePolicy.Resolve([new OperationsTeamScopePolicy.Membership(user, "PANAMA", false)], eligible);
+        var costaRica = OperationsTeamScopePolicy.Resolve([new OperationsTeamScopePolicy.Membership(user, "COSTA_RICA", false)], eligible);
+        foreach (var code in new[] { "dhole.operations.transit.view-tracking", "dhole.operations.transit.create-observation", "dhole.operations.itinerary.edit-estimates", "dhole.operations.itinerary.confirm-actuals" })
+        {
+            Assert.IsTrue(panama.Contains(new(user, code)));
+            Assert.IsFalse(costaRica.Contains(new(user, code)));
+            CollectionAssert.Contains(grants["operations.panama.manage"], code);
+        }
+        Assert.IsFalse(panama.Contains(new(user, "operations.transit.update")));
+        Assert.IsFalse(panama.Contains(new(user, "dhole.operations.transit.handoff")));
+        Assert.IsFalse(panama.Contains(new(user, "dhole.operations.transit.review-origin")));
         Assert.IsEmpty(OperationsTeamScopePolicy.Resolve([], eligible));
     }
 }

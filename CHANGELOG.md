@@ -1,3 +1,7 @@
+## [3.50.4] - 2026-12-14
+
+- Derive granular itinerary estimates/actuals and tracking observation scopes for active Panama operational memberships, without granting Transit department authority or other destination access. Ecosystem 7.1.1; CI and staging pending.
+
 ## [3.50.3] - 2026-12-14
 
 - Add functional worker readiness from real outbox and Redis consumer processing cycles and existing native health checks; publish a bounded local snapshot without exposing network ports. CI and staging pending.

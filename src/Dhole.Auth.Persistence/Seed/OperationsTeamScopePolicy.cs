@@ -73,6 +73,11 @@ public static class OperationsTeamScopePolicy
         ("operations.transit.update", "dhole.operations.transit.handoff"),
         ("operations.transit.update", "dhole.operations.itinerary.edit-estimates"),
         ("operations.transit.update", "dhole.operations.itinerary.confirm-actuals"),
+        // Panama can execute its own verified road continuation only; Operations enforces the assigned stage.
+        ("operations.panama.manage", "dhole.operations.transit.view-tracking"),
+        ("operations.panama.manage", "dhole.operations.transit.create-observation"),
+        ("operations.panama.manage", "dhole.operations.itinerary.edit-estimates"),
+        ("operations.panama.manage", "dhole.operations.itinerary.confirm-actuals"),
         ("operations.case.read", "dhole.operations.itinerary.view"),
         ("operations.case.read", "dhole.storage.operations-documents.create"),
         ("operations.case.read", "dhole.storage.operations-documents.view-registration"),
