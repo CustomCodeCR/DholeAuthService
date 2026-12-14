@@ -26,6 +26,7 @@ internal static class GranularScopeGrantMigration
             ["operations.consolidation-itinerary.manage"] = ["dhole.operations.consolidation-itineraries.create", "dhole.operations.consolidation-itineraries.edit", "dhole.operations.consolidation-itineraries.link-case", "dhole.pricing.own-lcl-schedules.edit"],
             ["operations.workflow.transfer"] = ["dhole.operations.origin.transfer"],
             ["operations.destination.update"] = ["dhole.operations.itinerary.save-destination-draft", "dhole.operations.itinerary.complete-destination"],
+            ["operations.panama.manage"] = ["dhole.operations.transit.view-tracking", "dhole.operations.transit.create-observation", "dhole.operations.itinerary.edit-estimates", "dhole.operations.itinerary.confirm-actuals"],
             ["operations.document.manage"] = ["dhole.operations.documents.create-legacy", "dhole.operations.documents.create-extraction", "dhole.operations.workflow.complete-documentation"],
             ["operations.consolidation-itinerary.read"] = ["dhole.operations.road-documents.view-manifest", "dhole.operations.consolidation-itineraries.view", "dhole.operations.consolidation-itineraries.view-cases", "dhole.pricing.own-lcl-schedules.view"],
             ["operations.document.validate"] = ["dhole.operations.documents.review"],
