@@ -1,3 +1,7 @@
+## [3.51.0] - 2026-12-14
+
+- Grant the dedicated operational cost catalog scope to authorized cost validators without broad Pricing access. Ecosystem 7.4.0; CI and staging pending.
+
 ## [3.50.4] - 2026-12-14
 
 - Derive granular itinerary estimates/actuals and tracking observation scopes for active Panama operational memberships, without granting Transit department authority or other destination access. Ecosystem 7.1.1; CI and staging pending.
