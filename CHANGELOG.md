@@ -1,3 +1,7 @@
+## [3.51.2] - 2026-12-16
+
+- Derive scoped report preview rendering from document upload and enable origin supervisors to use authorized documentation. CI and staging pending.
+
 ## [3.51.1] - 2026-12-15
 
 - Align component and native build metadata with coordinated Dhole 7.9.5 recovery; preserve existing application behavior and require CI/staging before production promotion.
