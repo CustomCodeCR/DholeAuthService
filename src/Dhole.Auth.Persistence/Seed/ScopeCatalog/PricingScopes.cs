@@ -4,6 +4,8 @@ internal static class PricingScopes
 {
     public static IReadOnlyCollection<ScopeSeedDefinition> All =>
         [
+            ScopeCatalog.Create("pricing.idtra.search", "Pricing · Buscar IDTRA", "Busca expedientes compatibles de la empresa para vincular una QUO."),
+            ScopeCatalog.Create("pricing.idtra.link", "Pricing · Vincular IDTRA", "Vincula un expediente existente a una QUO desde Pricing."),
             ScopeCatalog.Create(
                 "pricing.competitor-analysis.manage",
                 "Administrar análisis de la competencia",
