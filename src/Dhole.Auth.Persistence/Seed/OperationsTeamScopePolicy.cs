@@ -116,6 +116,9 @@ public static class OperationsTeamScopePolicy
     public static string[] Scopes(string department, bool supervisor, string? roleCode = null, string? teamName = null)
     {
         var original = BaseScopes(department, supervisor, roleCode, teamName);
+        if (original.Contains("operations.case.read", StringComparer.Ordinal) &&
+            department is not ("INVENTARIOS" or "FINANZAS"))
+            original = [..original, "operations.document.upload", "dhole.reports.templates.render-preview"];
         return original.Concat(ConfigEndpointGrants.Where(g => original.Contains(g.Source, StringComparer.Ordinal)).Select(g => g.Target)).Distinct(StringComparer.Ordinal).ToArray();
     }
 

@@ -200,6 +200,7 @@ public sealed class OperationsTeamScopePolicyTests
             CollectionAssert.Contains(scopes, "operations.document.upload");
             CollectionAssert.DoesNotContain(scopes, "operations.document.delete");
             CollectionAssert.DoesNotContain(scopes, "reports.templates.view");
+            CollectionAssert.Contains(scopes, "dhole.reports.templates.render-preview");
         }
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.finance.manage");
         CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.closure.financial.approve");
