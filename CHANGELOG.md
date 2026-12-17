@@ -1,3 +1,7 @@
+## [3.52.1] - 2026-12-16
+
+- Clarify separate commercial status and linkage grants; grant existing Pricing commercial status scope independently of tariff editing.
+
 ## [3.52.0] - 2026-12-16
 
 - Candidate: restrict quote link authorization to Pricing and SuperAdmin, register dedicated IDTRA search/link and unlink/replace scopes. Unlink/replace commands pending. CI and staging pending.
