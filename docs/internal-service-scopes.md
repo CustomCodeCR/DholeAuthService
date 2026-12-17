@@ -24,3 +24,7 @@ security state. A configured scoped client is never allowed to fall back to lega
 No realtime contract or Redis stream schema changes in this batch.
 Owner resource realtime authorization, reconnection and revocation must still be
 validated with Notifications and Gateway before the release can be promoted.
+
+## Pricing acceptance → Operations → CRM
+
+`dhole.crm.internal.operations-acceptance.read` is owned by CRM and applies only to its internal account projection. It is not a user/role grant and must never be seeded into seller or SuperAdmin scopes. CRM's independent call to Auth continues to require the existing `dhole.auth.internal.crm-users.view-detail` capability; do not authorize the accepting seller or grant technical access to Operations team administration.

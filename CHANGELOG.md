@@ -1,3 +1,8 @@
+## [3.54.2] - 2026-12-17
+
+- Document the technical scope boundary and add regression coverage ensuring human claims cannot authorize the CRM executive service lookup.
+- Candidate only: CI, authenticated staging, production recovery evidence and coordinated promotion pending.
+
 ## [3.54.1] - 2026-12-17
 
 - Candidate: retain existing documentary scopes in actual Documentation leadership memberships; no new scopes.

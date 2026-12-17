@@ -59,4 +59,18 @@ public sealed class InternalServiceAuthorizationTests
         cfg["InternalServices:Mode"] = "typo";
         Assert.AreEqual(503, Check(cfg, "crm-test-key", InternalServiceAuthorization.CrmUserByUsernameView));
     }
+    [TestMethod]
+    public void SellerClaimsCannotAuthorizeBackendExecutiveLookupWithoutTechnicalCredential()
+    {
+        var cfg = Configuration("Scoped");
+        cfg["InternalServices:Clients:CRM:Scopes:1"] = InternalServiceAuthorization.CrmUserView;
+        var context = new DefaultHttpContext();
+        context.User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity(
+            [new System.Security.Claims.Claim("scope", "pricing.rate.accept crm.account.read-all")], "test-seller"));
+        var denied = InternalServiceAuthorization.Reject(context.Request, cfg, InternalServiceAuthorization.CrmUserView);
+        Assert.AreEqual(401, (denied as IStatusCodeHttpResult)?.StatusCode);
+        Assert.IsNull(Check(cfg, "crm-test-key", InternalServiceAuthorization.CrmUserView));
+        Assert.AreEqual(403, Check(cfg, "crm-test-key", InternalServiceAuthorization.OperationsTeamPermissionsEdit));
+    }
+
 }
