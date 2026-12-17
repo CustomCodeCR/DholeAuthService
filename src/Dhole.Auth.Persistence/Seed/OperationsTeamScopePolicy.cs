@@ -154,7 +154,7 @@ public static class OperationsTeamScopePolicy
             "COORDINACION_ORIGEN" => ["operations.case.read", "operations.origin.read", "operations.origin.update",
                 "operations.origin.departure.confirm", "operations.internal-note.read",
                 "operations.internal-note.create", "operations.document.manage", "operations.realtime.read"],
-            "DOCUMENTACION" => ["operations.case.read", "operations.document.manage", "operations.realtime.read"],
+            "DOCUMENTACION" => ["operations.case.read", "operations.document.manage", "operations.document.validate", "operations.realtime.read"],
             "TRANSITO" => ["operations.case.read", "operations.transit.manage", "operations.transit.read", "operations.transit.update", "operations.realtime.read"],
             "PANAMA" => ["operations.case.read", "operations.panama.manage", "operations.destination.read", "operations.destination.update", "operations.destination.pa", "operations.realtime.read"],
             "COSTA_RICA" => ["operations.case.read", "operations.costa-rica.manage", "operations.destination.read", "operations.destination.update", "operations.destination.cr", "operations.realtime.read"],
@@ -166,7 +166,9 @@ public static class OperationsTeamScopePolicy
             "DESTINO_CW" => ["operations.case.read", "operations.destination.read", "operations.destination.update", "operations.destination.cw", "operations.realtime.read"],
             _ => []
         };
-        scopes = [.. scopes, OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.document.upload"];
+        scopes = department == "DOCUMENTACION"
+            ? [.. scopes, OperationsScopes.ConsolidationItineraryRead, "operations.document.upload"]
+            : [.. scopes, OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.document.upload"];
         if (department is "COORDINACION_ORIGEN" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW")
             scopes = [.. scopes, "operations.cost.validate"];
         if (department == "COORDINACION_ORIGEN")
