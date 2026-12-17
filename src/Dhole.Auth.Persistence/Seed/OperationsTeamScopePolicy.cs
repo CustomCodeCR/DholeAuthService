@@ -118,6 +118,10 @@ public static class OperationsTeamScopePolicy
     public static string[] Scopes(string department, bool supervisor, string? roleCode = null, string? teamName = null)
     {
         var original = BaseScopes(department, supervisor, roleCode, teamName);
+        // Leadership privileges must not erase the documentary action grants of an
+        // actual Documentation membership; other departments do not acquire them.
+        if (original.Length > 0 && department == "DOCUMENTACION")
+            original = [.. original, "operations.document.manage", "operations.document.upload", "operations.document.validate"];
         // Reuse the registered internal-note scopes; private Origin access remains independently enforced.
         if (original.Length > 0 && (department is "APERTURAS" or "COORDINACION_ORIGEN" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "DESTINO_CR" || roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD"))
             original = [.. original, "operations.internal-note.read", "operations.internal-note.create"];

@@ -302,4 +302,15 @@ public sealed class OperationsTeamScopePolicyTests
         CollectionAssert.DoesNotContain(scopes, "operations.cost.read");
         CollectionAssert.DoesNotContain(scopes, "dhole.operations.costs.view");
     }
+    [DataRow("LOGISTICS_MANAGER")]
+    [DataRow("OPERATIONS_HEAD")]
+    [TestMethod]
+    public void DocumentationLeadershipRetainsDocumentActionGrants(string role)
+    {
+        var scopes = OperationsTeamScopePolicy.Scopes("DOCUMENTACION", true, role);
+        CollectionAssert.Contains(scopes, "operations.document.manage");
+        CollectionAssert.Contains(scopes, "dhole.operations.documents.create");
+        CollectionAssert.Contains(scopes, "dhole.operations.documents.review");
+        CollectionAssert.Contains(scopes, "dhole.reports.templates.render-preview");
+    }
 }
