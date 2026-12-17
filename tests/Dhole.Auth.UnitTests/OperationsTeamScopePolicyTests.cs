@@ -163,14 +163,17 @@ public sealed class OperationsTeamScopePolicyTests
     public void OpeningScopesDoNotGrantCommercialAccess()
     {
         var opening = OperationsTeamScopePolicy.Scopes("APERTURAS", false);
-        foreach (var scope in new[] { "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read" })
+        foreach (var scope in new[] { "operations.pricing.quote.read", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read" })
         {
             CollectionAssert.Contains(opening, scope);
             CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), scope);
             CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false), scope);
         }
-        foreach (var scope in new[] { "pricing.rate.update", "pricing.rate.view", "pricing.workspace.access", "crm.account.read-all", "crm.contact.read" })
+        foreach (var scope in new[] { "pricing.rate.update", "pricing.rate.view", "pricing.workspace.access", "crm.account.read-all", "crm.contact.read", "operations.pricing.quote.link", "operations.quo.unlink", "operations.quo.replace", "pricing.idtra.search", "pricing.idtra.link" })
+        {
             CollectionAssert.DoesNotContain(opening, scope);
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), scope);
+        }
     }
 
     [TestMethod]
