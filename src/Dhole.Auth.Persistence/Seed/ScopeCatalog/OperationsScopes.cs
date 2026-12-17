@@ -105,6 +105,7 @@ internal static class OperationsScopes
         ScopeCatalog.Create("dhole.operations.origin.view-transition-checklist", "Operaciones · Consultar checklist de transición", "Autoriza la acción indicada; conserva los controles de acceso al expediente, empresa y equipo."),
         ScopeCatalog.Create(RealtimeRead, "Operaciones · Tiempo real · Suscribirse", "Autoriza acceso a notificaciones SignalR de expedientes visibles para el usuario."),
         ScopeCatalog.Create("dhole.operations.collaboration.view", "Operaciones · Consultar colaboración", "Autoriza la acción del endpoint; conserva las restricciones del expediente, empresa, equipo y etapa."),
+        ScopeCatalog.Create("dhole.operations.collaboration.edit-customer-status", "Operaciones · Editar status del cliente", "Autoriza la edición del status del cliente sin sustituir los controles de expediente, empresa, equipo y etapa."),
         ScopeCatalog.Create("dhole.operations.collaboration.create-note", "Operaciones · Crear nota interna", "Autoriza la acción del endpoint; conserva las restricciones del expediente, empresa, equipo y etapa."),
         ScopeCatalog.Create("dhole.operations.collaboration.create-attachment", "Operaciones · Adjuntar archivo a nota", "Autoriza la acción del endpoint; conserva las restricciones del expediente, empresa, equipo y etapa."),
         ScopeCatalog.Create("dhole.operations.collaboration.create-instruction", "Operaciones · Crear instrucción especial", "Autoriza la acción del endpoint; conserva las restricciones del expediente, empresa, equipo y etapa."),
