@@ -1,3 +1,7 @@
+## [3.52.0] - 2026-12-16
+
+- Candidate: restrict quote link authorization to Pricing and SuperAdmin, register dedicated IDTRA search/link and unlink/replace scopes. Unlink/replace commands pending. CI and staging pending.
+
 ## [3.51.2] - 2026-12-16
 
 - Derive scoped report preview rendering from document upload and enable origin supervisors to use authorized documentation. CI and staging pending.
