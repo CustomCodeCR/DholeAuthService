@@ -211,7 +211,7 @@ public sealed class OperationsTeamScopePolicyTests
     [TestMethod]
     public void CostValidationGrantsOnlyResponsibleAreasAndLeadership()
     {
-        foreach (var department in new[] { "APERTURAS", "DOCUMENTACION", "TRANSITO" })
+        foreach (var department in new[] { "APERTURAS", "TRANSITO" })
         {
             CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes(department, false), "operations.cost.read");
             CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes(department, false), "operations.cost.validate");
@@ -292,5 +292,14 @@ public sealed class OperationsTeamScopePolicyTests
             => Task.FromResult<UserPermissionData?>(data);
         public Task<IReadOnlyCollection<string>> GetAllActiveScopeCodesAsync(CancellationToken cancellationToken = default)
             => Task.FromResult<IReadOnlyCollection<string>>([]);
+    }
+    [TestMethod]
+    public void DocumentationGrantsDocumentReviewButNotOperationalCostRead()
+    {
+        var scopes = OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false);
+        CollectionAssert.Contains(scopes, "operations.document.validate");
+        CollectionAssert.Contains(scopes, "dhole.operations.documents.review");
+        CollectionAssert.DoesNotContain(scopes, "operations.cost.read");
+        CollectionAssert.DoesNotContain(scopes, "dhole.operations.costs.view");
     }
 }

@@ -1,3 +1,8 @@
+## [3.53.1] - 2026-12-17
+
+- Grant documentary validation without implicit operational cost reads; retain existing scopes and team reconciliation.
+- Candidate; CI and staging validation pending.
+
 ## [3.53.0] - 2026-12-17
 
 - Register customer-status edit scope and derive it from operational team grants; reuse existing task action scopes.
