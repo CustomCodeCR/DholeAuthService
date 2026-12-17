@@ -1,3 +1,7 @@
+## [3.54.1] - 2026-12-17
+
+- Candidate: retain existing documentary scopes in actual Documentation leadership memberships; no new scopes.
+
 ## [3.54.0] - 2026-12-17
 
 - Reuse registered internal-note read/create grants for operational memberships; retain independent legacy Origin authorization.
