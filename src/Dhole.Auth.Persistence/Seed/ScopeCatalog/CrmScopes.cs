@@ -6,6 +6,7 @@ internal static class CrmScopes
     [
         ScopeCatalog.Create("crm.account.read", "CRM · Clientes · Consultar asignados", "Permiso específico de CRM: crm.account.read."),
         ScopeCatalog.Create("crm.account.read-all", "CRM · Clientes · Consultar todos", "Permiso específico de CRM: crm.account.read-all."),
+        ScopeCatalog.Create("crm.operations.acceptance.read", "CRM · Integración Operations · Consultar aceptación", "Permiso exclusivo del lector de servicio configurado; no concede lectura comercial general ni edición."),
         ScopeCatalog.Create("crm.account.create", "CRM · Clientes · Crear", "Permiso específico de CRM: crm.account.create."),
         ScopeCatalog.Create("crm.account.update", "CRM · Clientes · Editar", "Permiso específico de CRM: crm.account.update."),
         ScopeCatalog.Create("crm.account.category.manage", "CRM · Clientes · Asignar categoría", "Permite definir o cambiar la categoría comercial del cliente al crearlo, editarlo o convertir un prospecto. No se concede a vendedores por defecto."),

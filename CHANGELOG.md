@@ -1,3 +1,8 @@
+## [3.54.2] - 2026-12-17
+
+- Register the restricted CRM Operations acceptance reader scope without granting it to ordinary sellers.
+- Incomplete candidate only; no merge, staging or production validation yet.
+
 ## [3.54.1] - 2026-12-17
 
 - Candidate: retain existing documentary scopes in actual Documentation leadership memberships; no new scopes.
