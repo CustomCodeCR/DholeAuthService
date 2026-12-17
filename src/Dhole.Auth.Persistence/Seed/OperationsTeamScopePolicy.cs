@@ -42,6 +42,7 @@ public static class OperationsTeamScopePolicy
         ("operations.origin.read", "dhole.operations.origin.view-profile"),
         ("operations.origin.read", "dhole.operations.origin.view-transition-checklist"),
         ("operations.case.read", "dhole.operations.collaboration.view"),
+        ("operations.case.read", "dhole.operations.collaboration.edit-customer-status"),
         ("operations.case.read", "dhole.operations.collaboration.create-note"),
         ("operations.case.read", "dhole.operations.collaboration.create-attachment"),
         ("operations.case.read", "dhole.operations.collaboration.create-instruction"),
