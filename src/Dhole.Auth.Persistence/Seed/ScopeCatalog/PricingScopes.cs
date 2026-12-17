@@ -4,6 +4,8 @@ internal static class PricingScopes
 {
     public static IReadOnlyCollection<ScopeSeedDefinition> All =>
         [
+            ScopeCatalog.Create("pricing.rate.client-decision", "Pricing · Aceptar o rechazar QUO", "Decisión comercial sin permiso para modificar costos ni vincular IDTRA."),
+            ScopeCatalog.Create("pricing.seller-rate.client-decision", "Ventas · Aceptar o rechazar QUO", "Decisión comercial de Ventas; conserva titularidad y estado, sin acceso a IDTRA."),
             ScopeCatalog.Create("pricing.idtra.search", "Pricing · Buscar IDTRA", "Busca expedientes compatibles de la empresa para vincular una QUO."),
             ScopeCatalog.Create("pricing.idtra.link", "Pricing · Vincular IDTRA", "Vincula un expediente existente a una QUO desde Pricing."),
             ScopeCatalog.Create(

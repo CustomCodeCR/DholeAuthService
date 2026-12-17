@@ -568,7 +568,7 @@ public sealed class DatabaseSeeder(
         // Every member of the Pricing role may inspect and calculate market
         // suggestions. Applying, overriding and approving sales remain separately gated.
         var grantedCodes = PricingAverageScopes
-            .Concat([PricingWorkspaceScope, CompetitorAnalysisScope, StorageFilesCreateScope, StorageFilesDownloadScope, "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.quo.unlink", "operations.quo.replace", "pricing.idtra.search", "pricing.idtra.link", "dhole.pricing.rates.edit-status"])
+            .Concat([PricingWorkspaceScope, CompetitorAnalysisScope, StorageFilesCreateScope, StorageFilesDownloadScope, "operations.pricing.quote.read", "operations.pricing.quote.link", "operations.quo.unlink", "operations.quo.replace", "pricing.idtra.search", "pricing.idtra.link", "pricing.rate.client-decision"])
             .ToArray();
         var grantedScopeIds = await dbContext.Scopes
             .Where(x => x.IsActive && grantedCodes.Contains(x.Code))
