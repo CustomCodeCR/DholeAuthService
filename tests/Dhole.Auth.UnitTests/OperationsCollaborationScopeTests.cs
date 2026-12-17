@@ -6,6 +6,20 @@ namespace Dhole.Auth.UnitTests;
 public sealed class OperationsCollaborationScopeTests
 {
     [TestMethod]
+    public void InternalLogReusesRegisteredScopesForOperationalMemberships()
+    {
+        foreach (var department in new[] { "APERTURAS", "COORDINACION_ORIGEN", "TRANSITO", "PANAMA", "COSTA_RICA", "DESTINO_GT", "DESTINO_CR" })
+        {
+            var scopes = OperationsTeamScopePolicy.Scopes(department, false);
+            CollectionAssert.Contains(scopes, "operations.internal-note.read");
+            CollectionAssert.Contains(scopes, "operations.internal-note.create");
+            Assert.AreEqual(1, scopes.Count(s => s == "operations.internal-note.read"));
+        }
+        foreach (var department in new[] { "DOCUMENTACION", "FINANZAS", "INVENTARIOS" })
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes(department, false), "operations.internal-note.read");
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), "operations.internal-note.create");
+    }
+    [TestMethod]
     public void Existing_team_grants_migrate_without_document_review_escalation()
     {
         var user = Guid.NewGuid();
