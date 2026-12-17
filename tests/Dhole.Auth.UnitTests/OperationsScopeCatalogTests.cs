@@ -22,7 +22,7 @@ public sealed class OperationsScopeCatalogTests
             Name = (string)x.GetType().GetProperty("Name")!.GetValue(x)!
         }).Where(x => x.Code.StartsWith("operations.", StringComparison.Ordinal)).ToArray();
 
-        Assert.AreEqual(65, scopes.Length, "Every Operations backend scope must appear in Auth.");
+        Assert.AreEqual(67, scopes.Length, "Every Operations backend scope must appear in Auth.");
         foreach (var code in new[] { "operations.itinerary.configure", "operations.transit.update", "operations.destination.us",
             "operations.consolidation-itinerary.read", "operations.consolidation-itinerary.manage" })
             CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), code);
@@ -50,6 +50,8 @@ public sealed class OperationsScopeCatalogTests
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.finance.manage");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.pricing.quote.read");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.pricing.quote.link");
+        CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.quo.unlink");
+        CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.quo.replace");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.crm.account.select");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.crm.contact.read");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.catalog.cabys.read");
