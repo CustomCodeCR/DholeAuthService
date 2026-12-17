@@ -1,3 +1,8 @@
+## [3.54.0] - 2026-12-17
+
+- Reuse registered internal-note read/create grants for operational memberships; retain independent legacy Origin authorization.
+- Candidate only; CI, previous release readiness, staging and production approval pending.
+
 ## [3.53.1] - 2026-12-17
 
 - Grant documentary validation without implicit operational cost reads; retain existing scopes and team reconciliation.
