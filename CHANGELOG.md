@@ -1,7 +1,12 @@
+## [3.54.3] - 2026-12-17
+
+- Preserve existing acceptance reader scope; document isolated technical credentials without adding seller permissions.
+- Candidate only: fresh CI, authenticated staging and production recovery evidence pending.
+
 ## [3.54.2] - 2026-12-17
 
-- Document the technical scope boundary and add regression coverage ensuring human claims cannot authorize the CRM executive service lookup.
-- Candidate only: CI, authenticated staging, production recovery evidence and coordinated promotion pending.
+- Register the restricted CRM Operations acceptance reader scope without granting it to ordinary sellers.
+- Incomplete candidate only; no merge, staging or production validation yet.
 
 ## [3.54.1] - 2026-12-17
 
