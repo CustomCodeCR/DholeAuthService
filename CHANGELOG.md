@@ -1,3 +1,8 @@
+## [3.54.3] - 2026-12-17
+
+- Preserve existing acceptance reader scope; document isolated technical credentials without adding seller permissions.
+- Candidate only: fresh CI, authenticated staging and production recovery evidence pending.
+
 ## [3.54.2] - 2026-12-17
 
 - Register the restricted CRM Operations acceptance reader scope without granting it to ordinary sellers.
