@@ -64,6 +64,7 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.destination.ni", "Operaciones · Destino · Alcance Nicaragua", "Limita el alcance de país a Nicaragua; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.hn", "Operaciones · Destino · Alcance Honduras", "Limita el alcance de país a Honduras; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.sv", "Operaciones · Destino · Alcance El Salvador", "Limita el alcance de país a El Salvador; no autoriza acciones por sí solo."),
+        ScopeCatalog.Create("operations.destination.bz", "Operaciones · Destino · Alcance Belice", "Limita el alcance de país a Belice; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.gt", "Operaciones · Destino · Alcance Guatemala", "Limita el alcance de país a Guatemala; no autoriza acciones por sí solo."),
         ScopeCatalog.Create("operations.destination.co", "Operaciones · Destino · Alcance Colombia", "Alcance de país; exige acceso al expediente y permiso de acción."),
         ScopeCatalog.Create("operations.destination.cw", "Operaciones · Destino · Alcance Curazao", "Alcance de país; exige acceso al expediente y permiso de acción."),
