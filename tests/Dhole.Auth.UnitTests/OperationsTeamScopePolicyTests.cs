@@ -8,6 +8,14 @@ namespace Dhole.Auth.UnitTests;
 public sealed class OperationsTeamScopePolicyTests
 {
     [TestMethod]
+    public void ObsoleteOriginTransitDoesNotGrantOperationalRights()
+    {
+        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, "OPERATOR", "Origen · Tránsito"));
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("TRANSITO", false, "OPERATOR", "Tránsito"), "operations.transit.update");
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", true, "ORIGIN_SUPERVISOR", "Origen · Tránsito"), "operations.origin.read-all");
+    }
+
+    [TestMethod]
     public void RoadSupplierCoverageFollowsOriginMembershipOnly()
     {
         var user = Guid.NewGuid();
