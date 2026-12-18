@@ -22,7 +22,7 @@ public static class UserProfileEndpoints
     private const int BackgroundLimit = 25 * ImageLimit;
     private static readonly Dictionary<string, string[]> Sections = new(StringComparer.Ordinal)
     {
-        ["theme"] = ["mode", "liquidBlur", "textColors", "primaryColor"],
+        ["theme"] = ["mode", "liquidBlur", "textColors", "primaryColor", "glassEnabled", "glassOpacity"],
         ["avatar"] = ["automatic", "expression"],
         ["mascot"] = ["name", "movement", "accessories", "visible", "position"],
         ["background"] = ["overlayOpacity", "fileName"],
@@ -165,11 +165,11 @@ public static class UserProfileEndpoints
         {
             if (!keys.Contains(property.Name, StringComparer.Ordinal) || !seen.Add(property.Name)) return false;
             if (property.Value.ValueKind == JsonValueKind.Null) continue;
-            if (property.Name is "automatic" or "visible" or "sidebarCollapsed")
+            if (property.Name is "automatic" or "visible" or "sidebarCollapsed" or "glassEnabled")
             {
                 if (property.Value.ValueKind is not (JsonValueKind.True or JsonValueKind.False)) return false;
             }
-            else if (property.Name is "liquidBlur" or "overlayOpacity" or "splitRatio")
+            else if (property.Name is "liquidBlur" or "overlayOpacity" or "splitRatio" or "glassOpacity")
             {
                 if (property.Value.ValueKind != JsonValueKind.Number || !property.Value.TryGetDouble(out var number) ||
                     !double.IsFinite(number) || number < 0 ||
