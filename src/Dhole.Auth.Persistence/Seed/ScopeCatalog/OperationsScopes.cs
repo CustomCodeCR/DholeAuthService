@@ -20,6 +20,7 @@ internal static class OperationsScopes
     [
         ScopeCatalog.Create("operations.case.create", "Operaciones · Crear Trámites", "Permite abrir expedientes IDTRA autorizados."),
         ScopeCatalog.Create(CaseRead, "Operaciones · Ver Trámites", "Consulta expedientes donde el usuario participa o está asignado."),
+        ScopeCatalog.Create(OperationsRolePolicy.GlobalCaseEditScope, "Operaciones · Trámites · Edición transversal", "Permite a Jefatura y Supervisión Operativa consultar y editar expedientes de su empresa sin membresía de equipo. No concede administración, eliminación de expedientes ni edición de Pricing."),
         ScopeCatalog.Create(CaseReadAll, "Operaciones · Trámites · Consultar todos", "Consulta transversal de expedientes; requiere también operations.case.read."),
         ScopeCatalog.Create(TeamManage, "Operaciones · Equipos · Administrar integrantes", "Permite configurar equipos y asignar empleados activos desde Auth. Sincroniza los scopes operativos derivados de la membresía sin modificar permisos directos."),
         ScopeCatalog.Create("operations.assignment.manage", "Operaciones · Asignaciones · Administrar", "Gestiona la asignación de etapas y responsables autorizados."),

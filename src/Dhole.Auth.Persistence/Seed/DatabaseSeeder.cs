@@ -186,6 +186,8 @@ public sealed class DatabaseSeeder(
             var introduced = definitions.Keys.Where(code => !existingCodes.Contains(code)).ToHashSet(StringComparer.OrdinalIgnoreCase);
             await MigrateGranularGrantsAsync(GranularScopeGrantMigration.ExistingGrants, introduced, attemptUserIds, cancellationToken);
             await BackfillAdministratorWebhookGrantsAsync(introduced, attemptUserIds, cancellationToken);
+            if (introduced.Contains(OperationsRolePolicy.GlobalCaseEditScope))
+                await BackfillGlobalOperationsRolesAsync(attemptUserIds, cancellationToken);
             await BackfillCrmCalendarRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillPricingDashboardRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillConfigEndpointTeamGrantsAsync(introduced, attemptUserIds, cancellationToken);
@@ -261,6 +263,27 @@ public sealed class DatabaseSeeder(
         {
             await permissionCache.RemoveAsync(userId, cancellationToken);
         }
+    }
+
+    // The new marker is introduced once, atomically with grants and permission
+    // refresh events. Preserve existing role IDs and manually assigned permissions.
+    private async Task BackfillGlobalOperationsRolesAsync(HashSet<Guid> affectedUsers, CancellationToken ct)
+    {
+        var names = OperationsRolePolicy.GlobalCaseRoles;
+        var roleIds = await dbContext.Roles.AsNoTracking()
+            .Where(r => r.IsActive && !r.IsDeleted && names.Contains(r.Name))
+            .Select(r => r.Id).ToArrayAsync(ct);
+        var codes = OperationsRolePolicy.GlobalCaseScopes();
+        var targets = await dbContext.Scopes.AsNoTracking().Where(s => s.IsActive && codes.Contains(s.Code))
+            .Select(s => s.Id).ToArrayAsync(ct);
+        var existing = (await dbContext.RoleScopes.Where(g => roleIds.Contains(g.RoleId) && targets.Contains(g.ScopeId))
+            .ToListAsync(ct)).Select(g => (g.RoleId, g.ScopeId)).ToHashSet();
+        foreach (var roleId in roleIds)
+            foreach (var scopeId in targets)
+                if (existing.Add((roleId, scopeId)))
+                    dbContext.RoleScopes.Add(RoleScope.Create(roleId, scopeId, assignedBy: null));
+        affectedUsers.UnionWith(await dbContext.UserRoles.Where(g => roleIds.Contains(g.RoleId))
+            .Select(g => g.UserId).Distinct().ToListAsync(ct));
     }
 
     // The administrator historically receives both legacy webhook grants after scope seeding.

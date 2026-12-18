@@ -1,3 +1,8 @@
+## [3.54.6] - 2026-12-18
+
+- Grant company-wide case access to the existing Head and Operational Supervisor role aliases, with session permission refresh; no administrative or Pricing mutation grants.
+- Candidate: CI and staging pending; production not authorized.
+
 ## [3.54.5] - 2026-12-18
 
 - Reject operational Origin grants from obsolete Origin/Transit membership while preserving transversal leadership.
