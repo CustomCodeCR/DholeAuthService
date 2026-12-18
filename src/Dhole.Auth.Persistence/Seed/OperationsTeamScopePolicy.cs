@@ -117,6 +117,13 @@ public static class OperationsTeamScopePolicy
 
     public static string[] Scopes(string department, bool supervisor, string? roleCode = null, string? teamName = null)
     {
+        // This obsolete technical Origin pool must not grant Origin operator rights.
+        // Preserve existing transversal leadership independently of operational coverage.
+        if (department == "COORDINACION_ORIGEN" &&
+            (string.Equals(teamName, "Origen · Tránsito", StringComparison.OrdinalIgnoreCase) ||
+             string.Equals(teamName, "Tránsito · Origen", StringComparison.OrdinalIgnoreCase)) &&
+            roleCode is not ("LOGISTICS_MANAGER" or "OPERATIONS_HEAD" or "ORIGIN_SUPERVISOR"))
+            return [];
         var original = BaseScopes(department, supervisor, roleCode, teamName);
         // Leadership privileges must not erase the documentary action grants of an
         // actual Documentation membership; other departments do not acquire them.
