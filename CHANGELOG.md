@@ -1,3 +1,8 @@
+## [3.54.5] - 2026-12-18
+
+- Reject operational Origin grants from obsolete Origin/Transit membership while preserving transversal leadership.
+- Candidate only: CI and staging verification pending.
+
 ## [3.54.4] - 2026-12-17
 
 - Derive a distinct general IDTRA edit permission from active execution-team memberships and operational leadership; retain independent assignment, aperture, finance, and documentary access rules.
