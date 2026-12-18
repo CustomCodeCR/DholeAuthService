@@ -286,6 +286,34 @@ public sealed class OperationsTeamScopePolicyTests
         }
     }
 
+    [TestMethod]
+    public void GeneralCaseEditIsDerivedFromOperationalMembershipWithoutOpeningOrAssignmentAuthority()
+    {
+        const string scope = "operations.case.edit-general";
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> { user };
+        foreach (var department in new[] { "APERTURAS", "COORDINACION_ORIGEN", "TRANSITO", "PANAMA", "COSTA_RICA", "DESTINO_NI", "DESTINO_HN", "DESTINO_SV", "DESTINO_GT", "DESTINO_CO", "DESTINO_CW", "DESTINO_CR" })
+        {
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes(department, false, "OPERATOR"), scope);
+            CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes(department, true, "TEAM_SUPERVISOR"), scope);
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes(department, true, "TEAM_SUPERVISOR"), "operations.assignment.manage");
+        }
+        foreach (var department in new[] { "DOCUMENTACION", "FINANZAS", "INVENTARIOS" })
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes(department, false, "OPERATOR"), scope);
+        foreach (var role in new[] { "OPERATIONS_HEAD", "LOGISTICS_MANAGER" })
+        {
+            var scopes = OperationsTeamScopePolicy.Scopes("APERTURAS", true, role);
+            CollectionAssert.Contains(scopes, scope);
+            CollectionAssert.DoesNotContain(scopes, "operations.case.update");
+            CollectionAssert.DoesNotContain(scopes, "operations.assignment.manage");
+            CollectionAssert.DoesNotContain(scopes, "operations.team.manage");
+        }
+        var member = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", true, "ORIGIN_SUPERVISOR");
+        Assert.IsTrue(OperationsTeamScopePolicy.Resolve([member], eligible).Contains(new(user, scope)));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([], eligible).Contains(new(user, scope)));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([member], new HashSet<Guid>()).Contains(new(user, scope)));
+    }
+
     private sealed class FakeRepo(UserPermissionData data) : IAuthPermissionReadRepository
     {
         public Task<UserPermissionData?> GetUserPermissionDataAsync(Guid userId, CancellationToken cancellationToken = default)

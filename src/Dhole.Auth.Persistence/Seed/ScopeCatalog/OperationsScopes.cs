@@ -8,6 +8,7 @@ internal static class OperationsScopes
     public const string ConsolidationItineraryManage = "operations.consolidation-itinerary.manage";
     public const string CaseRead = "operations.case.read";
     public const string CaseReadAll = "operations.case.read-all";
+    public const string CaseEditGeneral = "operations.case.edit-general";
     public const string AuditRead = "operations.audit.read";
     public const string ApertureAssign = "operations.aperture.validation.assign";
     public const string ApertureReview = "operations.aperture.validation.review";
@@ -30,6 +31,7 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.document.validate", "Operaciones · Documentación · Validar", "Permiso de acción para validar documentos propios, sujeto a política de etapa."),
         ScopeCatalog.Create("operations.document.delete", "Operaciones · Documentación · Eliminar", "Permiso de acción explícito; sujeto a retención y autorización del recurso."),
         ScopeCatalog.Create("operations.case.update", "Operaciones · Modificar Trámites", "Edita los datos de apertura de expedientes autorizados."),
+        ScopeCatalog.Create(CaseEditGeneral, "Operaciones · Trámites · Editar datos generales", "Edita la configuración operativa de un expediente activo; exige asignación a la etapa vigente o liderazgo de la empresa. No autoriza eliminar expedientes, administrar equipos ni modificar tarifas."),
         ScopeCatalog.Create("operations.aperture.update", "Operaciones · Aperturas · Actualizar", "Autoriza acciones operativas de actualización de apertura sujetas a acceso al expediente."),
         ScopeCatalog.Create("operations.origin.update", "Operaciones · Coordinación Origen", "Actualiza hitos, planificación y peso real de expedientes asignados."),
         ScopeCatalog.Create("operations.cost.validate", "Operaciones · Costos · Validar", "Registra conciliación del rubro de la QUO únicamente en la etapa y equipo autorizados."),

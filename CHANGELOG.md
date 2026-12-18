@@ -1,3 +1,8 @@
+## [3.54.4] - 2026-12-17
+
+- Derive a distinct general IDTRA edit permission from active execution-team memberships and operational leadership; retain independent assignment, aperture, finance, and documentary access rules.
+- Candidate; CI, staging and production validation pending.
+
 ## [3.54.3] - 2026-12-17
 
 - Preserve existing acceptance reader scope; document isolated technical credentials without adding seller permissions.
