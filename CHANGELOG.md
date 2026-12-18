@@ -1,3 +1,7 @@
+## [3.55.0] - 2026-12-18
+
+- Cancelación terminal de expedientes IDTRA, release coordinado 7.17.0.
+
 ## [3.54.6] - 2026-12-18
 
 - Grant company-wide case access to the existing Head and Operational Supervisor role aliases, with session permission refresh; no administrative or Pricing mutation grants.
