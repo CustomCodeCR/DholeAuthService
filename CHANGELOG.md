@@ -1,3 +1,7 @@
+## [3.55.1] - 2026-12-18
+
+- Accept optional typed Glass activation and bounded opacity in the existing user theme preference patch; preserve owner-only authorization and profile realtime invalidation.
+
 ## [3.55.0] - 2026-12-18
 
 - Cancelación terminal de expedientes IDTRA, release coordinado 7.17.0.
