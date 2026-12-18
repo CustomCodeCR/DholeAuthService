@@ -19,6 +19,10 @@ public static class OperationsRolePolicy
 
     // Exact existing Auth business-role aliases; never infer authority from a team
     // supervisor flag or from a similarly named role.
+    public const string CancelCaseScope = "operations.cases.cancel";
+    public static readonly string[] CancelCaseRoles =
+        ["SuperAdmin", "SuperUsuario", "SuperUser", "Jefe Operaciones", "Jefe de Operaciones", "Supervisor Operaciones", Supervisor];
+
     public const string GlobalCaseEditScope = "operations.case.edit-all";
     public static readonly string[] GlobalCaseRoles =
         ["Jefe Operaciones", "Jefe de Operaciones", "Supervisor Operaciones", Supervisor];
