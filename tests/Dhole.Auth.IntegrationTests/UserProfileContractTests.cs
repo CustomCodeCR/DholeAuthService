@@ -19,6 +19,21 @@ public sealed class UserProfileContractTests
     }
 
     [TestMethod]
+    public void Glass_preferences_are_optional_bounded_and_typed()
+    {
+        foreach (var json in new[] { """{"glassEnabled":false,"glassOpacity":0}""", """{"glassEnabled":true,"glassOpacity":100,"liquidBlur":48}""", """{"mode":"light"}""" })
+        {
+            using var doc = JsonDocument.Parse(json);
+            Assert.IsTrue(UserProfileEndpoints.IsValidPatch("theme", doc.RootElement));
+        }
+        foreach (var json in new[] { """{"glassEnabled":"false"}""", """{"glassOpacity":101}""", """{"glassOpacity":-1}""", """{"glassOpacity":"50"}""" })
+        {
+            using var doc = JsonDocument.Parse(json);
+            Assert.IsFalse(UserProfileEndpoints.IsValidPatch("theme", doc.RootElement));
+        }
+    }
+
+    [TestMethod]
     public void Reject_active_image_formats_and_emit_only_owner_invalidation()
     {
         Assert.IsNull(UserProfileEndpoints.DetectImageType("<svg onload='alert(1)'/>"u8));
