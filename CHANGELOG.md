@@ -1,5 +1,10 @@
 ## [3.55.1] - 2026-12-18
 
+## [3.55.2] - 2026-12-18
+
+- Correct international Central American FTL/LTL regional operational ownership; preserve Panama and other routes.
+
+
 - Accept optional typed Glass activation and bounded opacity in the existing user theme preference patch; preserve owner-only authorization and profile realtime invalidation.
 
 ## [3.55.0] - 2026-12-18
