@@ -122,6 +122,14 @@ public static class OperationsTeamScopePolicy
         // actual Documentation membership; other departments do not acquire them.
         if (original.Length > 0 && department == "DOCUMENTACION")
             original = [.. original, "operations.document.manage", "operations.document.upload", "operations.document.validate"];
+        // General case edits are distinct from aperture updates. Active operational members
+        // receive just the action grant; Operations verifies the case, company, current
+        // assignment or leadership on every write. Finance/inventory/documentary access
+        // alone never permits altering the execution route.
+        if (original.Length > 0 && (department is "APERTURAS" or "COORDINACION_ORIGEN" or "TRANSITO" or
+            "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or
+            "DESTINO_CO" or "DESTINO_CW" or "DESTINO_CR" || roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD"))
+            original = [.. original, OperationsScopes.CaseEditGeneral];
         // Reuse the registered internal-note scopes; private Origin access remains independently enforced.
         if (original.Length > 0 && (department is "APERTURAS" or "COORDINACION_ORIGEN" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "DESTINO_CR" || roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD"))
             original = [.. original, "operations.internal-note.read", "operations.internal-note.create"];
