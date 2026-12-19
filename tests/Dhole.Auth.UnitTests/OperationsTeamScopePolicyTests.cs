@@ -217,15 +217,35 @@ public sealed class OperationsTeamScopePolicyTests
     }
 
     [TestMethod]
-    public void DepartmentMembershipAllowsDocumentUploadsWithoutGlobalReportOrDeletePermissions()
+    public void DocumentDeletePermissionBelongsToDocumentationMembershipAndExplicitScopes()
     {
         foreach (var department in new[] { "APERTURAS", "DOCUMENTACION", "TRANSITO", "COORDINACION_ORIGEN", "PANAMA", "COSTA_RICA", "DESTINO_NI", "DESTINO_HN", "DESTINO_SV", "DESTINO_GT" })
         {
             var scopes = OperationsTeamScopePolicy.Scopes(department, false);
             CollectionAssert.Contains(scopes, "operations.document.upload");
-            CollectionAssert.DoesNotContain(scopes, "operations.document.delete");
+            if (department == "DOCUMENTACION")
+            {
+                CollectionAssert.Contains(scopes, "operations.document.edit");
+                CollectionAssert.Contains(scopes, "operations.document.delete");
+            }
+            else
+            {
+                CollectionAssert.DoesNotContain(scopes, "operations.document.edit");
+                CollectionAssert.DoesNotContain(scopes, "operations.document.delete");
+            }
             CollectionAssert.DoesNotContain(scopes, "reports.templates.view");
         }
+        var user = Guid.NewGuid();
+        var eligible = new HashSet<Guid> {user};
+        var origin = new OperationsTeamScopePolicy.Membership(user, "COORDINACION_ORIGEN", false);
+        var docs = new OperationsTeamScopePolicy.Membership(user, "DOCUMENTACION", false);
+        var active = OperationsTeamScopePolicy.Resolve([origin, docs], eligible);
+        Assert.IsTrue(active.Contains(new(user, "operations.document.delete")));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([origin], eligible).Contains(new(user, "operations.document.delete")));
+        Assert.IsFalse(OperationsTeamScopePolicy.Resolve([docs], new HashSet<Guid>()).Contains(new(user, "operations.document.delete")));
+        Assert.IsFalse(active.Contains(new(user, "operations.case.delete")));
+        Assert.IsFalse(active.Contains(new(user, "operations.case.read-all")));
+        Assert.IsFalse(active.Contains(new(user, "operations.audit.read")));
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.finance.manage");
         CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.closure.financial.approve");
     }
@@ -359,6 +379,8 @@ public sealed class OperationsTeamScopePolicyTests
     {
         var scopes = OperationsTeamScopePolicy.Scopes("DOCUMENTACION", true, role);
         CollectionAssert.Contains(scopes, "operations.document.manage");
+        CollectionAssert.Contains(scopes, "operations.document.edit");
+        CollectionAssert.Contains(scopes, "operations.document.delete");
         CollectionAssert.Contains(scopes, "dhole.operations.documents.create");
         CollectionAssert.Contains(scopes, "dhole.operations.documents.review");
         CollectionAssert.Contains(scopes, "dhole.reports.templates.render-preview");

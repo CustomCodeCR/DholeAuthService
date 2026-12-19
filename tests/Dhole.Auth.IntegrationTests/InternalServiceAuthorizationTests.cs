@@ -1,4 +1,6 @@
 using Dhole.Auth.Api.Authorization;
+using Dhole.Auth.Api.Endpoints;
+using System.Reflection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Configuration;
 
@@ -15,7 +17,10 @@ public sealed class InternalServiceAuthorizationTests
             ["InternalServices:Clients:CRM:Key"] = "crm-test-key",
             ["InternalServices:Clients:CRM:Scopes:0"] = InternalServiceAuthorization.CrmUserByUsernameView,
             ["InternalServices:Clients:Config:Key"] = "config-test-key",
-            ["InternalServices:Clients:Config:Scopes:0"] = InternalServiceAuthorization.OperationsTeamPermissionsEdit
+            ["InternalServices:Clients:Config:Scopes:0"] = InternalServiceAuthorization.OperationsTeamPermissionsEdit,
+            ["InternalServices:Clients:Operations:Key"] = "ops-test-key",
+            ["InternalServices:Clients:Operations:Scopes:0"] = InternalServiceAuthorization.OperationsEligibilityView,
+            ["InternalServices:Clients:Operations:Scopes:1"] = InternalServiceAuthorization.OperationsAuditActorsView
         }).Build();
 
     private static int? Check(IConfiguration config, string? key, string scope)
@@ -36,6 +41,39 @@ public sealed class InternalServiceAuthorizationTests
         Assert.AreEqual(401, Check(cfg, "legacy-test-key", InternalServiceAuthorization.CrmUserView));
         Assert.AreEqual(401, Check(cfg, null, InternalServiceAuthorization.CrmUserView));
         Assert.AreEqual(401, Check(cfg, "unknown", InternalServiceAuthorization.CrmUserView));
+    }
+
+    [TestMethod]
+    public void HistoricalDocumentActorLookupRequiresExplicitTechnicalScope()
+    {
+        var cfg = Configuration("Scoped");
+        Assert.IsNull(Check(cfg, "ops-test-key", InternalServiceAuthorization.OperationsAuditActorsView));
+        Assert.AreEqual(403, Check(cfg, "crm-test-key", InternalServiceAuthorization.OperationsAuditActorsView));
+        Assert.AreEqual(403, Check(cfg, "config-test-key", InternalServiceAuthorization.OperationsAuditActorsView));
+        Assert.AreEqual(401, Check(cfg, null, InternalServiceAuthorization.OperationsAuditActorsView));
+        Assert.AreEqual(401, Check(cfg, "legacy-test-key", InternalServiceAuthorization.OperationsAuditActorsView));
+        cfg["InternalServices:Clients:Operations:Scopes:1"] = null;
+        Assert.AreEqual(403, Check(cfg, "ops-test-key", InternalServiceAuthorization.OperationsAuditActorsView));
+        Assert.IsNull(Check(cfg, "ops-test-key", InternalServiceAuthorization.OperationsEligibilityView));
+    }
+
+    [TestMethod]
+    public void HistoricalActorLookupValidatesAndDeduplicatesBoundedIdentifierBatch()
+    {
+        var parser = typeof(OperationsUserDirectoryEndpoints).GetMethod("TryParseAuditActorIds",
+            BindingFlags.NonPublic | BindingFlags.Static)!;
+        var actorId = Guid.NewGuid();
+        object?[] valid = [$"{actorId:D},{actorId:D}", null];
+        Assert.IsTrue((bool)parser.Invoke(null, valid)!);
+        CollectionAssert.AreEqual(new[] { actorId }, (Guid[])valid[1]!);
+
+        foreach (var malformed in new string?[] { null, "", "not-a-guid", Guid.Empty.ToString(),
+            $"{actorId:D},", string.Join(",", Enumerable.Repeat(actorId.ToString(), 101)) })
+        {
+            object?[] args = [malformed, null];
+            Assert.IsFalse((bool)parser.Invoke(null, args)!);
+            CollectionAssert.AreEqual(Array.Empty<Guid>(), (Guid[])args[1]!);
+        }
     }
 
     [TestMethod]
