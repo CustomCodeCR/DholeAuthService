@@ -67,6 +67,26 @@ public static class OperationsUserDirectoryEndpoints
         {
             return await EligibilityAsync(userId, db, permissions, ct);
         }).RequireScope("dhole.auth.operations-eligibility.view");
+        // Only the Operations service may resolve documented historical actors for
+        // users authorized on the corresponding case. IDs supplied to this machine
+        // route are the server's persisted actor IDs, never a frontend directory query.
+        // Retain names for inactive/deleted users when the Auth record still exists.
+        app.MapGet("/api/internal/auth/operations-audit-actors", async (
+            string? ids, HttpRequest request, IConfiguration configuration,
+            ServiceDbContext db, CancellationToken ct) =>
+        {
+            if (InternalServiceAuthorization.Reject(request, configuration,
+                InternalServiceAuthorization.OperationsAuditActorsView) is { } denied)
+                return denied;
+            if (!TryParseAuditActorIds(ids, out var actorIds))
+                return Results.BadRequest(new { code = "INVALID_AUDIT_ACTOR_IDS" });
+            var items = await db.Users.AsNoTracking()
+                .Where(u => actorIds.Contains(u.Id) && u.UserType == UserType.Internal)
+                .Select(u => new { u.Id, u.DisplayName })
+                .ToArrayAsync(ct);
+            return Results.Ok(new { items });
+        }).AllowAnonymous().WithTags("Internal");
+
         app.MapGet("/api/internal/auth/operations-users/{userId:guid}/eligibility", async (
             Guid userId, HttpRequest request, IConfiguration configuration,
             ServiceDbContext db, IEffectivePermissionService permissions, CancellationToken ct) =>
@@ -76,6 +96,17 @@ public static class OperationsUserDirectoryEndpoints
             return await EligibilityAsync(userId, db, permissions, ct, includeEmail: true);
         }).AllowAnonymous().WithTags("Internal");
         return app;
+    }
+
+    private static bool TryParseAuditActorIds(string? ids, out Guid[] actorIds)
+    {
+        actorIds = [];
+        if (string.IsNullOrWhiteSpace(ids) || ids.Length > 4000) return false;
+        var segments = ids.Split(',', StringSplitOptions.TrimEntries);
+        if (segments.Length > 100 || segments.Any(id => !Guid.TryParse(id, out var parsed) || parsed == Guid.Empty))
+            return false;
+        actorIds = segments.Select(Guid.Parse).Distinct().ToArray();
+        return true;
     }
 
     private static async Task<IResult> EligibilityAsync(Guid userId, ServiceDbContext db,
