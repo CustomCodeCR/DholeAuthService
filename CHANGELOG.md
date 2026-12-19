@@ -1,3 +1,9 @@
+## [3.56.0] - 2026-12-19
+
+- Grant existing document edit and logical deletion permissions to active Documentación memberships, without broad case or audit privileges.
+- Add explicitly scoped internal lookup of historical document actor names, including inactive users retained in Auth, without exposing emails or usernames.
+- Candidate: CI, staging and production pending.
+
 ## [3.55.1] - 2026-12-18
 
 ## [3.55.2] - 2026-12-18
