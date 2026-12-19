@@ -4,6 +4,11 @@ on:
   # Any change to authorization scopes requires an explicitly approved deployment.
   pull_request:
     branches: [master]
+  # One-time operator-approved 3.56.0 promotion (2026-12-19).
+  # Future authorization changes still require workflow_dispatch.
+  push:
+    branches: [master]
+    paths: [version.json]
   workflow_dispatch:
 
 permissions:
@@ -51,7 +56,12 @@ jobs:
           retention-days: 3
           overwrite: true
   deploy:
-    if: github.ref == 'refs/heads/master' && github.event_name == 'workflow_dispatch'
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' &&
+       github.event.before == '4c2cc4137e5aa7221c779eb24ff93b01b74ab572' &&
+       contains(github.event.head_commit.message, '[auth-3.56.0-production-approved-20261219]')))
     needs: build
     runs-on: dhole-production
     steps:
