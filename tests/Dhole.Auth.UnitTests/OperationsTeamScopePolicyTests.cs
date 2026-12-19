@@ -8,6 +8,20 @@ namespace Dhole.Auth.UnitTests;
 public sealed class OperationsTeamScopePolicyTests
 {
     [TestMethod]
+    public void RegionalMembershipReceivesOperationalTransitAndDestinationScopes()
+    {
+        var regional = OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · Centroamérica");
+        var other = OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · FCL internacional");
+        foreach (var scope in new[] { "operations.transit.update", "operations.destination.update", "operations.destination.cr", "operations.destination.bz" })
+        {
+            CollectionAssert.Contains(regional, scope);
+            CollectionAssert.DoesNotContain(other, scope);
+        }
+        CollectionAssert.DoesNotContain(regional, "operations.destination.all");
+        CollectionAssert.DoesNotContain(regional, "operations.destination.pa");
+    }
+
+    [TestMethod]
     public void ObsoleteOriginTransitDoesNotGrantOperationalRights()
     {
         Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, "OPERATOR", "Origen · Tránsito"));
