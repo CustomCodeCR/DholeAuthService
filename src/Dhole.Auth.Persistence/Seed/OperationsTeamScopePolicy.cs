@@ -125,10 +125,13 @@ public static class OperationsTeamScopePolicy
             roleCode is not ("LOGISTICS_MANAGER" or "OPERATIONS_HEAD" or "ORIGIN_SUPERVISOR"))
             return [];
         var original = BaseScopes(department, supervisor, roleCode, teamName);
-        // Leadership privileges must not erase the documentary action grants of an
-        // actual Documentation membership; other departments do not acquire them.
+        // Active Documentation membership grants complete documentary management
+        // of authorized files, including explicit soft deletion. It does not grant
+        // global case edits or audit access; the Operations/Storage resource checks
+        // still apply to every action. Removal from the team revokes these grants.
         if (original.Length > 0 && department == "DOCUMENTACION")
-            original = [.. original, "operations.document.manage", "operations.document.upload", "operations.document.validate"];
+            original = [.. original, "operations.document.manage", "operations.document.upload", "operations.document.edit",
+                "operations.document.validate", "operations.document.delete"];
         // General case edits are distinct from aperture updates. Active operational members
         // receive just the action grant; Operations verifies the case, company, current
         // assignment or leadership on every write. Finance/inventory/documentary access

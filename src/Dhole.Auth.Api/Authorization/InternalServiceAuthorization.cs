@@ -15,6 +15,7 @@ public static class InternalServiceAuthorization
     public const string PricingExecutivesView = "dhole.auth.internal.pricing-sales-executives.view";
     public const string PricingUsersView = "dhole.auth.internal.pricing-users.view";
     public const string OperationsEligibilityView = "dhole.auth.internal.operations-users.eligibility.view";
+    public const string OperationsAuditActorsView = "dhole.auth.internal.operations-audit-actors.view";
     public const string OperationsTeamPermissionsEdit = "dhole.auth.internal.operations-team-permissions.edit";
 
     // Compatibility mode is temporary: configure distinct client credentials and
