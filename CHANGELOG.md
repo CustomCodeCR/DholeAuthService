@@ -1,3 +1,7 @@
+## [3.57.0] - 2026-12-20
+
+- Permisos de mercancías y acceso al catálogo CABYS para roles operativos.
+
 ## [3.56.0] - 2026-12-19
 
 - Grant existing document edit and logical deletion permissions to active Documentación memberships, without broad case or audit privileges.
