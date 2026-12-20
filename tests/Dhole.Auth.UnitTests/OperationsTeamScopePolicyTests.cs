@@ -189,13 +189,27 @@ public sealed class OperationsTeamScopePolicyTests
         {
             CollectionAssert.Contains(opening, scope);
             CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), scope);
-            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false), scope);
+            if (scope == "operations.catalog.cabys.read")
+                CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false), scope);
+            else
+                CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false), scope);
         }
         foreach (var scope in new[] { "pricing.rate.update", "pricing.rate.view", "pricing.workspace.access", "crm.account.read-all", "crm.contact.read", "operations.pricing.quote.link", "operations.quo.unlink", "operations.quo.replace", "pricing.idtra.search", "pricing.idtra.link" })
         {
             CollectionAssert.DoesNotContain(opening, scope);
             CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), scope);
         }
+    }
+
+    [TestMethod]
+    public void DocumentaryCargoUsesNarrowCatalogAndEditPermissions()
+    {
+        var documentary = OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false);
+        CollectionAssert.Contains(documentary, "operations.catalog.cabys.read");
+        CollectionAssert.Contains(documentary, "operations.cargo.edit");
+        foreach (var scope in new[] { "pricing.rate.update", "pricing.rate.view", "pricing.workspace.access", "operations.pricing.quote.read", "operations.pricing.quote.link" })
+            CollectionAssert.DoesNotContain(documentary, scope);
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("TRANSITO", false), "operations.cargo.edit");
     }
 
     [TestMethod]

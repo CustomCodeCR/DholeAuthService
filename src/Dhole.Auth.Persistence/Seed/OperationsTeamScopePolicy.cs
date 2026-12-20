@@ -15,6 +15,8 @@ public static class OperationsTeamScopePolicy
         ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.search"),
         ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.view-consolidations"),
         ("operations.pricing.quote.read", "dhole.pricing.operations-quotes.view-detail"),
+        ("operations.catalog.cabys.read", "dhole.pricing.cabys.search"),
+        ("operations.catalog.cabys.read", "dhole.config.catalog-items.select"),
         ("operations.origin.read", RoadSupplierCoverageScope),
         ("operations.destination.read", DestinationProfilesResolveScope),
         ("operations.itinerary.configure", RouteLocationsResolveScope),
@@ -171,15 +173,15 @@ public static class OperationsTeamScopePolicy
         if (roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD")
             return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.case.read-all", "operations.destination.read", "operations.destination.all", "operations.case.create", "operations.realtime.read", "operations.pricing.quote.read", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read", .. (roleCode == "OPERATIONS_HEAD" ? new[] { OperationsScopes.ConsolidationItineraryManage, "operations.closure.operational.approve", "operations.itinerary.configure", "operations.transit.read" } : Array.Empty<string>())];
         if (roleCode == "ORIGIN_SUPERVISOR")
-            return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read", "operations.document.upload"];
+            return ["operations.case.read", OperationsScopes.ConsolidationItineraryRead, "operations.cost.read", "operations.cost.validate", "operations.origin.read", "operations.origin.read-all", "operations.realtime.read", "operations.document.upload", "operations.catalog.cabys.read"];
         string[] scopes = department switch
         {
             "APERTURAS" => ["operations.case.read", "operations.case.create", "operations.case.update",
                 "operations.aperture.update", "operations.aperture.validation.review", "operations.realtime.read", "operations.pricing.quote.read", "operations.crm.account.select", "operations.crm.contact.read", "operations.catalog.cabys.read"],
             "COORDINACION_ORIGEN" => ["operations.case.read", "operations.origin.read", "operations.origin.update",
                 "operations.origin.departure.confirm", "operations.internal-note.read",
-                "operations.internal-note.create", "operations.document.manage", "operations.realtime.read"],
-            "DOCUMENTACION" => ["operations.case.read", "operations.document.manage", "operations.document.validate", "operations.realtime.read"],
+                "operations.internal-note.create", "operations.document.manage", "operations.realtime.read", "operations.catalog.cabys.read"],
+            "DOCUMENTACION" => ["operations.case.read", "operations.document.manage", "operations.document.validate", "operations.cargo.edit", "operations.realtime.read", "operations.catalog.cabys.read"],
             "TRANSITO" => ["operations.case.read", "operations.transit.manage", "operations.transit.read", "operations.transit.update", "operations.realtime.read"],
             "PANAMA" => ["operations.case.read", "operations.panama.manage", "operations.destination.read", "operations.destination.update", "operations.destination.pa", "operations.realtime.read"],
             "COSTA_RICA" => ["operations.case.read", "operations.costa-rica.manage", "operations.destination.read", "operations.destination.update", "operations.destination.cr", "operations.realtime.read"],
