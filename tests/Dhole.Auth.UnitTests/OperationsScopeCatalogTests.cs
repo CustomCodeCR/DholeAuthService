@@ -22,7 +22,7 @@ public sealed class OperationsScopeCatalogTests
             Name = (string)x.GetType().GetProperty("Name")!.GetValue(x)!
         }).Where(x => x.Code.StartsWith("operations.", StringComparison.Ordinal)).ToArray();
 
-        Assert.AreEqual(71, scopes.Length, "Every Operations backend scope must appear in Auth.");
+        Assert.AreEqual(72, scopes.Length, "Every Operations backend scope must appear in Auth.");
         foreach (var code in new[] { "operations.itinerary.configure", "operations.transit.update", "operations.destination.us",
             "operations.consolidation-itinerary.read", "operations.consolidation-itinerary.manage" })
             CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), code);
@@ -59,6 +59,7 @@ public sealed class OperationsScopeCatalogTests
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.crm.account.select");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.crm.contact.read");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.catalog.cabys.read");
+        CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.cargo.edit");
         Assert.AreEqual(scopes.Length, scopes.Select(x => x.Code).Distinct(StringComparer.Ordinal).Count());
     }
 
