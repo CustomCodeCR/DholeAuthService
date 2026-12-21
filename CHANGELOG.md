@@ -1,3 +1,7 @@
+## [3.58.0] - 2026-12-21 (candidato)
+
+- Catálogo y asignación inicial de permisos independientes para cambiar división y cuenta CRM de trámites operativos.
+
 ## [3.57.0] - 2026-12-20
 
 - Permisos de mercancías y acceso al catálogo CABYS para roles operativos.
