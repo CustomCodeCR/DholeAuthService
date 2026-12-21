@@ -22,7 +22,7 @@ public sealed class OperationsScopeCatalogTests
             Name = (string)x.GetType().GetProperty("Name")!.GetValue(x)!
         }).Where(x => x.Code.StartsWith("operations.", StringComparison.Ordinal)).ToArray();
 
-        Assert.AreEqual(72, scopes.Length, "Every Operations backend scope must appear in Auth.");
+        Assert.AreEqual(74, scopes.Length, "Every Operations backend scope must appear in Auth.");
         foreach (var code in new[] { "operations.itinerary.configure", "operations.transit.update", "operations.destination.us",
             "operations.consolidation-itinerary.read", "operations.consolidation-itinerary.manage" })
             CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), code);
@@ -45,6 +45,10 @@ public sealed class OperationsScopeCatalogTests
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.case.edit-general");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), OperationsRolePolicy.GlobalCaseEditScope);
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), OperationsRolePolicy.CancelCaseScope);
+        CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), OperationsRolePolicy.ChangeDivisionScope);
+        CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), OperationsRolePolicy.ChangeAccountScope);
+        CollectionAssert.AreEquivalent(new[] { "SuperAdmin", "SuperUsuario", "SuperUser", "Jefe Operaciones", "Jefe de Operaciones", "Supervisor Operaciones", "Supervisor Operativo", "Gerente Logistica", "Gerente de Logística", "Gerente Logística", "Gerencia Logística" }, OperationsRolePolicy.CustomerChangeRoles);
+        Assert.IsFalse(OperationsRolePolicy.CustomerChangeRoles.Contains(OperationsRolePolicy.Operator));
         CollectionAssert.AreEquivalent(new[] { "SuperAdmin", "SuperUsuario", "SuperUser", "Jefe Operaciones", "Jefe de Operaciones", "Supervisor Operaciones", "Supervisor Operativo" }, OperationsRolePolicy.CancelCaseRoles);
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.aperture.update");
         CollectionAssert.Contains(scopes.Select(x => x.Code).ToArray(), "operations.origin.update");
