@@ -1,3 +1,8 @@
+## [3.58.0] - 2026-12-21
+
+- Permiso específico de modificación de cliente y división; asignación inicial restringida y pruebas de roles (fundación no habilitada).
+- Candidato incompleto; no integrar hasta completar y verificar el flujo.
+
 ## [3.57.0] - 2026-12-20
 
 - Permisos de mercancías y acceso al catálogo CABYS para roles operativos.
