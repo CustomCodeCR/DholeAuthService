@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
-  "version": "3.58.0",
-  "ecosystemVersion": "7.23.0",
-  "releaseId": "DH-20261221-OPS-CUSTOMER-CHANGE-7230",
+  "version": "3.58.1",
+  "ecosystemVersion": "7.24.2",
+  "releaseId": "DH-20261221-OPS-ITINERARY-PERMISSIONS-7242",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261221-OPS-CUSTOMER-CHANGE-7230"
+  "businessReleaseId": "DH-20261221-OPS-ITINERARY-PERMISSIONS-7242"
 }
