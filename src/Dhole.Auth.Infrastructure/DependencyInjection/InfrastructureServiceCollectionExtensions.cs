@@ -158,6 +158,16 @@ public static class InfrastructureServiceCollectionExtensions
 
         var currentPermissions = await effectivePermissionService.GetAsync(userId, cancellationToken);
 
+        // Gateway delegates this check for every ERP user request, then forwards the
+        // original signed JWT to the target service. Refreshing only Auth's local
+        // principal would allow a revoked inherited grant in that JWT to survive.
+        if (context.HttpContext.Request.Path.StartsWithSegments("/api/auth/system-access") &&
+            !JwtPermissionSnapshot.Matches(principal, currentPermissions.Roles, currentPermissions.EffectiveScopes))
+        {
+            context.Fail("Los permisos de la sesión cambiaron; renueve el token.");
+            return;
+        }
+
         RefreshPrincipalClaims(
             principal,
             currentPermissions.Roles,
@@ -208,6 +218,9 @@ public static class InfrastructureServiceCollectionExtensions
         RemoveClaims(identity, RoleClaimType);
         RemoveClaims(identity, ClaimTypes.Role);
         RemoveClaims(identity, ScopeClaimType);
+        RemoveClaims(identity, "scp");
+        RemoveClaims(identity, "scopes");
+        RemoveClaims(identity, "roles");
 
         foreach (var role in roles.Where(x => !string.IsNullOrWhiteSpace(x)).Distinct(StringComparer.OrdinalIgnoreCase))
         {

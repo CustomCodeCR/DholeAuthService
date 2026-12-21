@@ -1,3 +1,7 @@
+## [3.58.1] - 2026-12-21 (candidato)
+
+- Rechaza JWT delegados al Gateway cuando su snapshot de permisos difiere de los permisos efectivos actuales. Conserva la granularidad y las equivalencias existentes. CI y staging pendientes.
+
 ## [3.58.0] - 2026-12-21 (candidato)
 
 - Catálogo y asignación inicial de permisos independientes para cambiar división y cuenta CRM de trámites operativos.
