@@ -1,0 +1,22 @@
+name: Dispatch explicitly approved Auth 3.58.0 production
+on:
+  push:
+    branches: ['ops/dispatch-auth-3580-production']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Dispatch existing production workflow for exact approved master
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_MASTER: fcf7240dce26281b3cb0dab80ef2114071407ecc
+        run: |
+          set -euo pipefail
+          actual="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)"
+          test "$actual" = "$EXPECTED_MASTER"
+          gh workflow run deploy-production.yml --repo "$GITHUB_REPOSITORY" --ref master
+          echo "Dispatched existing production workflow for approved Auth commit $EXPECTED_MASTER"
