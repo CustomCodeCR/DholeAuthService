@@ -35,7 +35,7 @@ internal sealed class JwtTokenGenerator(ITokenService tokenService) : IJwtTokenG
         );
     }
 
-    private static IReadOnlyCollection<string> ExpandCompatibleScopes(IReadOnlyCollection<string> scopes)
+    internal static IReadOnlyCollection<string> ExpandCompatibleScopes(IReadOnlyCollection<string> scopes)
     {
         var expanded = new HashSet<string>(scopes, StringComparer.OrdinalIgnoreCase);
 
