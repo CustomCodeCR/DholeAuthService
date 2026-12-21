@@ -1,3 +1,8 @@
+## [3.58.2] - 2026-12-21 (candidato)
+
+- Separar equivalencias históricas de itinerarios de permisos de calendario de Pricing, preservar permisos explícitos existentes y validar la independencia de scopes.
+- CI y staging pendientes; sin validación autenticada de producción por autorización expresa.
+
 ## [3.58.1] - 2026-12-21 (candidato)
 
 - Rechaza JWT delegados al Gateway cuando su snapshot de permisos difiere de los permisos efectivos actuales. Conserva la granularidad y las equivalencias existentes. CI y staging pendientes.
