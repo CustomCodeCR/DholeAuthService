@@ -23,6 +23,9 @@ public static class OperationsRolePolicy
     public static readonly string[] CancelCaseRoles =
         ["SuperAdmin", "SuperUsuario", "SuperUser", "Jefe Operaciones", "Jefe de Operaciones", "Supervisor Operaciones", Supervisor];
 
+    public const string ChangeCustomerScope = "operations.case.change-customer";
+    public static readonly string[] ChangeCustomerRoles = [.. CancelCaseRoles];
+
     public const string GlobalCaseEditScope = "operations.case.edit-all";
     public static readonly string[] GlobalCaseRoles =
         ["Jefe Operaciones", "Jefe de Operaciones", "Supervisor Operaciones", Supervisor];

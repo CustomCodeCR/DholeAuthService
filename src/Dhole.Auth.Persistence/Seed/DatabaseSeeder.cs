@@ -201,6 +201,19 @@ public sealed class DatabaseSeeder(
                 attemptUserIds.UnionWith(await dbContext.UserRoles.Where(g => cancelRoleIds.Contains(g.RoleId))
                     .Select(g => g.UserId).Distinct().ToListAsync(cancellationToken));
             }
+            if (introduced.Contains(OperationsRolePolicy.ChangeCustomerScope))
+            {
+                var customerScopeId = await dbContext.Scopes.Where(s => s.Code == OperationsRolePolicy.ChangeCustomerScope)
+                    .Select(s => s.Id).SingleAsync(cancellationToken);
+                var customerRoleIds = await dbContext.Roles.Where(r => r.IsActive && !r.IsDeleted && OperationsRolePolicy.ChangeCustomerRoles.Contains(r.Name))
+                    .Select(r => r.Id).ToArrayAsync(cancellationToken);
+                var granted = await dbContext.RoleScopes.Where(g => g.ScopeId == customerScopeId)
+                    .Select(g => g.RoleId).ToArrayAsync(cancellationToken);
+                foreach (var roleId in customerRoleIds.Except(granted))
+                    dbContext.RoleScopes.Add(RoleScope.Create(roleId, customerScopeId, assignedBy: null));
+                attemptUserIds.UnionWith(await dbContext.UserRoles.Where(g => customerRoleIds.Contains(g.RoleId))
+                    .Select(g => g.UserId).Distinct().ToListAsync(cancellationToken));
+            }
             await BackfillCrmCalendarRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillPricingDashboardRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillConfigEndpointTeamGrantsAsync(introduced, attemptUserIds, cancellationToken);
