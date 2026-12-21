@@ -201,6 +201,21 @@ public sealed class DatabaseSeeder(
                 attemptUserIds.UnionWith(await dbContext.UserRoles.Where(g => cancelRoleIds.Contains(g.RoleId))
                     .Select(g => g.UserId).Distinct().ToListAsync(cancellationToken));
             }
+            // Independent grants: backfill only on introduction so later revocations are preserved.
+            foreach (var customerScope in new[] { OperationsRolePolicy.ChangeDivisionScope, OperationsRolePolicy.ChangeAccountScope }.Where(introduced.Contains))
+            {
+                var scopeId = await dbContext.Scopes.Where(s => s.Code == customerScope)
+                    .Select(s => s.Id).SingleAsync(cancellationToken);
+                var roleIds = await dbContext.Roles
+                    .Where(r => r.IsActive && !r.IsDeleted && OperationsRolePolicy.CustomerChangeRoles.Contains(r.Name))
+                    .Select(r => r.Id).ToArrayAsync(cancellationToken);
+                var granted = await dbContext.RoleScopes.Where(g => g.ScopeId == scopeId)
+                    .Select(g => g.RoleId).ToArrayAsync(cancellationToken);
+                foreach (var roleId in roleIds.Except(granted))
+                    dbContext.RoleScopes.Add(RoleScope.Create(roleId, scopeId, assignedBy: null));
+                attemptUserIds.UnionWith(await dbContext.UserRoles.Where(g => roleIds.Contains(g.RoleId))
+                    .Select(g => g.UserId).Distinct().ToListAsync(cancellationToken));
+            }
             await BackfillCrmCalendarRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillPricingDashboardRoleGrantsAsync(introduced, attemptUserIds, cancellationToken);
             await BackfillConfigEndpointTeamGrantsAsync(introduced, attemptUserIds, cancellationToken);
