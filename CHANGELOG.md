@@ -1,3 +1,8 @@
+## [3.59.0] - 2026-12-22 (candidato, no promover)
+
+- Conceder eliminación documental explícita a miembros operativos con carga autorizada, sin ampliar permisos globales.
+- Validación integral y CI pendientes.
+
 ## [3.58.3] - 2026-12-21 (candidato)
 
 - Describir el alcance de edición de itinerarios: empresa propia y calendario global compartido de Pricing. Sin modificar asignaciones ni equivalencias de permisos.
