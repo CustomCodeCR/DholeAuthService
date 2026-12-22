@@ -1,3 +1,7 @@
+## [3.59.1] - 2026-12-22 (candidato)
+
+- Permiso específico para confirmar salida y zarpe, validación por responsabilidad operativa y empresa; bloqueo de QUO temporalmente configurable con recuperación idempotente. CI y staging pendientes.
+
 ## [3.59.0] - 2026-12-22 (candidato, no promover)
 
 - Conceder eliminación documental explícita a miembros operativos con carga autorizada, sin ampliar permisos globales.

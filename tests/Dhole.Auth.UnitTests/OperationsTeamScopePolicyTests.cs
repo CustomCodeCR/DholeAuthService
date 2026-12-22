@@ -8,6 +8,20 @@ namespace Dhole.Auth.UnitTests;
 public sealed class OperationsTeamScopePolicyTests
 {
     [TestMethod]
+    public void DepartureScopeFollowsOperationalResponsibilityWithoutGeneralUpdate()
+    {
+        foreach (var role in new[] { "OPERATIONS_HEAD", "LOGISTICS_MANAGER", "ORIGIN_SUPERVISOR" })
+        {
+            var scopes = OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", true, role);
+            CollectionAssert.Contains(scopes, "operations.origin.departure.confirm");
+            CollectionAssert.DoesNotContain(scopes, "operations.origin.update");
+        }
+        CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false), "operations.origin.departure.confirm");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("DOCUMENTACION", false), "operations.origin.departure.confirm");
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", false), "operations.origin.departure.confirm");
+    }
+
+    [TestMethod]
     public void RegionalMembershipReceivesOperationalTransitAndDestinationScopes()
     {
         var regional = OperationsTeamScopePolicy.Scopes("COORDINACION_ORIGEN", false, teamName: "Origen · Centroamérica");
