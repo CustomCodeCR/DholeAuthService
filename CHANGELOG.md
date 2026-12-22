@@ -1,3 +1,7 @@
+## [3.58.3] - 2026-12-21 (candidato)
+
+- Describir el alcance de edición de itinerarios: empresa propia y calendario global compartido de Pricing. Sin modificar asignaciones ni equivalencias de permisos.
+
 ## [3.58.2] - 2026-12-21 (candidato)
 
 - Separar equivalencias históricas de itinerarios de permisos de calendario de Pricing, preservar permisos explícitos existentes y validar la independencia de scopes.
