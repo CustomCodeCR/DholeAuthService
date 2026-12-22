@@ -1,3 +1,7 @@
+## [3.59.2] - 2026-12-22 (candidato)
+
+- Regresión de permisos efectivos directos de lectura global sin membresía ni permisos de edición.
+
 ## [3.59.1] - 2026-12-22 (candidato)
 
 - Permiso específico para confirmar salida y zarpe, validación por responsabilidad operativa y empresa; bloqueo de QUO temporalmente configurable con recuperación idempotente. CI y staging pendientes.

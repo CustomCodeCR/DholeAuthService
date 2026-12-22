@@ -121,6 +121,20 @@ public sealed class OperationsTeamScopePolicyTests
     }
 
     [TestMethod]
+    public async Task DirectGlobalCaseReadSurvivesWithoutOperationalMembership()
+    {
+        var user = Guid.NewGuid();
+        var direct = new[] { "operations.case.read", "operations.case.read-all" };
+        var snapshot = await new EffectivePermissionService(new FakeRepo(new(user, true, false,
+            [], direct, [], []))).GetAsync(user);
+        CollectionAssert.Contains(snapshot.EffectiveScopes.ToArray(), "operations.case.read");
+        CollectionAssert.Contains(snapshot.EffectiveScopes.ToArray(), "operations.case.read-all");
+        CollectionAssert.DoesNotContain(snapshot.EffectiveScopes.ToArray(), "operations.case.edit-all");
+        CollectionAssert.DoesNotContain(snapshot.EffectiveScopes.ToArray(), "operations.case.update");
+        CollectionAssert.DoesNotContain(snapshot.EffectiveScopes.ToArray(), "operations.case.delete");
+    }
+
+    [TestMethod]
     public async Task EffectivePermissionsCombineIndependentGrantSources()
     {
         var user = Guid.NewGuid();
