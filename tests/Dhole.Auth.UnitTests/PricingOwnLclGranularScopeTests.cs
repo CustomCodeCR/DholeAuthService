@@ -27,7 +27,7 @@ public sealed class PricingOwnLclGranularScopeTests
             ["dhole.pricing.own-lcl-automation.view-destination-preview"] = ["pricing.own-lcl-consolidation.view", "pricing.rate.view"],
             ["dhole.pricing.own-lcl-automation.view-pricing-lines-preview"] = ["pricing.own-lcl-consolidation.view", "pricing.rate.view", "pricing.own-lcl-consolidation.create"],
             ["dhole.pricing.own-lcl-automation.view-consolidation"] = ["pricing.own-lcl-consolidation.view", "pricing.rate.view"],
-            ["dhole.pricing.own-lcl-schedules.view"] = ["pricing.own-lcl-consolidation.view", "operations.consolidation-itinerary.read"],
+            ["dhole.pricing.own-lcl-schedules.view"] = ["pricing.own-lcl-consolidation.view"],
             ["dhole.pricing.own-lcl-consolidations.create"] = ["pricing.own-lcl-consolidation.create"],
             ["dhole.pricing.own-lcl-automation.create-consolidation"] = ["pricing.own-lcl-consolidation.create"],
             ["dhole.pricing.own-lcl-consolidations.rename"] = ["pricing.own-lcl-consolidation.update"],
@@ -36,7 +36,7 @@ public sealed class PricingOwnLclGranularScopeTests
             ["dhole.pricing.own-lcl-consolidations.edit-cost-overrides"] = ["pricing.own-lcl-consolidation.update"],
             ["dhole.pricing.own-lcl-consolidations.edit-pricing-lines"] = ["pricing.own-lcl-consolidation.update"],
             ["dhole.pricing.own-lcl-automation.edit-consolidation"] = ["pricing.own-lcl-consolidation.update"],
-            ["dhole.pricing.own-lcl-schedules.edit"] = ["pricing.own-lcl-consolidation.update", "operations.consolidation-itinerary.manage"],
+            ["dhole.pricing.own-lcl-schedules.edit"] = ["pricing.own-lcl-consolidation.update"],
             ["dhole.pricing.own-lcl-consolidations.calculate"] = ["pricing.rate.create"],
             ["dhole.pricing.own-lcl-route-matrix.calculate"] = ["pricing.rate.create"],
         };
