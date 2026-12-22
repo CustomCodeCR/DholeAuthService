@@ -134,6 +134,10 @@ public static class OperationsTeamScopePolicy
         if (original.Length > 0 && department == "DOCUMENTACION")
             original = [.. original, "operations.document.manage", "operations.document.upload", "operations.document.edit",
                 "operations.document.validate", "operations.document.delete"];
+        // Existing upload-capable operational memberships can remove documents from
+        // authorized cases; do not grant review, extraction, audit, or global case access.
+        if (original.Contains("operations.document.upload", StringComparer.Ordinal))
+            original = [.. original, "operations.document.delete"];
         // General case edits are distinct from aperture updates. Active operational members
         // receive just the action grant; Operations verifies the case, company, current
         // assignment or leadership on every write. Finance/inventory/documentary access
