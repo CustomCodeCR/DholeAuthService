@@ -8,6 +8,25 @@ namespace Dhole.Auth.UnitTests;
 public sealed class OperationsTeamScopePolicyTests
 {
     [TestMethod]
+    public void OperationalTeamPlanningGrantsDoNotGrantAdministrativeOrCalendarEdit()
+    {
+        foreach (var department in new[] { "COORDINACION_ORIGEN", "TRANSITO", "PANAMA", "COSTA_RICA", "DESTINO_CR", "DESTINO_HN" })
+        {
+            var scopes = OperationsTeamScopePolicy.Scopes(department, false, "OPERATOR");
+            foreach (var action in new[] { "dhole.operations.workflow.prepare", "dhole.operations.itinerary.save-draft",
+                "dhole.operations.itinerary.edit-estimates", OperationsTeamScopePolicy.RouteLocationsResolveScope,
+                "dhole.operations.consolidation-itineraries.link-case" })
+                CollectionAssert.Contains(scopes, action);
+            CollectionAssert.DoesNotContain(scopes, "operations.itinerary.configure");
+            CollectionAssert.DoesNotContain(scopes, "dhole.operations.consolidation-itineraries.edit");
+            if (department != "COORDINACION_ORIGEN")
+                CollectionAssert.DoesNotContain(scopes, "operations.origin.update");
+        }
+        foreach (var department in new[] { "APERTURAS", "DOCUMENTACION", "FINANZAS", "INVENTARIOS" })
+            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes(department, false, "OPERATOR"), "dhole.operations.itinerary.save-draft");
+    }
+
+    [TestMethod]
     public void DepartureScopeFollowsOperationalResponsibilityWithoutGeneralUpdate()
     {
         foreach (var role in new[] { "OPERATIONS_HEAD", "LOGISTICS_MANAGER", "ORIGIN_SUPERVISOR" })
@@ -73,7 +92,7 @@ public sealed class OperationsTeamScopePolicyTests
         Assert.IsFalse(a.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
         var b = OperationsTeamScopePolicy.Resolve([destination], eligible);
         Assert.IsTrue(b.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
-        Assert.IsFalse(b.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
+        Assert.IsTrue(b.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
         var c = OperationsTeamScopePolicy.Resolve([head], eligible);
         Assert.IsTrue(c.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
         Assert.IsTrue(c.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
