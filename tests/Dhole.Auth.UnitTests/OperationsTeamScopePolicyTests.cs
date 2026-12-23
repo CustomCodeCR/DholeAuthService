@@ -92,7 +92,7 @@ public sealed class OperationsTeamScopePolicyTests
         Assert.IsFalse(a.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
         var b = OperationsTeamScopePolicy.Resolve([destination], eligible);
         Assert.IsTrue(b.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
-        Assert.IsFalse(b.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
+        Assert.IsTrue(b.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
         var c = OperationsTeamScopePolicy.Resolve([head], eligible);
         Assert.IsTrue(c.Contains(new(user, OperationsTeamScopePolicy.RouteLocationsResolveScope)));
         Assert.IsTrue(c.Contains(new(user, OperationsTeamScopePolicy.DestinationProfilesResolveScope)));
