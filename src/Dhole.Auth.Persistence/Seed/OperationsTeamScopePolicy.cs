@@ -149,6 +149,14 @@ public static class OperationsTeamScopePolicy
         // Reuse the registered internal-note scopes; private Origin access remains independently enforced.
         if (original.Length > 0 && (department is "APERTURAS" or "COORDINACION_ORIGEN" or "TRANSITO" or "PANAMA" or "COSTA_RICA" or "DESTINO_NI" or "DESTINO_HN" or "DESTINO_SV" or "DESTINO_GT" or "DESTINO_CO" or "DESTINO_CW" or "DESTINO_CR" || roleCode is "LOGISTICS_MANAGER" or "OPERATIONS_HEAD"))
             original = [.. original, "operations.internal-note.read", "operations.internal-note.create"];
+        // Planning belongs to active operational teams, not to administrative roles.
+        // Only the narrow itinerary commands and catalog resolution are granted; actuals,
+        // foreign stage access and calendar create/edit keep their independent permissions.
+        if (original.Contains("operations.origin.update") || original.Contains("operations.transit.update") ||
+            original.Contains("operations.destination.update"))
+            original = [.. original, RouteLocationsResolveScope,
+                "dhole.operations.workflow.prepare", "dhole.operations.itinerary.save-draft",
+                "dhole.operations.itinerary.edit-estimates", "dhole.operations.consolidation-itineraries.link-case"];
         return original.Concat(ConfigEndpointGrants.Where(g => original.Contains(g.Source, StringComparer.Ordinal)).Select(g => g.Target)).Distinct(StringComparer.Ordinal).ToArray();
     }
 

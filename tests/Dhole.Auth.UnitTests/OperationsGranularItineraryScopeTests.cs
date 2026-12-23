@@ -57,7 +57,7 @@ public sealed class OperationsGranularItineraryScopeTests
         foreach (var code in new[] { "dhole.operations.transit.view-tracking", "dhole.operations.transit.create-observation", "dhole.operations.itinerary.edit-estimates", "dhole.operations.itinerary.confirm-actuals" })
         {
             Assert.IsTrue(panama.Contains(new(user, code)));
-            Assert.IsFalse(costaRica.Contains(new(user, code)));
+            Assert.AreEqual(code == "dhole.operations.itinerary.edit-estimates", costaRica.Contains(new(user, code)));
             CollectionAssert.Contains(grants["operations.panama.manage"], code);
         }
         Assert.IsFalse(panama.Contains(new(user, "operations.transit.update")));
