@@ -1,3 +1,7 @@
+## [3.59.3] - 2026-12-23 (candidato)
+
+- Corrige planificación de itinerarios y HUBs para operativos asignados de Origen, Tránsito y Destino, preparación sin checklist, asociación de consolidados por tramo, proyección de servicios operativos y tabla de carga sin superposición. Conserva ejecución por propietario, controles de compañía y auditoría/realtime. Sin migraciones, Dynamics ni F10. CI y validación autenticada pendientes.
+
 ## [3.59.2] - 2026-12-22 (candidato)
 
 - Regresión de permisos efectivos directos de lectura global sin membresía ni permisos de edición.

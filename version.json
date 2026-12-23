@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "ecosystem": "Dhole",
   "component": "DholeAuthService",
-  "version": "3.59.2",
-  "ecosystemVersion": "7.25.3",
-  "releaseId": "DH-20261222-OPERATIONS-GLOBAL-CASE-READ-7253",
+  "version": "3.59.3",
+  "ecosystemVersion": "7.28.4",
+  "releaseId": "DH-20261223-OPERATIONS-SHARED-HUB-PLANNING-7284",
   "releaseStatus": "candidate-ci-staging-pending",
-  "businessReleaseId": "DH-20261222-OPERATIONS-GLOBAL-CASE-READ-7253"
+  "businessReleaseId": "DH-20261223-OPERATIONS-SHARED-HUB-PLANNING-7284"
 }
