@@ -14,6 +14,8 @@ public static class AuthConstants
 
     public static class Scopes
     {
+        public const string ManageOperationsUrgency = "dhole.operations.cases.manage-urgency";
+
         // Users
         public const string UserCreate = "auth.users.create";
         public const string UserView = "auth.users.view";
