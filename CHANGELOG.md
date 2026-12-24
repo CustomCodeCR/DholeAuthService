@@ -1,3 +1,7 @@
+## [3.60.0] - 2026-12-24 (MINOR; candidato)
+
+- Amplía los scopes existentes de bitácora privada a todos los equipos operativos elegibles, incluyendo Documentación, Finanzas e Inventarios. No concede edición general ni acceso global; Operations valida el recurso y propietario exacto. Sin migraciones ni cambios de Pricing, Dynamics o F10.
+
 ## [3.59.3] - 2026-12-23 (candidato)
 
 - Corrige planificación de itinerarios y HUBs para operativos asignados de Origen, Tránsito y Destino, preparación sin checklist, asociación de consolidados por tramo, proyección de servicios operativos y tabla de carga sin superposición. Conserva ejecución por propietario, controles de compañía y auditoría/realtime. Sin migraciones, Dynamics ni F10. CI y validación autenticada pendientes.

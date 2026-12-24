@@ -10,3 +10,7 @@ These rules apply to DholeWeb, DholeApiGateway, all Dhole microservices and ever
 6. **Required checks:** Configure `Dhole semantic version gate` as a required status check in GitHub branch protection for `develop` and `master`. A workflow alone does not enforce branch protection.
 
 A documentation-only repository is exempt from executable assembly metadata, not from release tracking.
+
+## Mandatory operational stage parity
+
+Origen is the shared functional and visual reference for every stage, team and HUB. Reuse the same DH components, distribution, behavior, progressive save, realtime and private internal log. Differences must be data-driven by modality, actual stage instance and effective permissions. Scope grants never authorize a foreign case, company, team or HUB. Preserve historical data; do not reintroduce retired checklist requirements or blockers.
