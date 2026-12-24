@@ -19,7 +19,7 @@ public sealed class OperationsCollaborationScopeTests
         {
             var scopes = OperationsTeamScopePolicy.Scopes(department, false);
             CollectionAssert.DoesNotContain(scopes, "operations.case.read-all");
-            CollectionAssert.DoesNotContain(scopes, OperationsScopes.CaseEditGeneral);
+            CollectionAssert.DoesNotContain(scopes, "operations.case.edit-general");
         }
         Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("UNKNOWN", false));
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), "operations.internal-note.create");
