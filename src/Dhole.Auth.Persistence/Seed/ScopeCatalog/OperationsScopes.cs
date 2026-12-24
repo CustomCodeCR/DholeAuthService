@@ -1,3 +1,5 @@
+using Dhole.Auth.Domain.Shared;
+
 namespace Dhole.Auth.Persistence.Seed;
 
 // Scope definitions are synchronized on Auth startup. Memberships are always assigned explicitly.
@@ -92,6 +94,8 @@ internal static class OperationsScopes
         ScopeCatalog.Create("operations.catalog.cabys.read", "Operaciones · Consultar CABYS", "Consulta el catálogo CABYS sin acceso al módulo Pricing."),
         ScopeCatalog.Create("operations.cargo.edit", "Operaciones · Mercancías · Editar", "Edición de mercancías por Documentación, sujeta a acceso al expediente y membresía activa."),
         ScopeCatalog.Create("dhole.operations.cases.view-contacts", "Operaciones · Consultar contactos", "Autoriza la acción indicada; conserva los controles de acceso al expediente, empresa y equipo."),
+        ScopeCatalog.Create(AuthConstants.Scopes.ManageOperationsUrgency, "Operaciones · Gestionar urgencia",
+            "Modifica la marca urgente de expedientes autorizados. Restringido a SuperAdmin, Jefe de Operaciones y Supervisor de Operaciones."),
         ScopeCatalog.Create("dhole.operations.cases.view-detail", "Operaciones · Consultar detalle", "Autoriza la acción indicada; conserva los controles de acceso al expediente, empresa y equipo."),
         ScopeCatalog.Create("dhole.operations.cases.view-extraction-jobs", "Operaciones · Consultar extracciones", "Autoriza la acción indicada; conserva los controles de acceso al expediente, empresa y equipo."),
         ScopeCatalog.Create("dhole.operations.dashboard.view", "Operaciones · Consultar dashboard", "Autoriza la acción indicada; conserva los controles de acceso al expediente, empresa y equipo."),

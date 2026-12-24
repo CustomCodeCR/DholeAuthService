@@ -188,16 +188,16 @@ public sealed class DatabaseSeeder(
             await BackfillAdministratorWebhookGrantsAsync(introduced, attemptUserIds, cancellationToken);
             if (introduced.Contains(OperationsRolePolicy.GlobalCaseEditScope))
                 await BackfillGlobalOperationsRolesAsync(attemptUserIds, cancellationToken);
-            if (introduced.Contains(OperationsRolePolicy.CancelCaseScope))
+            foreach (var code in new[] { OperationsRolePolicy.CancelCaseScope, AuthConstants.Scopes.ManageOperationsUrgency }.Where(introduced.Contains))
             {
-                var cancelScopeId = await dbContext.Scopes.Where(s => s.Code == OperationsRolePolicy.CancelCaseScope)
+                var scopeId = await dbContext.Scopes.Where(s => s.Code == code)
                     .Select(s => s.Id).SingleAsync(cancellationToken);
                 var cancelRoleIds = await dbContext.Roles.Where(r => r.IsActive && !r.IsDeleted && OperationsRolePolicy.CancelCaseRoles.Contains(r.Name))
                     .Select(r => r.Id).ToArrayAsync(cancellationToken);
-                var granted = await dbContext.RoleScopes.Where(g => g.ScopeId == cancelScopeId)
+                var granted = await dbContext.RoleScopes.Where(g => g.ScopeId == scopeId)
                     .Select(g => g.RoleId).ToArrayAsync(cancellationToken);
                 foreach (var roleId in cancelRoleIds.Except(granted))
-                    dbContext.RoleScopes.Add(RoleScope.Create(roleId, cancelScopeId, assignedBy: null));
+                    dbContext.RoleScopes.Add(RoleScope.Create(roleId, scopeId, assignedBy: null));
                 attemptUserIds.UnionWith(await dbContext.UserRoles.Where(g => cancelRoleIds.Contains(g.RoleId))
                     .Select(g => g.UserId).Distinct().ToListAsync(cancellationToken));
             }
