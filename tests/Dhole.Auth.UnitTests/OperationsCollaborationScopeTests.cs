@@ -8,7 +8,7 @@ public sealed class OperationsCollaborationScopeTests
     [TestMethod]
     public void InternalLogReusesRegisteredScopesForOperationalMemberships()
     {
-        foreach (var department in new[] { "APERTURAS", "COORDINACION_ORIGEN", "TRANSITO", "PANAMA", "COSTA_RICA", "DESTINO_GT", "DESTINO_CR" })
+        foreach (var department in new[] { "APERTURAS", "COORDINACION_ORIGEN", "TRANSITO", "PANAMA", "COSTA_RICA", "DESTINO_GT", "DESTINO_CR", "DOCUMENTACION", "FINANZAS", "INVENTARIOS" })
         {
             var scopes = OperationsTeamScopePolicy.Scopes(department, false);
             CollectionAssert.Contains(scopes, "operations.internal-note.read");
@@ -16,7 +16,12 @@ public sealed class OperationsCollaborationScopeTests
             Assert.AreEqual(1, scopes.Count(s => s == "operations.internal-note.read"));
         }
         foreach (var department in new[] { "DOCUMENTACION", "FINANZAS", "INVENTARIOS" })
-            CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes(department, false), "operations.internal-note.read");
+        {
+            var scopes = OperationsTeamScopePolicy.Scopes(department, false);
+            CollectionAssert.DoesNotContain(scopes, "operations.case.read-all");
+            CollectionAssert.DoesNotContain(scopes, "operations.case.edit-general");
+        }
+        Assert.IsEmpty(OperationsTeamScopePolicy.Scopes("UNKNOWN", false));
         CollectionAssert.Contains(OperationsTeamScopePolicy.Scopes("APERTURAS", true, "OPERATIONS_HEAD"), "operations.internal-note.create");
     }
     [TestMethod]
