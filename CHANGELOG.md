@@ -1,3 +1,7 @@
+## [3.61.0] - 2026-12-24
+
+- Agrega el permiso de urgencia para SuperAdmin, Jefe de Operaciones y Supervisor de Operaciones.
+
 ## [3.60.0] - 2026-12-24 (MINOR; candidato)
 
 - Amplía los scopes existentes de bitácora privada a todos los equipos operativos elegibles, incluyendo Documentación, Finanzas e Inventarios. No concede edición general ni acceso global; Operations valida el recurso y propietario exacto. Sin migraciones ni cambios de Pricing, Dynamics o F10.
