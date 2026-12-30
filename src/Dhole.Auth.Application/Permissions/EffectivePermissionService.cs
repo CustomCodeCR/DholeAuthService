@@ -22,39 +22,24 @@ public sealed class EffectivePermissionService(
             return new EffectivePermissions(userId, [], [], [], []);
         }
 
-        if (
-            data.ActiveRoles.Contains(
-                AuthConstants.SystemRoles.SuperUser,
-                StringComparer.OrdinalIgnoreCase
-            )
-        )
-        {
-            var allScopes = await permissionReadRepository.GetAllActiveScopeCodesAsync(
-                cancellationToken
-            );
-
-            return new EffectivePermissions(
-                data.UserId,
-                data.ActiveRoles,
-                data.DirectScopes,
-                data.RoleScopes,
-                allScopes.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x => x).ToArray(),
-                data.TeamScopes ?? []
-            );
-        }
-
-        var effectiveScopes = data
-            .DirectScopes.Concat(data.RoleScopes).Concat(data.TeamScopes ?? [])
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .OrderBy(x => x)
-            .ToArray();
+        var comparer = StringComparer.OrdinalIgnoreCase;
+        var scopes = data.ActiveRoles.Contains(AuthConstants.SystemRoles.SuperUser, comparer)
+            ? await permissionReadRepository.GetAllActiveScopeCodesAsync(cancellationToken)
+            : data.DirectScopes.Concat(data.RoleScopes).Concat(data.TeamScopes ?? []);
+        var effectiveScopes = scopes.ToHashSet(comparer);
+        var urgency = AuthConstants.Scopes.ManageOperationsUrgency;
+        string[] urgencyRoles = ["Jefe Operaciones", "Supervisor Operaciones", "SuperAdmin", AuthConstants.SystemRoles.SuperUser, "SuperUser"];
+        if (data.ActiveRoles.Intersect(urgencyRoles, comparer).Any())
+            effectiveScopes.Add(urgency);
+        else
+            effectiveScopes.Remove(urgency);
 
         return new EffectivePermissions(
             data.UserId,
             data.ActiveRoles,
             data.DirectScopes,
             data.RoleScopes,
-            effectiveScopes,
+            effectiveScopes.OrderBy(x => x).ToArray(),
             data.TeamScopes ?? []
         );
     }

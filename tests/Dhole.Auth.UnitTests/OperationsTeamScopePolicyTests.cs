@@ -172,6 +172,22 @@ public sealed class OperationsTeamScopePolicyTests
     }
 
     [TestMethod]
+    [DataRow("Jefe Operaciones", false, true)]
+    [DataRow("Supervisor Operaciones", false, true)]
+    [DataRow("SuperUsuario", false, true)]
+    [DataRow("SuperAdmin", false, true)]
+    [DataRow("Operativo", true, false)]
+    [DataRow("Supervisor Operativo", true, false)]
+    public async Task UrgencyPermissionDependsOnTheActiveRole(string role, bool directGrant, bool expected)
+    {
+        const string urgency = "dhole.operations.cases.manage-urgency";
+        var user = Guid.NewGuid();
+        var permissions = await new EffectivePermissionService(new FakeRepo(new(user, true, false,
+            [role], directGrant ? [urgency] : [], [], []))).GetAsync(user);
+        Assert.AreEqual(expected, permissions.EffectiveScopes.Contains(urgency));
+    }
+
+    [TestMethod]
     public void CrossTeamResponsibilitiesAllowCreationWithoutUnrelatedWrites()
     {
         var user = Guid.NewGuid();
