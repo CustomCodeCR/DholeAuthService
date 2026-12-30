@@ -188,9 +188,9 @@ public sealed class DatabaseSeeder(
             await BackfillAdministratorWebhookGrantsAsync(introduced, attemptUserIds, cancellationToken);
             if (introduced.Contains(OperationsRolePolicy.GlobalCaseEditScope))
                 await BackfillGlobalOperationsRolesAsync(attemptUserIds, cancellationToken);
-            foreach (var code in new[] { OperationsRolePolicy.CancelCaseScope, AuthConstants.Scopes.ManageOperationsUrgency }.Where(introduced.Contains))
+            if (introduced.Contains(OperationsRolePolicy.CancelCaseScope))
             {
-                var scopeId = await dbContext.Scopes.Where(s => s.Code == code)
+                var scopeId = await dbContext.Scopes.Where(s => s.Code == OperationsRolePolicy.CancelCaseScope)
                     .Select(s => s.Id).SingleAsync(cancellationToken);
                 var cancelRoleIds = await dbContext.Roles.Where(r => r.IsActive && !r.IsDeleted && OperationsRolePolicy.CancelCaseRoles.Contains(r.Name))
                     .Select(r => r.Id).ToArrayAsync(cancellationToken);

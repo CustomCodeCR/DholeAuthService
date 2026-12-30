@@ -1,3 +1,7 @@
+## [3.61.1] - 2026-12-29
+
+- Deriva el permiso de gestión de urgencia de los roles activos autorizados, incluidas las cuentas existentes.
+
 ## [3.61.0] - 2026-12-24
 
 - Agrega el permiso de urgencia para SuperAdmin, Jefe de Operaciones y Supervisor de Operaciones.
