@@ -1,3 +1,7 @@
+## [3.61.2] - 2026-12-31
+
+- Registra el permiso de lectura financiera de QUO para asignación explícita.
+
 ## [3.61.1] - 2026-12-29
 
 - Deriva el permiso de gestión de urgencia de los roles activos autorizados, incluidas las cuentas existentes.
