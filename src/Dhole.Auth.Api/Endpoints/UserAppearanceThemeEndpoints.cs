@@ -405,11 +405,13 @@ public static partial class UserProfileEndpoints
 
     public static bool IsValidTheme(ThemeInput input)
     {
-        if (input.Name?.Trim() is not { Length: > 0 and <= 120 } ||
+        if (input.Name?.Trim() is not { Length: > 0 and <= 120 } || input.Name.Any(char.IsControl) ||
             input.Theme.ValueKind != JsonValueKind.Object || input.Background.ValueKind != JsonValueKind.Object)
             return false;
         if (input.Theme.EnumerateObject().Any() && !IsValidPatch("theme", input.Theme) ||
             input.Background.EnumerateObject().Any() && !IsValidPatch("background", input.Background)) return false;
+        if (input.Background.TryGetProperty("fileName", out var fileName) && fileName.ValueKind == JsonValueKind.String &&
+            fileName.GetString()!.Any(char.IsControl)) return false;
         if (input.Theme.TryGetProperty("mode", out var mode) && mode.ValueKind != JsonValueKind.Null &&
             mode.GetString() is not ("light" or "dark" or "system")) return false;
         if (input.Theme.TryGetProperty("primaryColor", out var primary) && !ValidColor(primary)) return false;

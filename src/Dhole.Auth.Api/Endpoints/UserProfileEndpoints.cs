@@ -41,7 +41,7 @@ public static partial class UserProfileEndpoints
         {
             var user = await OwnerAsync(http, db, ct, read: true);
             if (user is null) return Results.Forbid();
-            return await ReadProfileAsync(db, user.Value, ct, http.IsImpersonating());
+            return await ReadProfileAsync(db, user.Value, ct, http.IsImpersonating(), includePersonalThemes: true);
         }).RequireScope(GranularIdentityScopeNames.ProfileMeView);
 
         group.MapPut("/preferences/{section}", async (string section, JsonElement patch,
@@ -148,7 +148,7 @@ public static partial class UserProfileEndpoints
 
     // The impersonation token represents the target. Writes still require the original owner session.
     internal static async Task<IResult> ReadProfileAsync(ServiceDbContext db, Guid user, CancellationToken ct,
-        bool impersonating = false)
+        bool impersonating = false, bool includePersonalThemes = false)
     {
         var rows = await db.Database.SqlQueryRaw<string>("""
             SELECT jsonb_build_object('preferences',
@@ -158,21 +158,21 @@ public static partial class UserProfileEndpoints
                     'background', COALESCE(t."Background", '{{}}'::jsonb))
                     ELSE jsonb_build_object('theme', COALESCE(p."Preferences" -> 'theme', '{{}}'::jsonb),
                     'background', COALESCE(p."Preferences" -> 'background', '{{}}'::jsonb)) END),
-                'revision', p."Revision", 'activeThemeId', p."ActiveThemeId",
+                'revision', p."Revision", 'activeThemeId', CASE WHEN {2} THEN p."ActiveThemeId" END,
                 'themes', (SELECT COALESCE(jsonb_agg(
             """ + ThemeProjection + """
                     ORDER BY t."CreatedAt", t."Id"), '[]'::jsonb)
-                    FROM auth."AppearanceThemes" t WHERE t."UserId" = p."UserId"
+                    FROM auth."AppearanceThemes" t WHERE {2} AND t."UserId" = p."UserId"
                     AND (NOT {1} OR t."Id" = p."ActiveThemeId")),
                 'hasAvatar', p."Avatar" IS NOT NULL, 'hasMascot', p."Mascot" IS NOT NULL,
                 'hasBackground', CASE WHEN p."AppearanceInitialized" THEN t."BackgroundId" IS NOT NULL
                     ELSE p."Background" IS NOT NULL END,
                 'avatarVersion', p."AvatarVersion", 'mascotVersion', p."MascotVersion",
-                'backgroundVersion', p."BackgroundVersion", 'backgroundId', t."BackgroundId")::text AS "Value"
+                'backgroundVersion', p."BackgroundVersion", 'backgroundId', CASE WHEN {2} THEN t."BackgroundId" END)::text AS "Value"
             FROM auth."UserProfiles" p LEFT JOIN auth."AppearanceThemes" t
                 ON t."UserId" = p."UserId" AND t."Id" = p."ActiveThemeId"
             WHERE p."UserId" = {0}
-            """, user, impersonating).ToListAsync(ct);
+            """, user, impersonating, includePersonalThemes).ToListAsync(ct);
         return Results.Content(rows.SingleOrDefault() ??
             """{"preferences":{},"revision":0,"hasAvatar":false,"hasMascot":false,"hasBackground":false,"avatarVersion":0,"mascotVersion":0,"backgroundVersion":0}""",
             "application/json");
