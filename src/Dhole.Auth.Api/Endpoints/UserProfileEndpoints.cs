@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Dhole.Auth.Api.Endpoints;
 
 /// <summary>Private, owner-only appearance and UI preferences. Identity and credentials remain in Users.</summary>
-public static class UserProfileEndpoints
+public static partial class UserProfileEndpoints
 {
     public const string ProfileChangedEvent = "auth.user_profile.changed.v1";
     public static string SerializeProfileChanged(Guid user, Guid eventId) => JsonSerializer.Serialize(new
@@ -39,20 +39,19 @@ public static class UserProfileEndpoints
 
         group.MapGet("", async (HttpContext http, ServiceDbContext db, CancellationToken ct) =>
         {
-            var user = await OwnerAsync(http, db, ct);
+            var user = await OwnerAsync(http, db, ct, read: true);
             if (user is null) return Results.Forbid();
-            return await ReadProfileAsync(db, user.Value, ct);
+            return await ReadProfileAsync(db, user.Value, ct, http.IsImpersonating());
         }).RequireScope(GranularIdentityScopeNames.ProfileMeView);
 
         group.MapPut("/preferences/{section}", async (string section, JsonElement patch,
-            HttpContext http, ServiceDbContext db, IConfiguration config, CancellationToken ct) =>
+            HttpContext http, ServiceDbContext db, CancellationToken ct) =>
         {
             var user = await OwnerAsync(http, db, ct);
             if (user is null) return Results.Forbid();
             if (!IsValidPatch(section, patch)) return Results.BadRequest(new { code = "AUTH_PROFILE_INVALID_PREFERENCES" });
             var json = patch.GetRawText();
-            await MutateAsync(db, config, user.Value, async () =>
-                await db.Database.ExecuteSqlRawAsync("""
+            async Task<int> WriteLegacyAsync() => await db.Database.ExecuteSqlRawAsync("""
                     INSERT INTO auth."UserProfiles" AS p ("UserId", "Preferences")
                     VALUES ({0}, jsonb_build_object(CAST({1} AS text), CAST({2} AS jsonb)))
                     ON CONFLICT ("UserId") DO UPDATE SET
@@ -61,30 +60,42 @@ public static class UserProfileEndpoints
                         "Revision" = p."Revision" + 1, "UpdatedAtUtc" = now()
                     WHERE p."Preferences" -> CAST({1} AS text) IS DISTINCT FROM
                         COALESCE(p."Preferences" -> CAST({1} AS text), '{{}}'::jsonb) || CAST({2} AS jsonb)
-                    """, new object[] { user.Value, section, json }, ct), ct);
+                    """, [user.Value, section, json], ct);
+            if (section is "theme" or "background")
+            {
+                await MutateAppearanceAsync(db, user.Value, async () =>
+                {
+                    var id = await LegacyAppearanceTargetAsync(db, user.Value, ct);
+                    if (id == Guid.Empty) return await WriteLegacyAsync();
+                    var column = section == "theme" ? "\"Theme\"" : "\"Background\"";
+                    return await db.Database.ExecuteSqlRawAsync(
+                        "UPDATE auth.\"AppearanceThemes\" SET " + column + " = " + column + " || CAST({2} AS jsonb)," +
+                        " \"UpdatedAt\" = now(), \"Version\" = \"Version\" + 1 WHERE \"UserId\" = {0} AND \"Id\" = {1}",
+                        [user.Value, id, json], ct);
+                }, ct);
+            }
+            else await MutateAsync(db, user.Value, WriteLegacyAsync, ct);
             return Results.NoContent();
         }).RequireScope(GranularIdentityScopeNames.ProfilePreferencesEdit).WithMetadata(new RequestSizeLimitAttribute(128 * 1024));
 
         group.MapGet("/images/{kind}", async (string kind, HttpContext http,
             ServiceDbContext db, CancellationToken ct) =>
         {
-            var user = await OwnerAsync(http, db, ct);
+            var user = await OwnerAsync(http, db, ct, read: true);
             if (user is null) return Results.Forbid();
             var column = ImageColumn(kind);
             if (column is null) return Results.NotFound();
             // Column is from the closed mapping below, never from request input.
+            if (kind == "background")
+                return await ReadBackgroundAsync(db, http, user.Value, null, ct);
             var rows = await db.Database.SqlQueryRaw<byte[]>(
                 "SELECT " + column + " AS \"Value\" FROM auth.\"UserProfiles\" WHERE \"UserId\" = {0} AND " + column + " IS NOT NULL",
                 user.Value).ToListAsync(ct);
-            var data = rows.SingleOrDefault();
-            var type = data is null ? null : DetectImageType(data);
-            if (data is null || type is null) return Results.NotFound();
-            http.Response.Headers["X-Content-Type-Options"] = "nosniff";
-            return Results.File(data, type);
+            return ImageResult(http, rows.SingleOrDefault());
         }).RequireScope(GranularIdentityScopeNames.ProfileImagesView);
 
         group.MapPut("/images/{kind}", async (string kind, HttpContext http,
-            ServiceDbContext db, IConfiguration config, CancellationToken ct) =>
+            ServiceDbContext db, CancellationToken ct) =>
         {
             var user = await OwnerAsync(http, db, ct);
             if (user is null) return Results.Forbid();
@@ -92,20 +103,17 @@ public static class UserProfileEndpoints
             if (column is null) return Results.NotFound();
             var max = kind == "background" ? BackgroundLimit : ImageLimit;
             if (http.Request.ContentLength > max) return Results.StatusCode(413);
-            using var image = new MemoryStream();
-            var buffer = new byte[81920];
-            int count;
-            while ((count = await http.Request.Body.ReadAsync(buffer.AsMemory(), ct)) != 0)
-            {
-                if (image.Length + count > max) return Results.StatusCode(413);
-                image.Write(buffer, 0, count);
-            }
-            var data = image.ToArray();
-            var type = DetectImageType(data);
-            if (type is null || !string.Equals(type, http.Request.ContentType, StringComparison.OrdinalIgnoreCase))
+            var data = await ReadImageAsync(http.Request.Body, max, ct);
+            if (data is null) return Results.StatusCode(413);
+            if (!IsValidImage(data, http.Request.ContentType))
                 return Results.BadRequest(new { code = "AUTH_PROFILE_INVALID_IMAGE" });
+            if (kind == "background")
+            {
+                await MutateAppearanceAsync(db, user.Value, () => WriteLegacyBackgroundAsync(db, user.Value, data, ct), ct);
+                return Results.NoContent();
+            }
             var versionColumn = ImageVersionColumn(kind);
-            await MutateAsync(db, config, user.Value, async () =>
+            await MutateAsync(db, user.Value, async () =>
                 await db.Database.ExecuteSqlRawAsync(
                     "INSERT INTO auth.\"UserProfiles\" AS p (\"UserId\", " + column + ", " + versionColumn + ") VALUES ({0}, {1}, 1) " +
                     "ON CONFLICT (\"UserId\") DO UPDATE SET " + column + " = EXCLUDED." + column +
@@ -115,44 +123,66 @@ public static class UserProfileEndpoints
         }).RequireScope(GranularIdentityScopeNames.ProfileImagesEdit).WithMetadata(new RequestSizeLimitAttribute(BackgroundLimit));
 
         group.MapDelete("/images/{kind}", async (string kind, HttpContext http,
-            ServiceDbContext db, IConfiguration config, CancellationToken ct) =>
+            ServiceDbContext db, CancellationToken ct) =>
         {
             var user = await OwnerAsync(http, db, ct);
             if (user is null) return Results.Forbid();
             var column = ImageColumn(kind);
             if (column is null) return Results.NotFound();
+            if (kind == "background")
+            {
+                await MutateAppearanceAsync(db, user.Value, () => WriteLegacyBackgroundAsync(db, user.Value, null, ct), ct);
+                return Results.NoContent();
+            }
             var versionColumn = ImageVersionColumn(kind);
-            await MutateAsync(db, config, user.Value, async () =>
+            await MutateAsync(db, user.Value, async () =>
                 await db.Database.ExecuteSqlRawAsync(
                     "UPDATE auth.\"UserProfiles\" SET " + column + " = NULL, " + versionColumn + " = " + versionColumn + " + 1, \"Revision\" = \"Revision\" + 1, " +
                     "\"UpdatedAtUtc\" = now() WHERE \"UserId\" = {0} AND " + column + " IS NOT NULL",
                     new object[] { user.Value }, ct), ct);
             return Results.NoContent();
         }).RequireScope(GranularIdentityScopeNames.ProfileImagesDelete);
+        MapAppearanceThemes(group);
         return app;
     }
 
-    // Shared projection: preferences and image-presence metadata only, never image bytes.
-    internal static async Task<IResult> ReadProfileAsync(ServiceDbContext db, Guid user, CancellationToken ct)
+    // The impersonation token represents the target. Writes still require the original owner session.
+    internal static async Task<IResult> ReadProfileAsync(ServiceDbContext db, Guid user, CancellationToken ct,
+        bool impersonating = false)
     {
         var rows = await db.Database.SqlQueryRaw<string>("""
-            SELECT jsonb_build_object('preferences', "Preferences", 'revision', "Revision",
-                'hasAvatar', "Avatar" IS NOT NULL, 'hasMascot', "Mascot" IS NOT NULL,
-                'hasBackground', "Background" IS NOT NULL,
-                'avatarVersion', "AvatarVersion", 'mascotVersion', "MascotVersion",
-                'backgroundVersion', "BackgroundVersion")::text AS "Value"
-            FROM auth."UserProfiles" WHERE "UserId" = {0}
-            """, user).ToListAsync(ct);
+            SELECT jsonb_build_object('preferences',
+                (CASE WHEN {1} THEN jsonb_build_object('avatar', COALESCE(p."Preferences" -> 'avatar', '{{}}'::jsonb),
+                    'mascot', COALESCE(p."Preferences" -> 'mascot', '{{}}'::jsonb)) ELSE p."Preferences" - 'theme' - 'background' END) ||
+                (CASE WHEN p."AppearanceInitialized" THEN jsonb_build_object('theme', COALESCE(t."Theme", '{{}}'::jsonb),
+                    'background', COALESCE(t."Background", '{{}}'::jsonb))
+                    ELSE jsonb_build_object('theme', COALESCE(p."Preferences" -> 'theme', '{{}}'::jsonb),
+                    'background', COALESCE(p."Preferences" -> 'background', '{{}}'::jsonb)) END),
+                'revision', p."Revision", 'activeThemeId', p."ActiveThemeId",
+                'themes', (SELECT COALESCE(jsonb_agg(
+            """ + ThemeProjection + """
+                    ORDER BY t."CreatedAt", t."Id"), '[]'::jsonb)
+                    FROM auth."AppearanceThemes" t WHERE t."UserId" = p."UserId"
+                    AND (NOT {1} OR t."Id" = p."ActiveThemeId")),
+                'hasAvatar', p."Avatar" IS NOT NULL, 'hasMascot', p."Mascot" IS NOT NULL,
+                'hasBackground', CASE WHEN p."AppearanceInitialized" THEN t."BackgroundId" IS NOT NULL
+                    ELSE p."Background" IS NOT NULL END,
+                'avatarVersion', p."AvatarVersion", 'mascotVersion', p."MascotVersion",
+                'backgroundVersion', p."BackgroundVersion", 'backgroundId', t."BackgroundId")::text AS "Value"
+            FROM auth."UserProfiles" p LEFT JOIN auth."AppearanceThemes" t
+                ON t."UserId" = p."UserId" AND t."Id" = p."ActiveThemeId"
+            WHERE p."UserId" = {0}
+            """, user, impersonating).ToListAsync(ct);
         return Results.Content(rows.SingleOrDefault() ??
             """{"preferences":{},"revision":0,"hasAvatar":false,"hasMascot":false,"hasBackground":false,"avatarVersion":0,"mascotVersion":0,"backgroundVersion":0}""",
             "application/json");
     }
 
-    private static async Task<Guid?> OwnerAsync(HttpContext http, ServiceDbContext db, CancellationToken ct)
+    private static async Task<Guid?> OwnerAsync(HttpContext http, ServiceDbContext db, CancellationToken ct, bool read = false)
     {
         http.Response.Headers["Cache-Control"] = "private, no-store";
         var id = http.GetCurrentUserId();
-        if (id is null || http.IsImpersonating()) return null;
+        if (id is null || (!read && http.IsImpersonating())) return null;
         return await db.Users.AnyAsync(x => x.Id == id.Value && x.IsActive && !x.IsLocked, ct) ? id : null;
     }
 
@@ -210,7 +240,7 @@ public static class UserProfileEndpoints
         return null;
     }
 
-    private static async Task MutateAsync(ServiceDbContext db, IConfiguration config, Guid user,
+    private static async Task MutateAsync(ServiceDbContext db, Guid user,
         Func<Task<int>> mutate, CancellationToken ct)
     {
         var strategy = db.Database.CreateExecutionStrategy();
@@ -219,20 +249,17 @@ public static class UserProfileEndpoints
             db.ChangeTracker.Clear();
             await using var transaction = await db.Database.BeginTransactionAsync(ct);
             var changed = await mutate();
-            if (changed > 0)
+            if (changed == 0) return;
+            var id = Guid.NewGuid();
+            db.OutboxMessages.Add(new OutboxMessage
             {
-                var id = Guid.NewGuid();
-                var at = DateTimeOffset.UtcNow;
-                db.OutboxMessages.Add(new OutboxMessage
-                {
-                    EventId = id, EventType = ProfileChangedEvent, EventName = ProfileChangedEvent,
-                    SourceService = "DholeAuthService",
-                    PayloadJson = SerializeProfileChanged(user, id),
-                    CorrelationId = id.ToString("D"), Status = OutboxMessageStatus.Pending,
-                    RetryCount = 0, CreatedAtUtc = at.UtcDateTime
-                });
-                await db.SaveChangesAsync(ct);
-            }
+                EventId = id, EventType = ProfileChangedEvent, EventName = ProfileChangedEvent,
+                SourceService = "DholeAuthService",
+                PayloadJson = SerializeProfileChanged(user, id),
+                CorrelationId = id.ToString("D"), Status = OutboxMessageStatus.Pending,
+                RetryCount = 0, CreatedAtUtc = DateTime.UtcNow
+            });
+            await db.SaveChangesAsync(ct);
             await transaction.CommitAsync(ct);
         });
     }
