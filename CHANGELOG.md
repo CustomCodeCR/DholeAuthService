@@ -1,3 +1,7 @@
+## [3.62.0] - 2026-12-31
+
+- Agrega persistencia privada, migración y permisos de solo lectura para la apariencia en sesiones impersonadas.
+
 ## [3.61.2] - 2026-12-31
 
 - Registra el permiso de lectura financiera de QUO para asignación explícita.
