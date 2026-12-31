@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Dhole.Auth.Domain.Shared;
 using Dhole.Auth.Infrastructure.Authentication;
 
 namespace Dhole.Auth.IntegrationTests;
@@ -18,6 +19,20 @@ public sealed class JwtPermissionSnapshotTests
         Assert.IsFalse(JwtPermissionSnapshot.Matches(user, ["Operativo"], [Create]));
         Assert.IsFalse(JwtPermissionSnapshot.Matches(user, ["Operativo"], [Create, Edit, "dhole.operations.itinerary.view"]));
         Assert.IsFalse(JwtPermissionSnapshot.Matches(user, ["Supervisor Operativo"], [Create, Edit]));
+    }
+
+    [TestMethod]
+    public void QuoteFinancialGrantMustMatchTheEffectiveUsersCurrentPermissions()
+    {
+        const string grant = AuthConstants.Scopes.ViewOperationsQuoteFinancialDetail;
+        var user = Principal(new Claim("scope", "operations.case.read " + grant));
+        Assert.IsTrue(JwtPermissionSnapshot.Matches(user, [], ["operations.case.read", grant]));
+        Assert.IsFalse(JwtPermissionSnapshot.Matches(user, [], ["operations.case.read"]));
+
+        var impersonated = Principal(new Claim("scope", "operations.case.read"),
+            new Claim("impersonator_user_id", Guid.NewGuid().ToString()));
+        Assert.IsTrue(JwtPermissionSnapshot.Matches(impersonated, [], ["operations.case.read"]));
+        Assert.IsFalse(JwtPermissionSnapshot.Matches(impersonated, [], ["operations.case.read", grant]));
     }
 
     [TestMethod]
