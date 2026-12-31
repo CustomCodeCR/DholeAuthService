@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Reflection;
 using Dhole.Auth.Persistence.Seed;
+using Dhole.Auth.Domain.Shared;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Dhole.Auth.UnitTests;
@@ -16,11 +17,15 @@ public sealed class OperationsScopeCatalogTests
         var definitions = (IEnumerable)catalog
             .GetProperty("Scopes", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!
             .GetValue(null)!;
-        var scopes = definitions.Cast<object>().Select(x => new
+        var allScopes = definitions.Cast<object>().Select(x => new
         {
             Code = (string)x.GetType().GetProperty("Code")!.GetValue(x)!,
             Name = (string)x.GetType().GetProperty("Name")!.GetValue(x)!
-        }).Where(x => x.Code.StartsWith("operations.", StringComparison.Ordinal)).ToArray();
+        }).ToArray();
+        var financialDetail = allScopes.Single(x => x.Code == AuthConstants.Scopes.ViewOperationsQuoteFinancialDetail);
+        Assert.AreEqual("Visualizar detalle financiero de QUO", financialDetail.Name);
+        CollectionAssert.DoesNotContain(OperationsTeamScopePolicy.Scopes("FINANZAS", true), financialDetail.Code);
+        var scopes = allScopes.Where(x => x.Code.StartsWith("operations.", StringComparison.Ordinal)).ToArray();
 
         Assert.AreEqual(74, scopes.Length, "Every Operations backend scope must appear in Auth.");
         foreach (var code in new[] { "operations.itinerary.configure", "operations.transit.update", "operations.destination.us",
